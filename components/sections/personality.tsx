@@ -226,13 +226,9 @@ export function AreasCovered() {
         <CoverageMap />
         <div>
           <RegionList regions={regions} />
-          <div className="mt-6 flex flex-col gap-3 rounded-xl border border-line bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[15px] leading-relaxed">Not on the list, or a bit further out? Ask us on WhatsApp and we&apos;ll tell you straight away.</p>
-            <WhatsAppLink
-              message="Hi Revved, do you cover my area? My postcode is: "
-              className="shrink-0 px-5 text-ink"
-            />
-          </div>
+          <p className="mt-6 border-t border-line pt-5 text-[15px] leading-relaxed text-ink-soft">
+            Not on the list, or a bit further out? Ask when you get in touch and we&apos;ll tell you straight away.
+          </p>
         </div>
       </div>
     </Band>

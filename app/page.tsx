@@ -13,7 +13,7 @@ import { Container } from "../components/layout/layout-primitives";
 import { EnquiryButton } from "../components/enquiry/EnquiryButton";
 import { WhatsAppLink } from "../components/ui/actions";
 import { FaqSection, FinalCall } from "../components/sections/shared";
-import { CareServices, RecentWork } from "../components/sections/home";
+import { CareServices, JumpStart, RecentWork } from "../components/sections/home";
 import { AreasCovered, ChatStrip } from "../components/sections/personality";
 import { HeroScene } from "../components/sections/HeroScene";
 import { RouteIcon } from "../components/sections/RouteIcon";
@@ -169,6 +169,7 @@ export default function Home() {
       </section>
 
       <CareServices />
+      <JumpStart />
 
       <ChatStrip />
 

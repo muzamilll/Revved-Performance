@@ -1,7 +1,9 @@
 import { WorkStrip } from "./WorkStrip";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { CallLink, WhatsAppLink } from "../ui/actions";
+import Image from "next/image";
+import { CallLink } from "../ui/actions";
+import { EnquiryButton } from "../enquiry/EnquiryButton";
 import { Band, BandHeader } from "./Band";
 import { careCategories } from "../../data/care";
 import { photos, CarePhotoKey, Photo as PhotoData } from "../../data/photos";
@@ -83,25 +85,6 @@ export function CareServices() {
         Swipe for all {tiles.length} <ArrowRight className="h-4 w-4" />
       </p>
 
-      {/* Two quiet routes for the two other needs: an emergency, and not knowing what's wrong */}
-      <div className="mt-6 flex flex-col gap-x-10 gap-y-2 border-t border-line pt-5 text-[16px] sm:flex-row sm:flex-wrap lg:mt-8">
-        <p className="flex flex-wrap items-center gap-x-2">
-          <span className="font-semibold">Dead battery?</span>
-          <span className="text-ink-soft">Day or night, call</span>
-          <CallLink plain icon={false} className="font-semibold text-plum underline underline-offset-4">{site.phoneDisplay}</CallLink>
-        </p>
-        <p className="flex flex-wrap items-center gap-x-2">
-          <span className="font-semibold">Not sure what&apos;s wrong?</span>
-          <WhatsAppLink
-            plain
-            icon={false}
-            message="Hi Revved, I'm not sure what's wrong with my car."
-            className="inline-flex items-center gap-1.5 font-semibold text-plum underline underline-offset-4"
-          >
-            Ask us on WhatsApp <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </WhatsAppLink>
-        </p>
-      </div>
     </Band>
   );
 }
@@ -149,5 +132,38 @@ export function RecentWork() {
         {items.map((item, i) => card(item, `b${i}`, true))}
       </WorkStrip>
     </Band>
+  );
+}
+
+// Jump-starts: the urgent job, given its own moment. Calling is the right action here.
+export function JumpStart() {
+  return (
+    <section aria-labelledby="jump-start-title" className="bg-dark text-white">
+      <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/10] lg:aspect-auto lg:min-h-[560px]">
+          <Image src="/images/headers/jump-start.webp" alt="Jump leads, ready for a flat battery" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_70%]" />
+          <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_right,rgba(21,11,18,0)_60%,rgba(21,11,18,1)_100%)] max-lg:bg-[linear-gradient(to_bottom,rgba(21,11,18,0)_60%,rgba(21,11,18,1)_100%)]" />
+        </div>
+        <div className="flex flex-col justify-center px-6 pb-14 pt-4 sm:px-10 lg:px-16 lg:py-20">
+          <p><span className="inline-block rounded-sm bg-plate px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-ink">Day or night</span></p>
+          <h2 id="jump-start-title" className="mt-5 font-display text-[clamp(2.8rem,7vw,5rem)] uppercase leading-[0.9]">
+            Won&apos;t start?<br />We&apos;ll get you going.
+          </h2>
+          <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-white/80">
+            Flat battery at home, at work or on the street. We come out, get the car started, and if the battery&apos;s had it, fit a new one there and then.
+          </p>
+          <dl className="mt-7 grid max-w-md grid-cols-2 gap-px overflow-hidden rounded-xl bg-white/12">
+            <div className="bg-dark p-4 sm:p-5"><dt className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/60">Jump-start</dt><dd className="mt-1 text-[24px] font-bold text-plate">£45</dd></div>
+            <div className="bg-dark p-4 sm:p-5"><dt className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/60">New battery</dt><dd className="mt-1 text-[24px] font-bold text-plate">From £99</dd></div>
+          </dl>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <CallLink variant="primary" className="min-h-[56px] px-8 text-[16px]">Call {site.phoneDisplay}</CallLink>
+            <EnquiryButton plain choice="emergency-jump-start" timing="asap" className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-white underline-offset-4 hover:underline">
+              Or send the details <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </EnquiryButton>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

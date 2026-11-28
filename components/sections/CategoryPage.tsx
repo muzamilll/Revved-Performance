@@ -9,6 +9,7 @@ import { Band, BandHeader, cardClass, cardInteractive } from "./Band";
 import { PageHero, HeroPriceBox } from "./PageHero";
 import { JobRow } from "./JobRow";
 import { ServiceCompare } from "./ServiceCompare";
+import { JobCards, SignsBand, ExplainerBand, SceneBand } from "./CareDetail";
 import { cn } from "../../lib/utils";
 import { careCategories } from "../../data/care";
 import { site } from "../../data/site";
@@ -69,7 +70,7 @@ export function CategoryPage({ category }: { category: CareCategory }) {
 
       <PageHero
         crumb={category.name}
-        image={{ name: category.slug, alt: `${category.name} at your door with Revved Performance` }}
+        image={{ name: category.heroImage ?? category.slug, alt: `${category.name} at your door with Revved Performance` }}
         chip={batteries ? "Day or night" : site.hoursDisplay}
         title={category.heroTitle}
         intro={<p>{category.heroIntro}</p>}
@@ -92,6 +93,8 @@ export function CategoryPage({ category }: { category: CareCategory }) {
             ))}
           </ul>
         </Band>
+      ) : batteries ? (
+        <JobCards category={category} />
       ) : (
       <Band>
         <div className="grid gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-14">
@@ -109,7 +112,9 @@ export function CategoryPage({ category }: { category: CareCategory }) {
 
       )}
 
-      <HowItWorks />
+      <SignsBand category={category} />
+      <ExplainerBand category={category} />
+      {category.scene ? <SceneBand category={category} /> : <HowItWorks />}
 
       <FaqSection title={`${category.name}: your questions.`} items={category.faqs} />
 

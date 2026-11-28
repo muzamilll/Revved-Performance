@@ -61,6 +61,8 @@ export type CareJob = {
   basis: string;                      // pricing basis shown on the enquiry review step
   description: string;
   includes?: string[];
+  includesLabel?: string;             // heading over the includes when they're free extras, e.g. "Free with every fitting"
+  tag?: string;                       // small label on the job card, e.g. "Day or night"
 };
 
 // One of the four car care categories. Each has its own landing page.
@@ -80,6 +82,11 @@ export type CareCategory = {
   jobsHeading: string;
   jobs: CareJob[];
   faqs: { question: string; answer: string }[];
+  heroImage?: string;                 // public/images/headers/<name>.webp, when it isn't the category's photo
+  signsHeading?: string;              // "Signs it's time": helps people decide
+  signs?: { title: string; text: string }[];
+  explainer?: { eyebrow: string; title: string; body: string[] };   // the page's own short read
+  scene?: { title: string; jobs: { ask: string; done: string }[] }; // the map story, playing this page's job
   seoTitle: string;
   seoDescription: string;
 };

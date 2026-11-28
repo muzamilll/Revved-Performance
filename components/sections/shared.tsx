@@ -65,10 +65,6 @@ export function FaqSection({
         <div>
           <Eyebrow tone={tone}>Questions</Eyebrow>
           <Heading className="mt-3">{title}</Heading>
-          <p className={cn("mt-4 text-[15px] leading-relaxed", dark ? "text-white/75" : "text-ink-soft")}>
-            Something not covered here?
-          </p>
-          <WhatsAppLink variant="secondary" className={cn("mt-3", dark ? "text-white" : "text-ink")} />
         </div>
         <div className={dark ? "border-b border-white/10" : "border-b border-line"}>
           {items.map((item) => (

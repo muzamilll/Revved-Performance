@@ -29,7 +29,7 @@ function House({ x, y, w, h, front }: { x: number; y: number; w: number; h: numb
 
 const TREES: [number, number, number][] = [[262, 30, 20], [330, 78, 13], [520, 46, 18], [600, 90, 15], [150, 62, 14]];
 
-export function HeroScene() {
+export function HeroScene({ jobs = JOBS, className }: { jobs?: { ask: string; done: string }[]; className?: string }) {
   const scene = React.useRef<HTMLDivElement>(null);
   const r = {
     route: React.useRef<SVGPathElement>(null),
@@ -58,7 +58,7 @@ export function HeroScene() {
     const clamp = (v: number) => Math.max(0, Math.min(1, v));
     const on = (e: HTMLElement, b: boolean) => e.classList.toggle("is-on", b);
     const setJob = (i: number) => {
-      const j = JOBS[i % JOBS.length];
+      const j = jobs[i % jobs.length];
       askText.textContent = j.ask;
       doneText.textContent = j.done;
     };
@@ -109,8 +109,8 @@ export function HeroScene() {
     <div
       ref={scene}
       role="img"
-      aria-label="A car parked on a driveway at home. The owner asks for a service, the price and time are agreed, a Revved van arrives and the car is sorted where it's parked."
-      className="hero-scene relative aspect-[5/4] overflow-hidden rounded-[22px] bg-[#EEE9E3] text-ink shadow-[0_40px_80px_-40px_rgba(0,0,0,0.55)]"
+      aria-label="A car parked on a driveway at home. The owner asks for help, the price and time are agreed, a Revved van arrives and the car is sorted where it's parked."
+      className={`hero-scene relative aspect-[5/4] overflow-hidden rounded-[22px] bg-[#EEE9E3] text-ink shadow-[0_40px_80px_-40px_rgba(0,0,0,0.55)] ${className ?? ""}`}
     >
       <svg viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} aria-hidden="true" className="block h-full w-full">
         <defs>
@@ -193,13 +193,13 @@ export function HeroScene() {
         </g>
       </svg>
 
-      <div ref={r.ask} className="hs-bub hs-ask"><small>You</small><span ref={r.askText}>{JOBS[0].ask}</span></div>
+      <div ref={r.ask} className="hs-bub hs-ask"><small>You</small><span ref={r.askText}>{jobs[0].ask}</span></div>
       <div ref={r.ok} className="hs-bub hs-ok">
         <svg viewBox="0 0 20 20" fill="none" stroke="#FFD500" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg>
         Price and time agreed
       </div>
       <div ref={r.way} className="hs-bub hs-way">On our way</div>
-      <div ref={r.stamp} className="hs-stamp"><b>SORTED</b><span ref={r.doneText}>{JOBS[0].done}</span></div>
+      <div ref={r.stamp} className="hs-stamp"><b>SORTED</b><span ref={r.doneText}>{jobs[0].done}</span></div>
     </div>
   );
 }
