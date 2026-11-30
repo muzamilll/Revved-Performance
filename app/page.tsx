@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { site } from "../data/site";
 import { services } from "../data/services";
 import { offers } from "../data/offers";
@@ -13,7 +13,7 @@ import { Container } from "../components/layout/layout-primitives";
 import { EnquiryButton } from "../components/enquiry/EnquiryButton";
 import { FaqSection, FinalCall } from "../components/sections/shared";
 import { CareServices, JumpStart, RecentWork } from "../components/sections/home";
-import { AreasCovered } from "../components/sections/personality";
+import { AreasCovered, ChatStrip } from "../components/sections/personality";
 import { HeroScene } from "../components/sections/HeroScene";
 import { RouteIcon } from "../components/sections/RouteIcon";
 import { PerformanceSection } from "../components/sections/PerformanceSection";
@@ -134,18 +134,6 @@ export default function Home() {
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <EnquiryButton className="min-h-[56px] px-8 text-[16px]" />
               </div>
-              <figure className="mt-7 border-t border-white/15 pt-5">
-                <span aria-hidden="true" className="text-[13px] tracking-[0.2em] text-plate">★★★★★</span>
-                <blockquote className="mt-1.5 font-accent text-[clamp(1.2rem,2.2vw,1.45rem)] italic leading-snug text-white">
-                  &ldquo;Serviced on my driveway while I worked from home.&rdquo;
-                </blockquote>
-                <figcaption className="mt-1.5 text-[13px] font-semibold text-white/65">Mercedes owner · Car care</figcaption>
-              </figure>
-              <ul className="mt-5 hidden flex-wrap gap-x-5 gap-y-2 text-[13.5px] font-semibold text-white/85 sm:flex">
-                {["3-year battery warranty", "Top Gear Tuning agent", "Price agreed before we start"].map((t) => (
-                  <li key={t} className="flex items-center gap-2"><Check className="h-4 w-4 text-plate" aria-hidden="true" />{t}</li>
-                ))}
-              </ul>
             </div>
             <HeroScene />
           </div>
@@ -180,6 +168,7 @@ export default function Home() {
 
       <CareServices />
       <JumpStart />
+      <ChatStrip />
 
 
       <RecentWork />

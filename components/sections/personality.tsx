@@ -1,6 +1,6 @@
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, BatteryWarning, CarFront, Gauge, TriangleAlert } from "lucide-react";
+import { ArrowRight, BadgeCheck, BatteryWarning, CarFront, Gauge, MapPin, MessageCircle, TriangleAlert } from "lucide-react";
 import { Band, BandHeader, cardClass, cardInteractive } from "./Band";
 import { WhatsAppLink } from "../ui/actions";
 import { BASE, COVERAGE_MILES, mapTowns, regions } from "../../data/locations";
@@ -110,9 +110,9 @@ const chat: ChatLine[] = [
 ];
 
 const steps = [
-  { title: "Tell us the job", text: "Book on the site or message us. It takes about a minute." },
-  { title: "We confirm on WhatsApp", text: "The price for your car and a time that suits you." },
-  { title: "We come to you", text: "Home or work, 7am to midnight. Price, any deposit and time agreed on WhatsApp first." },
+  { title: "Tell us the job", text: "On the site or on WhatsApp. About a minute.", icon: MessageCircle },
+  { title: "We agree it on WhatsApp", text: "The price, any deposit and a time that suits you.", icon: BadgeCheck },
+  { title: "We come to you", text: "Home or work, 7am to midnight. Sorted where it's parked.", icon: MapPin },
 ];
 
 export function ChatStrip() {
@@ -121,14 +121,19 @@ export function ChatStrip() {
       <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-20">
         <div>
           <BandHeader eyebrow="How it works" title="Sorted on WhatsApp." />
-          <ol className="flex flex-col gap-6">
+          {/* Three steps on a rail: icon, title, one short line. */}
+          <ol className="relative flex flex-col gap-3">
+            <span aria-hidden="true" className="absolute bottom-10 left-[27px] top-10 w-0 border-l-2 border-dashed border-plum/30" />
             {steps.map((s, i) => (
-              <li key={s.title} className="flex gap-4">
-                <span aria-hidden="true" className="w-6 shrink-0 font-accent text-[32px] italic leading-none text-plum">{i + 1}</span>
-                <div>
-                  <h3 className="text-[19px] font-semibold tracking-[-0.01em]">{s.title}</h3>
-                  <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{s.text}</p>
-                </div>
+              <li key={s.title} className="relative flex items-center gap-4 rounded-2xl border border-line bg-white p-4 pr-5 sm:gap-5">
+                <span className="relative grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full bg-plum text-white ring-[6px] ring-white">
+                  <s.icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                </span>
+                <span className="flex min-w-0 flex-col">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-plum">Step {i + 1}</span>
+                  <span className="mt-0.5 text-[18px] font-bold leading-snug tracking-[-0.01em] sm:text-[19px]">{s.title}</span>
+                  <span className="mt-0.5 text-[15px] leading-snug text-ink-soft">{s.text}</span>
+                </span>
               </li>
             ))}
           </ol>
