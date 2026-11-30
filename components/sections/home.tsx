@@ -104,7 +104,7 @@ export function RecentWork() {
         <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgba(21,11,18,0.85)_0%,rgba(21,11,18,0)_45%)]" />
         <span className="absolute inset-x-4 bottom-4 text-white">
           <span className="block text-[16px] font-semibold">{item.job}</span>
-          <span className="block text-[13px] text-white/75">{item.town}</span>
+          <span className="block text-[13px] text-white/75">{item.detail}</span>
         </span>
         {sample && <span className="absolute left-3 top-3 rounded-sm bg-white/90 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-ink">Sample</span>}
       </li>
