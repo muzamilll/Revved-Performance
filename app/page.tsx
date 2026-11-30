@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { site } from "../data/site";
 import { services } from "../data/services";
 import { offers } from "../data/offers";
@@ -11,10 +11,9 @@ import { getOffersForDisplay } from "../lib/offers";
 
 import { Container } from "../components/layout/layout-primitives";
 import { EnquiryButton } from "../components/enquiry/EnquiryButton";
-import { WhatsAppLink } from "../components/ui/actions";
 import { FaqSection, FinalCall } from "../components/sections/shared";
 import { CareServices, JumpStart, RecentWork } from "../components/sections/home";
-import { AreasCovered, ChatStrip } from "../components/sections/personality";
+import { AreasCovered } from "../components/sections/personality";
 import { HeroScene } from "../components/sections/HeroScene";
 import { RouteIcon } from "../components/sections/RouteIcon";
 import { PerformanceSection } from "../components/sections/PerformanceSection";
@@ -134,8 +133,12 @@ export default function Home() {
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <EnquiryButton className="min-h-[56px] px-8 text-[16px]" />
-                <WhatsAppLink plain className="inline-flex min-h-[44px] items-center gap-2 text-[15px] font-semibold text-white underline-offset-4 hover:underline" />
               </div>
+              <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/15 pt-5 text-[13.5px] font-semibold text-white/85">
+                {["3-year battery warranty", "Top Gear Tuning agent", "Price agreed before we start"].map((t) => (
+                  <li key={t} className="flex items-center gap-2"><Check className="h-4 w-4 text-plate" aria-hidden="true" />{t}</li>
+                ))}
+              </ul>
             </div>
             <HeroScene />
           </div>
@@ -171,7 +174,6 @@ export default function Home() {
       <CareServices />
       <JumpStart />
 
-      <ChatStrip />
 
       <RecentWork />
 

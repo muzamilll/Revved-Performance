@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { EnquiryButton } from "../enquiry/EnquiryButton";
 import { Band, BandHeader } from "./Band";
@@ -26,6 +27,11 @@ function Quote({ job }: { job: CareJob }) {
   );
 }
 
+// The one job with a page of its own.
+function detailHref(category: CareCategory, job: CareJob) {
+  return category.slug === "diagnostics" && job.id === "pre-purchase-inspection" ? `/diagnostics/${job.id}` : null;
+}
+
 // The lead job as a wide card with what comes with it on show, then the rest as a grid.
 export function JobCards({ category }: { category: CareCategory }) {
   const [lead, ...rest] = [
@@ -36,10 +42,10 @@ export function JobCards({ category }: { category: CareCategory }) {
     <Band>
       <BandHeader eyebrow={category.name} title={category.jobsHeading} aside="Every price is agreed with you before we start." />
 
-      <article id={lead.id} className="scroll-mt-24 grid overflow-hidden rounded-2xl border border-line bg-white lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <article id={lead.id} className={cn("scroll-mt-24 grid overflow-hidden rounded-2xl border border-line bg-white", lead.includes && "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]")}>
         <div className="flex flex-col p-6 sm:p-8">
           <h3 className="text-[24px] font-bold tracking-[-0.015em] sm:text-[28px]">{lead.name}</h3>
-          <p className="mt-2 max-w-md text-[16px] leading-relaxed text-ink-soft">{lead.description}</p>
+          <p className="mt-2 max-w-xl text-[16px] leading-relaxed text-ink-soft">{lead.description}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-auto lg:pt-8">
             <Price>{lead.price}</Price>
             <EnquiryButton choice={lead.id} className="min-h-[52px] px-7 text-[16px]" />
@@ -60,7 +66,8 @@ export function JobCards({ category }: { category: CareCategory }) {
         )}
       </article>
 
-      <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-5 lg:grid-cols-3 lg:gap-5">
+      {rest.length > 0 && (
+      <ul className={cn("mt-4 grid gap-4 sm:grid-cols-2 lg:mt-5 lg:gap-5", rest.length > 2 && "lg:grid-cols-3")}>
         {rest.map((job) => (
           <li key={job.id} id={job.id} className={cn("scroll-mt-24 flex flex-col rounded-2xl border bg-white p-6", job.tag ? "border-ink" : "border-line")}>
             <div className="flex items-start justify-between gap-4">
@@ -68,6 +75,11 @@ export function JobCards({ category }: { category: CareCategory }) {
               {job.tag && <span className="shrink-0 rounded-sm bg-ink px-2 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-white">{job.tag}</span>}
             </div>
             <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{job.description}</p>
+            {detailHref(category, job) && (
+              <Link href={detailHref(category, job)!} className="mt-3 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-ink underline underline-offset-4 hover:text-plum">
+                What the inspection covers <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            )}
             <div className="mt-auto flex items-center justify-between gap-4 pt-5">
               <Price>{job.price}</Price>
               <Quote job={job} />
@@ -75,6 +87,7 @@ export function JobCards({ category }: { category: CareCategory }) {
           </li>
         ))}
       </ul>
+      )}
     </Band>
   );
 }

@@ -12,7 +12,7 @@ const VB = { x: 140, y: 66, w: 460, h: 368 };
 
 const JOBS = [
   { ask: "Service is due. Can you do Thursday?", done: "Service complete" },
-  { ask: "Brakes are grinding. This week?", done: "New pads and discs fitted" },
+  { ask: "Brakes are grinding. This week?", done: "New brake pads fitted" },
   { ask: "Battery’s flat. Can you come today?", done: "New battery fitted" },
 ];
 

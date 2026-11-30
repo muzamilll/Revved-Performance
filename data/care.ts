@@ -190,12 +190,39 @@ export const careCategories: CareCategory[] = [
         answer: "A minor service is from £50 and a major service from £70. Your price depends on your car and is agreed before we start.",
       },
       {
+        question: "Does the service light get reset?",
+        answer: "Yes. Resetting the service light is part of every minor and major service.",
+      },
+      {
         question: "Minor or major: which do I need?",
         answer: "A major service includes everything in a minor service and adds the engine air filter, cabin pollen filter, spark plugs and a washer fluid top-up. If you're not sure, tell us when the car was last serviced in your request.",
       },
       WHERE_IS_IT_DONE,
       WHEN_TO_PAY,
     ],
+    signsHeading: "Signs your car is due a service",
+    signs: [
+      { title: "Service light on", text: "The dashboard reminder that a service is due, or overdue." },
+      { title: "A year or 10,000 miles", text: "Since the last one, for most cars. The handbook gives your car's exact interval." },
+      { title: "Oil low or dark", text: "The dipstick shows the level low, or the oil thick and black." },
+      { title: "Not running as smoothly", text: "Rougher idle, less pull, or using more fuel than it used to." },
+      { title: "A long trip coming up", text: "Worth having the car looked over before a long drive." },
+    ],
+    explainer: {
+      eyebrow: "Good to know",
+      title: "Why oil changes matter.",
+      body: [
+        "Oil stops the engine's moving parts from wearing each other down. Over time it breaks down and collects dirt, so it protects less and less. Old oil wears an engine faster, and that can turn into a far bigger repair bill.",
+        "A service also means someone looks the car over. Small things, like a low fluid or a worn wiper, get spotted while they're still small.",
+      ],
+    },
+    scene: {
+      title: "Service due? Done where it's parked.",
+      jobs: [
+        { ask: "Service is due. Can you do Thursday?", done: "Service complete" },
+        { ask: "Service light's on. This week?", done: "Service done, light reset" },
+      ],
+    },
     seoTitle: "Mobile Car Servicing and DPF Cleaning, East London & Essex",
     seoDescription: "Minor and major car servicing from £50 and DPF cleaning at your home or work across East London & Essex. Price agreed before we start.",
   },
@@ -228,12 +255,39 @@ export const careCategories: CareCategory[] = [
         answer: "From £100. Your price depends on your car and is agreed before we start.",
       },
       {
+        question: "Is it safe to drive with squeaky brakes?",
+        answer: "Squeaking often means the pads are getting low, so book soon. If you hear grinding, or the pedal feels soft, drive as little as possible and get them checked straight away.",
+      },
+      {
         question: "What should I tell you about my brakes?",
         answer: "Add what you've noticed to the notes, such as a noise, a warning light or a change in the pedal. It helps us confirm the right work for your car.",
       },
       WHERE_IS_IT_DONE,
       WHEN_TO_PAY,
     ],
+    signsHeading: "Signs your brakes need attention",
+    signs: [
+      { title: "Squealing", text: "Many pads have a built-in squealer that sounds when they're getting low." },
+      { title: "Grinding", text: "Metal on metal: the pads are worn through. Drive as little as possible and get it checked." },
+      { title: "Warning light", text: "Some cars have a pad wear sensor that puts a light on the dashboard." },
+      { title: "Soft pedal or longer stops", text: "The pedal feels different or the car takes longer to stop. Get it checked straight away." },
+      { title: "Pulling to one side", text: "The car pulls left or right when you brake." },
+    ],
+    explainer: {
+      eyebrow: "Good to know",
+      title: "Don't leave worn pads.",
+      body: [
+        "Brake pads are meant to wear. Caught in time, it's a quick pad change. Left too long, the metal backing grinds into the discs, and a pad job becomes a bigger one.",
+        "If you've noticed a noise, a warning light or a change in the pedal, add it to your request. We'll confirm the work and the price before we start.",
+      ],
+    },
+    scene: {
+      title: "Brakes grinding? Fixed where it's parked.",
+      jobs: [
+        { ask: "Brakes are grinding. This week?", done: "New brake pads fitted" },
+        { ask: "Brakes squeaking. Can you check them?", done: "Brakes checked and sorted" },
+      ],
+    },
     seoTitle: "Mobile Brake Pad Replacement, East London & Essex",
     seoDescription: "Brake pads replaced at your home or work across East London & Essex, from £100. Price agreed before we start.",
   },
@@ -289,6 +343,29 @@ export const careCategories: CareCategory[] = [
       },
       WHEN_TO_PAY,
     ],
+    signsHeading: "When a diagnostic check helps",
+    signs: [
+      { title: "Engine light on", text: "The engine management light comes on, steady or flashing." },
+      { title: "Limp mode", text: "Power drops and the car won't rev, to protect the engine." },
+      { title: "Another warning light", text: "ABS, airbag, traction control or a similar light on the dashboard." },
+      { title: "Running rough", text: "Misfiring, hesitating, or using more fuel than it should." },
+      { title: "Buying a used car", text: "Check it for stored faults before you hand over any money." },
+    ],
+    explainer: {
+      eyebrow: "Good to know",
+      title: "What a scan does, and doesn't, tell you.",
+      body: [
+        "A scan reads the fault codes the car's computers have stored. They point to where the problem is, but a code isn't always the cause: a sensor fault can come from a damaged wire, for example.",
+        "That's why we check the car as well as the codes, and explain in plain English what we found and what it would take to fix.",
+      ],
+    },
+    scene: {
+      title: "Warning light on? Checked where it's parked.",
+      jobs: [
+        { ask: "Engine light's on. Can you take a look?", done: "Fault found and explained" },
+        { ask: "Buying a car Saturday. Can you check it?", done: "Car checked before you buy" },
+      ],
+    },
     seoTitle: "Mobile Car Diagnostics, East London & Essex",
     seoDescription: "Mobile car diagnostics at your home or work across East London & Essex. Full health check £75, pre-purchase inspection £99, pre-MOT check £65.",
   },

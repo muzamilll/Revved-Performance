@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { EnquiryButton } from "../enquiry/EnquiryButton";
-import { WhatsAppLink } from "../ui/actions";
 import { TrackView } from "../analytics/TrackView";
 import { CareIcon } from "./CareIcon";
 import { FaqSection, FinalCall, HowItWorks } from "./shared";
@@ -77,7 +76,6 @@ export function CategoryPage({ category }: { category: CareCategory }) {
         aside={
           <HeroPriceBox label={category.heroLabel ?? primaryJob.name} price={category.heroPrice} note={category.heroPriceNote}>
             <EnquiryButton choice={primaryJob.id} timing={batteries ? "asap" : undefined} className="w-full min-h-[56px] text-[16px]" />
-            <WhatsAppLink className="w-full min-h-[48px] text-white" />
           </HeroPriceBox>
         }
         promises={category.trustLine}
@@ -93,23 +91,8 @@ export function CategoryPage({ category }: { category: CareCategory }) {
             ))}
           </ul>
         </Band>
-      ) : batteries ? (
-        <JobCards category={category} />
       ) : (
-      <Band>
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-14">
-          <div>
-            <CareIcon slug={category.slug} className="h-10 w-10 text-plum" />
-            <BandHeader eyebrow={category.name} title={category.jobsHeading} className="mt-5 mb-0 lg:mb-0" />
-          </div>
-          <ul className="border-b border-line">
-            {category.jobs.map((job) => (
-              <JobRow key={job.id} id={job.id} anchor={job.id} name={job.name} price={job.price} description={job.description} includes={job.includes} href={job.id === "pre-purchase-inspection" ? `/${category.slug}/${job.id}` : undefined} />
-            ))}
-          </ul>
-        </div>
-      </Band>
-
+        <JobCards category={category} />
       )}
 
       <SignsBand category={category} />
