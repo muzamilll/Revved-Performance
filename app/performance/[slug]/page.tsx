@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { remapJobs, performanceTrustLine } from "../../../data/performance";
 import { remapFaqs } from "../../../data/warranty";
 import { ServicePage } from "../../../components/sections/ServicePage";
+import { remapStories } from "../../../data/remapStories";
 
 export function generateStaticParams() {
   return remapJobs.map((job) => ({ slug: job.id }));
@@ -37,6 +38,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       siblings={remapJobs.filter((j) => j.id !== job.id).map((j) => ({ ...j, href: `/performance/${j.id}` }))}
       path={`/performance/${job.id}`}
       trustLine={performanceTrustLine}
+      story={remapStories[job.id]}
     />
   );
 }

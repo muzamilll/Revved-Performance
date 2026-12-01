@@ -4,6 +4,8 @@ import { TrackView } from "../analytics/TrackView";
 import { PageHero, HeroPriceBox } from "./PageHero";
 import { Band, BandHeader, cardClass, cardInteractive } from "./Band";
 import { FaqSection, FinalCall, HowItWorks } from "./shared";
+import { GoodToKnow, OnTheDay, PlainEnglish, RightForYou, TheReveal } from "./RemapStory";
+import type { RemapStory } from "../../data/remapStories";
 import { site } from "../../data/site";
 import { absoluteUrl, areaServedLd, getSiteUrl } from "../../lib/seo";
 import { getWhatsAppNumber } from "../../lib/whatsapp";
@@ -28,6 +30,7 @@ export function ServicePage({
   siblings,
   path,
   trustLine,
+  story,
 }: {
   job: ServicePageJob;
   tone: "plum" | "dark";
@@ -37,6 +40,7 @@ export function ServicePage({
   siblings: (ServicePageJob & { href: string })[];
   path: string;
   trustLine: string[];
+  story?: RemapStory;   // the longer remap page: plain English, who it suits, the day, the reveal
 }) {
   const dark = tone === "dark";
   const amount = Number(job.price.replace(/[^0-9.]/g, "")) || undefined;
@@ -78,7 +82,17 @@ export function ServicePage({
           <HeroPriceBox label={job.name} price={job.price} note={priceNote} />
         }
         promises={trustLine}
+        image={story?.heroImage ? { name: story.heroImage, alt: `${job.name} at the customer's home` } : undefined}
       />
+
+      {story && (
+        <>
+          <PlainEnglish story={story} />
+          <RightForYou story={story} />
+          <OnTheDay />
+          <TheReveal story={story} />
+        </>
+      )}
 
       {(job.includes?.length || job.note) && (
         <Band tone={dark ? "dark" : "cream"}>
@@ -97,7 +111,7 @@ export function ServicePage({
         </Band>
       )}
 
-      <HowItWorks />
+      {story ? <GoodToKnow story={story} /> : <HowItWorks />}
 
       {faqs.length > 0 && <FaqSection tone={dark ? "dark" : "cream"} title="Your questions." items={faqs} />}
 
