@@ -5,7 +5,7 @@ import * as React from "react";
 // The recent-work strip: it moves on its own, steadily, and isn't swiped or dragged.
 // It pauses while a mouse is over it so a review can be read. Children are rendered twice by
 // the caller (second copy aria-hidden) so the loop is seamless.
-const SPEED = 1; // px per frame, about 60px a second
+const SPEED = 1.5; // px per frame, about 90px a second
 
 export function WorkStrip({ children, label }: { children: React.ReactNode; label: string }) {
   const ref = React.useRef<HTMLDivElement>(null);

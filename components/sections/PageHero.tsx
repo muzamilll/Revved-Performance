@@ -57,15 +57,13 @@ export function PageHero({
       }
     >
       {backdrop && (
-        <>
-          <div className="absolute inset-x-0 top-0 -z-20 h-[56%] md:h-full">
-            <Img src={backdrop.src} alt={backdrop.alt} fill preload sizes="100vw" className="object-cover" style={{ objectPosition: backdrop.focus ?? "50% 50%" }} />
-          </div>
-          {/* Darkens the photo where the words sit: from below on phones, from the left on wider screens */}
-          <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(21,11,18,1)_44%,rgba(21,11,18,0.2)_70%,rgba(21,11,18,0.1)_100%)] md:bg-[linear-gradient(to_right,rgba(21,11,18,0.95)_25%,rgba(21,11,18,0.6)_55%,rgba(21,11,18,0.15)_100%)]" />
-        </>
+        // Phones: the whole photo, uncropped, above the words. Wider screens: it fills the hero.
+        <div className="relative aspect-[3/2] w-full md:absolute md:inset-0 md:-z-20 md:aspect-auto">
+          <Img src={backdrop.src} alt={backdrop.alt} fill preload sizes="100vw" className="object-cover" style={{ objectPosition: backdrop.focus ?? "50% 50%" }} />
+          <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgba(21,11,18,1)_0%,rgba(21,11,18,0)_35%)] md:bg-[linear-gradient(to_right,rgba(21,11,18,0.95)_25%,rgba(21,11,18,0.6)_55%,rgba(21,11,18,0.15)_100%)]" />
+        </div>
       )}
-      <Container className={cn("pt-5 pb-8 lg:pt-10 lg:pb-12", backdrop && "pt-[34vh] md:pt-10 lg:min-h-[640px] lg:pt-16")}>
+      <Container className={cn("pt-5 pb-8 lg:pt-10 lg:pb-12", backdrop && "pt-0 md:pt-10 lg:min-h-[640px] lg:pt-16")}>
         <nav aria-label="Breadcrumb" className="hero-rise text-[13px] text-white/70" style={{ "--i": 0 } as React.CSSProperties}>
           <ol className="flex min-w-0 items-center gap-2">
             <li><Link href="/" className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-white hover:underline">Home</Link></li>

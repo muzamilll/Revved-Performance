@@ -144,7 +144,10 @@ export function ChatStrip() {
         <figure className="relative mx-auto w-full max-w-[19.5rem]">
           <div data-chat="" className="overflow-hidden rounded-[2.25rem] border-[6px] border-ink bg-[#EFE9E4] shadow-[0_30px_60px_-30px_rgba(26,20,24,0.6)]">
             <div className="flex items-center gap-3 bg-plum px-4 pb-3 pt-4 text-white">
-              <span aria-hidden="true" className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 font-display text-[15px]">R</span>
+              <span aria-hidden="true" className="inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-dark">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/revved-logo-transparent.png" alt="" width={27} height={13} className="w-[27px]" />
+              </span>
               <span className="flex flex-col">
                 <span className="text-[15px] font-semibold leading-tight">Revved Performance</span>
                 <span className="text-[12px] text-white/70">WhatsApp</span>

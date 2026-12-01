@@ -10,6 +10,8 @@ const ROUTE = "M-50 390H176Q206 390 206 360V276Q206 246 236 246H350";
 const ROADS = "M-40 390H640M-40 246H640M206-40V520";
 const VB = { x: 140, y: 66, w: 460, h: 368 };
 const PACE = 1.25; // the story plays 25% quicker than its timeline
+// The car the camera moves in on, as a point in the picture: (395, 190) in the viewBox
+const CAM_ORIGIN = `${((395 - 140) / 460) * 100}% ${((190 - 66) / 368) * 100}%`;
 
 const JOBS = [
   { ask: "Service is due. Can you do Thursday?", done: "Service complete" },
@@ -37,7 +39,7 @@ export function HeroScene({ jobs = JOBS, className }: { jobs?: { ask: string; do
     trail: React.useRef<SVGPathElement>(null),
     van: React.useRef<SVGGElement>(null),
     work: React.useRef<SVGCircleElement>(null),
-    cam: React.useRef<SVGGElement>(null),
+    cam: React.useRef<SVGSVGElement>(null),
     bonnet: React.useRef<SVGRectElement>(null),
     ask: React.useRef<HTMLDivElement>(null),
     askText: React.useRef<HTMLSpanElement>(null),
@@ -52,6 +54,9 @@ export function HeroScene({ jobs = JOBS, className }: { jobs?: { ask: string; do
       cam = r.cam.current!, bonnet = r.bonnet.current!, ask = r.ask.current!, askText = r.askText.current!,
       ok = r.ok.current!, way = r.way.current!, stamp = r.stamp.current!, doneText = r.doneText.current!, box = scene.current!;
     const L = route.getTotalLength();
+    let scale = box.clientWidth / VB.w, wayHalf = way.offsetWidth / 2;
+    const ro = new ResizeObserver(() => { scale = box.clientWidth / VB.w; wayHalf = way.offsetWidth / 2; });
+    ro.observe(box);
     trail.style.strokeDasharray = String(L);
     const T = 13.5;
     const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -75,11 +80,10 @@ export function HeroScene({ jobs = JOBS, className }: { jobs?: { ask: string; do
       van.style.opacity = t < 3.3 || t > 12.9 ? "0" : "1";
       trail.style.strokeDashoffset = String(L * (1 - p));
       trail.style.opacity = String(t < 3.3 ? 0 : t < 6 ? 0.9 : Math.max(0, 0.9 - (t - 6) * 0.9));
-      const s = box.clientWidth / VB.w;
-      way.style.transform = `translate(${(a.x - VB.x) * s - way.offsetWidth / 2}px, ${(a.y - VB.y - 40) * s}px)`;
+      way.style.transform = `translate3d(${(a.x - VB.x) * scale - wayHalf}px, ${(a.y - VB.y - 40) * scale}px, 0)`;
       on(way, t > 3.6 && t < 5.5);
       const z = 1 + 0.16 * easeOut(clamp((t - 5.6) / 1)) - 0.16 * ease(clamp((t - 12.4) / 1));
-      cam.setAttribute("transform", `translate(395 190) scale(${z}) translate(-395 -190)`);
+      cam.style.transform = `scale(${z})`;
       const working = t > 6.5 && t < 9.3;
       work.setAttribute("opacity", t > 6.5 && t < 9.4 ? "1" : "0");
       work.setAttribute("stroke-dashoffset", String(251.3 * (1 - ease(clamp((t - 6.6) / 2.4)))));
@@ -91,18 +95,26 @@ export function HeroScene({ jobs = JOBS, className }: { jobs?: { ask: string; do
     setJob(0);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       frame(10.5);
-      return;
+      return () => ro.disconnect();
     }
-    let raf = 0, start: number | null = null, loop = 0;
+    let raf = 0, last: number | null = null, sec = 0, loop = 0, visible = true;
     const tick = (now: number) => {
-      if (start === null) start = now;
-      const sec = ((now - start) / 1000) * PACE, ix = Math.floor(sec / T);
+      // Advance by the time since the last frame, capped, so a busy moment or a hidden tab
+      // never makes the van jump ahead.
+      if (last !== null) sec += (Math.min(now - last, 50) / 1000) * PACE;
+      last = now;
+      const ix = Math.floor(sec / T);
       if (ix !== loop) { loop = ix; setJob(ix); }
       frame(sec % T);
-      raf = requestAnimationFrame(tick);
+      raf = visible ? requestAnimationFrame(tick) : 0;
     };
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !raf) { last = null; raf = requestAnimationFrame(tick); }
+    });
+    io.observe(box);
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -113,13 +125,8 @@ export function HeroScene({ jobs = JOBS, className }: { jobs?: { ask: string; do
       aria-label="A car parked on a driveway at home. The owner asks for help, the price and time are agreed, a Revved van arrives and the car is sorted where it's parked."
       className={`hero-scene relative aspect-[5/4] overflow-hidden rounded-[22px] bg-[#EEE9E3] text-ink shadow-[0_40px_80px_-40px_rgba(0,0,0,0.55)] ${className ?? ""}`}
     >
-      <svg viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} aria-hidden="true" className="block h-full w-full">
-        <defs>
-          <filter id="hs-sh" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="#1A1418" floodOpacity=".18" />
-          </filter>
-        </defs>
-        <g ref={r.cam}>
+      <svg ref={r.cam} viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} aria-hidden="true" className="block h-full w-full will-change-transform" style={{ transformOrigin: CAM_ORIGIN }}>
+        <g>
           {/* gardens, trees and neighbouring driveways */}
           {[[-20, 0, 640, 110], [-20, 272, 640, 96], [-20, 412, 640, 80]].map(([x, y, w, h]) => (
             <rect key={`${x}-${y}`} x={x} y={y} width={w} height={h} fill="#E6E8DB" />
@@ -169,7 +176,8 @@ export function HeroScene({ jobs = JOBS, className }: { jobs?: { ask: string; do
           </g>
 
           {/* the customer's car, parked the whole time */}
-          <g transform="translate(415 172)" filter="url(#hs-sh)">
+          <g transform="translate(415 172)">
+            <rect x={-15} y={-24} width={30} height={54} rx={9} fill="#1A1418" opacity={0.14} />
             <rect x={-15} y={-27} width={30} height={54} rx={9} fill="#3A3237" stroke="#1A1418" strokeWidth={2.5} />
             <rect x={-11} y={-6} width={22} height={16} rx={3} fill="#5A5156" />
             <path d="M-11 -6H11L9 -14H-9Z" fill="#A79DA2" />
@@ -183,7 +191,8 @@ export function HeroScene({ jobs = JOBS, className }: { jobs?: { ask: string; do
           {/* the route and the van */}
           <path ref={r.route} d={ROUTE} fill="none" stroke="none" />
           <path ref={r.trail} d={ROUTE} fill="none" stroke="#FFD500" strokeWidth={5} strokeLinecap="round" opacity={0} />
-          <g ref={r.van} filter="url(#hs-sh)" opacity={0}>
+          <g ref={r.van} opacity={0}>
+            <rect x={-33} y={-12} width={68} height={30} rx={4} fill="#1A1418" opacity={0.14} />
             <rect x={-34} y={-15} width={68} height={30} rx={4} fill="#FFD500" stroke="#1A1418" strokeWidth={2.5} />
             <path d="M20 -15H28Q34 -15 34 -9V9Q34 15 28 15H20Z" fill="#F2C600" stroke="#1A1418" strokeWidth={2.5} strokeLinejoin="round" />
             <rect x={13} y={-12} width={7} height={24} rx={2} fill="#1A1418" />
