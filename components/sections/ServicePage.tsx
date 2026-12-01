@@ -4,6 +4,7 @@ import { TrackView } from "../analytics/TrackView";
 import { PageHero, HeroPriceBox } from "./PageHero";
 import { Band, BandHeader, cardClass, cardInteractive } from "./Band";
 import { FaqSection, FinalCall, HowItWorks } from "./shared";
+import { ClusterAllClear } from "./ClusterAllClear";
 import { GoodToKnow, OnTheDay, PlainEnglish, RightForYou, TheReveal } from "./RemapStory";
 import type { RemapStory } from "../../data/remapStories";
 import { site } from "../../data/site";
@@ -83,6 +84,7 @@ export function ServicePage({
         }
         promises={trustLine}
         image={story?.heroImage ? { name: story.heroImage, alt: job.name } : undefined}
+        visual={story?.heroVisual === "cluster" ? <ClusterAllClear /> : undefined}
       />
 
       {story && (

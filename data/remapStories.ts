@@ -8,6 +8,7 @@ export type DayStep = { icon: "scan" | "wrench" | "save" | "battery" | "chip" | 
 
 export type RemapStory = {
   heroImage?: string;                          // public/images/headers/<name>.webp
+  heroVisual?: "cluster";                      // an animation in place of the header image
   dayTitle?: string;                           // defaults to "Five steps. No shortcuts."
   steps?: DayStep[];                           // defaults to the Stage 1 day
   lead: string;                                // the one sentence that opens "In plain English"
@@ -149,7 +150,7 @@ export const remapStories: Record<string, RemapStory> = {
   },
 
   "remap-add-ons": {
-    heroImage: "remap-add-ons",
+    heroImage: "https://d8j0ntlcm91z4.cloudfront.net/user_3Lq6HjlsKOKwZWURPVwawRpTUIR/hf_20261201_171454_d328905f-3fb0-4807-957d-48e1958b556b.png",
     dayTitle: "Added while we're there.",
     lead: "The extras that make a remap feel like yours. £50 each, added on the same visit.",
     plain: [
@@ -180,7 +181,6 @@ export const remapStories: Record<string, RemapStory> = {
   },
 
   "emissions-add-ons": {
-    heroImage: "emissions-add-ons",
     dayTitle: "Added while we're there.",
     lead: "Added to a remap, for cars that are used off the road.",
     plain: [
@@ -213,7 +213,7 @@ export const remapStories: Record<string, RemapStory> = {
   },
 
   "software-solutions": {
-    heroImage: "software-solutions",
+    heroVisual: "cluster",
     lead: "Not every software job is a remap. Sometimes the car needs coding, an update, or someone to find what's wrong.",
     plain: [
       "Software solutions is ECU work on its own, with no remap: coding new or replaced parts to the car, updating ECU software, and tracking down faults that keep coming back.",

@@ -19,6 +19,7 @@ export function PageHero({
   promises,
   image,
   backdrop,
+  visual,
 }: {
   tone?: "plum" | "dark";
   crumb: string;
@@ -30,8 +31,9 @@ export function PageHero({
   promises?: string[];
   image?: { name: string; alt: string };   // page header image (public/images/headers/<name>.webp)
   backdrop?: { src: string; alt: string; focus?: string };   // a photo filling the whole hero, text over it
+  visual?: React.ReactNode;   // an animation in the header image's place
 }) {
-  const withImage = !backdrop && !!image && hasHeaderSlot(image.name);
+  const withImage = !backdrop && (!!visual || (!!image && hasHeaderSlot(image.name)));
   const heading = (
     <>
       {chip && (
@@ -86,7 +88,7 @@ export function PageHero({
               {heading}
               {aside && <div className="hero-rise mt-8 max-w-[25rem]" style={{ "--i": 4 } as React.CSSProperties}>{aside}</div>}
             </div>
-            <HeaderImage name={image!.name} alt={image!.alt} />
+            {visual ?? <HeaderImage name={image!.name} alt={image!.alt} />}
           </div>
         ) : (
           <div className={cn("mt-2 grid gap-8 lg:mt-6 lg:items-end lg:gap-16", aside && "lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)]")}>
