@@ -14,6 +14,7 @@ import {
   isPlausiblePostcode,
 } from "../../lib/enquiry";
 import { isPlausibleReg } from "../../lib/vehicle";
+import { rememberReg } from "../../lib/my-reg";
 import { buildWhatsAppUrl, getPhoneUrl } from "../../lib/whatsapp";
 import { trackEvent } from "../../lib/analytics";
 import { lockScroll } from "../../lib/scroll-lock";
@@ -329,7 +330,7 @@ export function EnquirySheet({ choices, visible, step, setStep, values, setValue
                   maxLength={9}
                   placeholder="AB12 CDE"
                   value={values.reg}
-                  onChange={(e) => set("reg", e.target.value.toUpperCase())}
+                  onChange={(e) => { set("reg", e.target.value.toUpperCase()); rememberReg(e.target.value); }}
                   aria-invalid={!!errors.reg}
                   aria-describedby={errors.reg ? `${id}-reg-error` : undefined}
                   className={cn(
