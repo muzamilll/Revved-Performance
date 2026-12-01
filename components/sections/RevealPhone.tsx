@@ -87,7 +87,7 @@ export function RevealPhone({ car, bhp, nm, photo, files }: { car: string; bhp?:
           </p>
         </div>
       </div>
-      <figcaption className="mt-2.5 text-center text-[12px] text-white/65">{bhp ? <>Illustrative. Figures from a real {car} job.</> : "Illustrative."}</figcaption>
+      {bhp ? <figcaption className="mt-2.5 text-center text-[12px] text-white/65">Figures from a real {car} job.</figcaption> : null}
     </figure>
   );
 }

@@ -83,7 +83,7 @@ export function ServicePage({
           <HeroPriceBox label={job.name} price={job.price} note={priceNote} />
         }
         promises={trustLine}
-        image={story?.heroImage ? { name: story.heroImage, alt: job.name } : undefined}
+        image={story?.heroImage ? { name: story.heroImage, alt: story.heroAlt ?? job.name } : undefined}
         visual={story?.heroVisual === "cluster" ? <ClusterAllClear /> : undefined}
       />
 

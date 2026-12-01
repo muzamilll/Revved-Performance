@@ -4,9 +4,10 @@ import * as React from "react";
 
 // Software solutions hero: a dark instrument cluster. Warning lights come on, the screen updates,
 // the lights go out one by one, the needles sweep, and the screen reads "All clear".
-// Plays once when it scrolls into view. Pure SVG + CSS (composited opacity/transform, no filters).
+// Plays when it scrolls into view and loops while it stays on screen. Pure SVG + CSS (composited opacity/transform, no filters).
 
 const AMBER = "#F5A524";
+const LOOP_MS = 8500;   // 5.5s of story, then 3s resting on "All clear"
 const RED = "#E5484D";
 
 // Dial geometry (viewBox 400 x 500). Two dials tucked behind a centre screen, cropped at the edges.
@@ -99,23 +100,35 @@ const LIGHTS: { key: string; color: string; off: number; icon: React.ReactNode }
 
 export function ClusterAllClear({ label = "An instrument cluster: the warning lights go out one by one and the screen reads All clear." }: { label?: string }) {
   const ref = React.useRef<HTMLDivElement>(null);
-  const [play, setPlay] = React.useState(false);
+  const [run, setRun] = React.useState(0);   // 0 = not started; each new number replays it
 
+  // Plays when it comes into view, then replays every few seconds while it stays on screen.
   React.useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Reduced motion: the CSS shows the finished "All clear" state, nothing to play
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer: ReturnType<typeof setInterval> | undefined;
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setPlay(true);
-          io.disconnect();
+        const visible = entries.some((e) => e.isIntersecting);
+        if (visible && !timer) {
+          setRun((r) => r + 1);
+          timer = setInterval(() => setRun((r) => r + 1), LOOP_MS);
+        } else if (!visible && timer) {
+          clearInterval(timer);
+          timer = undefined;
         }
       },
       { threshold: 0.45 },
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      if (timer) clearInterval(timer);
+    };
   }, []);
+  const play = run > 0;
 
   const lightsY = 392;
   const spacing = 64;
@@ -124,7 +137,7 @@ export function ClusterAllClear({ label = "An instrument cluster: the warning li
   return (
     <div ref={ref} className={`cluster hero-art relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#0B0609] ${play ? "is-playing" : ""}`}>
       <style>{CSS}</style>
-      <svg viewBox="0 0 400 500" className="absolute inset-0 h-full w-full" role="img" aria-label={label}>
+      <svg key={run} viewBox="0 0 400 500" className="absolute inset-0 h-full w-full" role="img" aria-label={label}>
         <defs>
           <radialGradient id="cl-bg" cx="50%" cy="44%" r="70%">
             <stop offset="0%" stopColor="#2A1522" />

@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: guide.title,
     description: guide.description,
     alternates: { canonical: `/guides/${guide.slug}` },
-    openGraph: { type: "article", title: guide.title, description: guide.description },
+    // Setting openGraph here replaces the site-wide one, so the share image is named again
+    openGraph: { type: "article", title: guide.title, description: guide.description, images: ["/opengraph-image"] },
   };
 }
 

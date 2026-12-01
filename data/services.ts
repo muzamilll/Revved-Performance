@@ -24,7 +24,7 @@ export const services: Service[] = [
     warranty: true,
     faqs: remapFaqs,
     seoTitle: "Mobile Stage 1 Remap, Romford & Essex",
-    seoDescription: "Mobile Stage 1 ECU remap at your home or work in Romford, East London & Essex. Custom Top Gear Tuning file, health check before and after, lifetime software warranty.",
+    seoDescription: "Mobile Stage 1 ECU remap at your home or work in Romford, East London & Essex. Top Gear Tuning file, health check before and after, lifetime software warranty.",
     whatsappMessage: null
   },
   {

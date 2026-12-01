@@ -9,8 +9,8 @@ import { cn } from "../../lib/utils";
 // Revved for business (brief section 8, 24 Nov). Matches the partner pilot plan, so the site
 // and the outreach say the same thing. Linked from the footer only. No prices on the page.
 export const metadata: Metadata = {
-  title: "Revved for Business: Mobile Tuning, Diagnostics and Servicing for Garages, Dealers and Fleets",
-  description: "Mobile remapping for garages, diagnostics and pre-sale checks for car dealers, fleet servicing for PCO hire, across East London and Essex. We come to your premises. Trade rates on request.",
+  title: "Revved for Business: Garages, Dealers and Fleets",
+  description: "Mobile remapping for garages, pre-sale checks for car dealers and fleet servicing for PCO hire, across East London and Essex. Trade rates on request.",
   alternates: { canonical: "/business" },
 };
 

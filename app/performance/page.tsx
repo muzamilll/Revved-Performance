@@ -15,7 +15,7 @@ import { FaqSection, FinalCall } from "../../components/sections/shared";
 
 export const metadata: Metadata = {
   title: "Mobile ECU Remapping, East London & Essex",
-  description: "Stage 1, Stage 2 and gearbox remaps at your home or work across East London & Essex. Custom Top Gear Tuning files, health check before and after, lifetime software warranty.",
+  description: "Stage 1, Stage 2 and gearbox remaps at your home or work across East London & Essex. Custom Top Gear Tuning files and a lifetime software warranty.",
   alternates: { canonical: "/performance" },
 };
 
