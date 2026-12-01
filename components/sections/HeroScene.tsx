@@ -9,6 +9,7 @@ import * as React from "react";
 const ROUTE = "M-50 390H176Q206 390 206 360V276Q206 246 236 246H350";
 const ROADS = "M-40 390H640M-40 246H640M206-40V520";
 const VB = { x: 140, y: 66, w: 460, h: 368 };
+const PACE = 1.25; // the story plays 25% quicker than its timeline
 
 const JOBS = [
   { ask: "Service is due. Can you do Thursday?", done: "Service complete" },
@@ -95,7 +96,7 @@ export function HeroScene({ jobs = JOBS, className }: { jobs?: { ask: string; do
     let raf = 0, start: number | null = null, loop = 0;
     const tick = (now: number) => {
       if (start === null) start = now;
-      const sec = (now - start) / 1000, ix = Math.floor(sec / T);
+      const sec = ((now - start) / 1000) * PACE, ix = Math.floor(sec / T);
       if (ix !== loop) { loop = ix; setJob(ix); }
       frame(sec % T);
       raf = requestAnimationFrame(tick);

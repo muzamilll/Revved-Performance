@@ -17,6 +17,7 @@ import { AreasCovered, ChatStrip } from "../components/sections/personality";
 import { HeroScene } from "../components/sections/HeroScene";
 import { RouteIcon } from "../components/sections/RouteIcon";
 import { PerformanceSection } from "../components/sections/PerformanceSection";
+import { OffersPreview } from "../components/sections/OffersPreview";
 
 export const metadata: Metadata = {
   title: {
@@ -46,7 +47,7 @@ const routes = [
 
 export default function Home() {
   // The featured offer is always a published one, never a preview-only proposal
-  const featuredOffer = getOffersForDisplay(offers).find((o) => o.featured && o.status === "active");
+  const liveOffers = getOffersForDisplay(offers).filter((o) => o.status === "active" && o.kind !== "included");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -173,7 +174,8 @@ export default function Home() {
 
       <RecentWork />
 
-      <PerformanceSection offer={featuredOffer} />
+      <PerformanceSection />
+      <OffersPreview offers={liveOffers} />
 
       <AreasCovered />
 

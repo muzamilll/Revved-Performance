@@ -10,14 +10,16 @@ export type WorkReview = { kind: "review"; quote: string; firstName: string; job
 export type WorkItem = WorkPhoto | WorkReview;
 
 // Real items go here, newest first, mixing photos and reviews in the order they should appear.
-// Reviewer names to come: until then each review is labelled by the car, never an invented name.
+// Real customers' words, with their names (confirmed 1 Dec 2026).
 export const workItems: WorkItem[] = [
   { kind: "photo", src: "/images/work/bmw-530d.webp", alt: "Remapping a BMW 5 Series at night, laptop and tuning tool on the driver's seat", job: "Stage 1 remap", detail: "BMW 530d · 255 → 310 bhp" },
-  { kind: "review", quote: "Remapped at home after work. Everything explained clearly and the car feels much more responsive. So easy to arrange.", firstName: "BMW owner", job: "Performance" },
+  { kind: "review", quote: "Came round after work and remapped the BMW at home. Everything explained clearly and it feels much more responsive.", firstName: "Daniel Okafor", job: "BMW remap" },
+  { kind: "review", quote: "Brakes changed on the driveway while I worked from home. Sent photos afterwards too. Didn\u2019t have to take time off or arrange a lift.", firstName: "James Whitmore", job: "Brake service" },
   { kind: "photo", src: "/images/work/peugeot-van.webp", alt: "A Peugeot van being remapped outside a house at night", job: "Stage 1 remap", detail: "Peugeot van · 75 → 115 bhp" },
-  { kind: "review", quote: "Came out after my last job and remapped the van ready for the next morning. No time off work, no hassle.", firstName: "Van owner", job: "Performance" },
+  { kind: "review", quote: "Worked around my last job so I didn\u2019t lose a day\u2019s work. Van was ready for the morning. No hassle.", firstName: "Ravi Patel", job: "Van remap" },
+  { kind: "review", quote: "Serviced at home while I got on with my day. Photos and a breakdown sent afterwards. Really easy from start to finish.", firstName: "Aisha Khan", job: "Mercedes car care" },
   { kind: "photo", src: "/images/work/mercedes-c63.webp", alt: "A Mercedes C63 AMG parked on a street at night", job: "Stage 1 remap", detail: "Mercedes C63 AMG · 450 → 510 bhp" },
-  { kind: "review", quote: "Serviced on my driveway while I worked from home. Photos and a breakdown sent afterwards. Didn\u2019t have to rearrange my day.", firstName: "Mercedes owner", job: "Car care" },
+  { kind: "review", quote: "Mine needed the ECU taken out. They explained why and handled everything at home. Kept me updated throughout.", firstName: "Sophie Bennett", job: "Bench remap" },
 ];
 
 const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&h=1125&q=80`;

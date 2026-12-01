@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { EnquiryButton } from "../enquiry/EnquiryButton";
 import { Offer } from "../../types";
 import { formatOfferPrice } from "../../lib/offers";
-import { WhatsAppLink } from "../ui/actions";
+import { PlateInput } from "./PlateInput";
 import { cn } from "../../lib/utils";
 
 // The ECU + TCU bundle, set out like a receipt: what each part costs on its own, the total
@@ -65,15 +65,9 @@ export function GainsByReg({ className }: { className?: string }) {
       <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-plate">Your car</p>
       <h3 className="mt-2 font-display text-[clamp(2rem,4.5vw,2.75rem)] uppercase leading-[0.95] text-cream">What would yours gain?</h3>
       <p className="mt-3 max-w-md text-[16px] leading-relaxed text-white/75">
-        Send your reg for your car&apos;s estimated gains. We&apos;ll reply on WhatsApp with the figures and the price, before anything is booked.
+        Type your reg for your car&apos;s estimated gains. We&apos;ll reply on WhatsApp with the figures and the price, before anything is booked.
       </p>
-      <WhatsAppLink
-        message="Hi Revved, what would my car gain from a remap? My reg is: "
-        variant="secondary"
-        className="mt-6 min-h-[56px] px-7 text-[16px] text-cream"
-      >
-        Send your reg
-      </WhatsAppLink>
+      <PlateInput className="mt-6" />
     </div>
   );
 }

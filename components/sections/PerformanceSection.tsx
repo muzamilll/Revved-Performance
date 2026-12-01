@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BandHeader } from "./Band";
-import { BundleCard, GainsByReg } from "./BundleOffer";
-import { addOnsSummary, performancePrices, performanceTrustLine } from "../../data/performance";
-import { Offer } from "../../types";
+import { GainsByReg } from "./BundleOffer";
+import { performanceTrustLine } from "../../data/performance";
 
-// Home page Performance: the one dark section. The bundle is the headline (a receipt with the
-// saving worked out), the send-your-reg step beside it, then every remap price on one line.
-export function PerformanceSection({ offer }: { offer?: Offer }) {
+// Home page Performance: the one dark section, kept short. What a remap does, the price, and the
+// plate to type your reg into. Offers have their own section after it.
+export function PerformanceSection() {
   return (
     <section id="performance" className="relative isolate overflow-hidden bg-dark py-16 text-cream lg:py-24">
       {/* Oversized outlined word behind the heading. Static. */}
@@ -33,25 +32,21 @@ export function PerformanceSection({ offer }: { offer?: Offer }) {
           ))}
         </ul>
 
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-start lg:gap-16">
-          {offer ? <BundleCard offer={offer} /> : null}
+        {/* One line on what a remap does, the price, and the plate: type your reg. */}
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-end lg:gap-16">
+          <div>
+            <p className="max-w-md text-[17px] leading-relaxed text-white/80">
+              A remap re-tunes the engine&apos;s software for more power and torque, done at your door with the car where it&apos;s parked.
+            </p>
+            <p className="mt-6 flex items-baseline gap-3">
+              <span className="text-[13px] font-bold uppercase tracking-[0.14em] text-white/60">Stage 1 from</span>
+              <span className="font-display text-[56px] leading-none text-plate">£250</span>
+            </p>
+            <Link href="/performance" className="mt-5 inline-flex min-h-[44px] items-center gap-2 text-[15px] font-semibold text-plate underline-offset-4 hover:underline">
+              See all remaps and prices <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
           <GainsByReg />
-        </div>
-
-        {/* Every remap price, on one quiet line */}
-        <div className="mt-12 border-t border-white/10 pt-6 lg:mt-14">
-          <dl className="flex flex-wrap gap-x-10 gap-y-4">
-            {performancePrices.map((p) => (
-              <div key={p.slug}>
-                <dt className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/60">{p.label}</dt>
-                <dd className="mt-0.5 text-[20px] font-bold text-white">{p.price}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-4 text-[14px] leading-relaxed text-white/65">{addOnsSummary}</p>
-          <Link href="/performance" className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-[15px] font-semibold text-plate underline-offset-4 hover:underline">
-            See all remaps and prices <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
         </div>
       </div>
     </section>
