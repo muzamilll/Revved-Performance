@@ -6,7 +6,7 @@ import { cn } from "../../lib/utils";
 
 // The reveal: what lands on WhatsApp when the remap is done. Messages arrive one by one when the
 // phone scrolls into view; the figures fill in last. Reduced motion shows it all at once.
-export function RevealPhone({ car, bhp, nm, photo }: { car: string; bhp: [number, number]; nm: [number, number]; photo?: string }) {
+export function RevealPhone({ car, bhp, nm, photo }: { car: string; bhp?: [number, number]; nm?: [number, number]; photo?: string }) {
   const ref = React.useRef<HTMLDivElement>(null);
   const [step, setStep] = React.useState(0);
 
@@ -41,7 +41,7 @@ export function RevealPhone({ car, bhp, nm, photo }: { car: string; bhp: [number
             <span className="text-[12px] text-white/70">WhatsApp</span>
           </span>
         </div>
-        <div className="flex min-h-[27rem] flex-col gap-2 px-2.5 py-3 text-[13.5px] leading-snug">
+        <div className={cn("flex flex-col gap-2 px-2.5 py-3 text-[13.5px] leading-snug", bhp && nm ? "min-h-[27rem]" : "min-h-[15rem]")}>
           {photo && (
             <div className={cn("max-w-[78%] self-start overflow-hidden rounded-2xl rounded-bl-md bg-white p-1 shadow-[0_1px_1px_rgba(0,0,0,0.08)]", show(1))}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -49,10 +49,17 @@ export function RevealPhone({ car, bhp, nm, photo }: { car: string; bhp: [number
             </div>
           )}
           <p className={cn("max-w-[86%] self-start rounded-2xl rounded-bl-md bg-white px-3 py-2 shadow-[0_1px_1px_rgba(0,0,0,0.08)]", show(2))}>
-            All done. Here&apos;s what your {car} gained:
+            {bhp && nm ? <>All done. Here&apos;s what your {car} gained:</> : <>All done. Here&apos;s your before and after:</>}
           </p>
+          {!(bhp && nm) && (
+            <div className={cn("flex max-w-[86%] items-center gap-3 self-start rounded-2xl rounded-bl-md bg-white px-3 py-2.5 shadow-[0_1px_1px_rgba(0,0,0,0.08)]", show(3))}>
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-plate text-ink"><FileText className="h-5 w-5" aria-hidden="true" /></span>
+              <span className="flex flex-col"><span className="font-semibold">Before and after</span><span className="text-[12px] text-ink-soft">Your car&apos;s figures</span></span>
+            </div>
+          )}
+          {bhp && nm && (
           <div className={cn("max-w-[92%] self-start rounded-2xl rounded-bl-md bg-white p-3 shadow-[0_1px_1px_rgba(0,0,0,0.08)]", show(2))}>
-            {[["Power", bhp, "bhp"], ["Torque", nm, "Nm"]].map(([label, v, unit]) => {
+            {([["Power", bhp, "bhp"], ["Torque", nm, "Nm"]] as const).map(([label, v, unit]) => {
               const [a, b] = v as [number, number];
               return (
                 <div key={label as string} className="py-1.5">
@@ -68,6 +75,7 @@ export function RevealPhone({ car, bhp, nm, photo }: { car: string; bhp: [number
               );
             })}
           </div>
+          )}
           <div className={cn("flex max-w-[86%] items-center gap-3 self-start rounded-2xl rounded-bl-md bg-white px-3 py-2.5 shadow-[0_1px_1px_rgba(0,0,0,0.08)]", show(4))}>
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-plum/10 text-plum"><FileText className="h-5 w-5" aria-hidden="true" /></span>
             <span className="flex flex-col"><span className="font-semibold">Health report</span><span className="text-[12px] text-ink-soft">Before and after</span></span>
@@ -77,7 +85,7 @@ export function RevealPhone({ car, bhp, nm, photo }: { car: string; bhp: [number
           </p>
         </div>
       </div>
-      <figcaption className="mt-2.5 text-center text-[12px] text-white/65">Illustrative. Figures from a real {car} job.</figcaption>
+      <figcaption className="mt-2.5 text-center text-[12px] text-white/65">{bhp ? <>Illustrative. Figures from a real {car} job.</> : "Illustrative."}</figcaption>
     </figure>
   );
 }

@@ -89,7 +89,7 @@ export function ServicePage({
         <>
           <PlainEnglish story={story} />
           <RightForYou story={story} />
-          <OnTheDay />
+          <OnTheDay story={story} />
           <TheReveal story={story} />
         </>
       )}

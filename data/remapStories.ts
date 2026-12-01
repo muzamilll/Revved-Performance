@@ -4,18 +4,27 @@ import { workItems, WorkReview } from "./work";
 // The longer story on each remap's own page: what it is, who it suits, how the day goes,
 // a real result, and what lands on the customer's phone afterwards. One entry per remap page;
 // a page without one keeps the short layout.
+export type DayStep = { icon: "scan" | "wrench" | "save" | "battery" | "chip" | "ecu" | "gearbox" | "check"; title: string; text: string };
+
 export type RemapStory = {
   heroImage?: string;                          // public/images/headers/<name>.webp
+  dayTitle?: string;                           // defaults to "Five steps. No shortcuts."
+  steps?: DayStep[];                           // defaults to the Stage 1 day
   lead: string;                                // the one sentence that opens "In plain English"
   plain: string[];
   goodFor: string[];
   notFor: { text: string; href?: string; link?: string }[];
-  result?: { car: string; bhp: [number, number]; nm: [number, number]; photo: string; review?: WorkReview };
+  // A real job for the reveal. Without figures the phone shows the comparison and health report as files.
+  // Only a review from that same kind of job goes beside it.
+  result?: { car: string; bhp?: [number, number]; nm?: [number, number]; photo?: string; review?: WorkReview };
   goodToKnow: string[];
 };
 
 const bmw = remapResults.find((r) => r.car === "BMW 530d")!;
-const daniel = workItems.find((w): w is WorkReview => w.kind === "review" && w.firstName === "Daniel Okafor");
+const c63 = remapResults.find((r) => r.car === "Mercedes C63 AMG")!;
+const review = (name: string) => workItems.find((w): w is WorkReview => w.kind === "review" && w.firstName === name);
+const daniel = review("Daniel Okafor");
+const sophie = review("Sophie Bennett");
 
 export const remapStories: Record<string, RemapStory> = {
   "stage-1-remap": {
@@ -40,6 +49,131 @@ export const remapStories: Record<string, RemapStory> = {
       "Tell your insurer. A remap is a modification, and most insurers need to know about it.",
       "Your original software is saved before we start, so the car can always go back to standard.",
       "Every remap has our lifetime software warranty. Terms and conditions apply.",
+    ],
+  },
+
+  "stage-1-remap-bench": {
+    heroImage: "stage-1-remap-bench",
+    dayTitle: "Six steps. No shortcuts.",
+    lead: "Some ECUs won't open up through the port. So we take them out and work on them directly.",
+    plain: [
+      "Many newer cars lock their ECU against changes through the diagnostic port. A bench remap gets around that: the ECU is taken out of the car, connected to our tools on the bench, and the Top Gear Tuning file is written to it directly.",
+      "It's the same result as a Stage 1 remap, just a longer, more careful job. It's still done at your home or work, and the ECU goes back in once it's written and checked.",
+    ],
+    goodFor: [
+      "Cars whose ECU is locked to the diagnostic port. Your reg tells us",
+      "Standard cars, petrol or diesel, with no performance parts fitted",
+      "Anyone who was told their car \u201ccan't be remapped\u201d through the port",
+    ],
+    notFor: [
+      { text: "An ECU that can be done through the port. It's quicker and cheaper as", link: "a Stage 1 remap (OBD)", href: "/performance/stage-1-remap" },
+      { text: "A car with a fault or warning light. That needs sorting first, and our health check will show it." },
+      { text: "A car with an upgraded turbo, intake or exhaust.", link: "That's Stage 2", href: "/performance/stage-2-remap" },
+    ],
+    steps: [
+      { icon: "scan", title: "Health check", text: "We scan the car on our diagnostic tool first. If anything's wrong, you hear it before anything changes." },
+      { icon: "wrench", title: "Hardware check", text: "A look over the engine and the parts a remap leans on." },
+      { icon: "ecu", title: "ECU out", text: "The ECU is carefully removed and connected to our tools on the bench." },
+      { icon: "save", title: "Your original file, saved", text: "Its software is read and backed up, so it can always go back to standard." },
+      { icon: "chip", title: "The remap", text: "Your Top Gear Tuning file is written on a steady bench power supply." },
+      { icon: "check", title: "Back in and checked", text: "The ECU goes back in, and the car is checked over before we hand it back." },
+    ],
+    result: { car: c63.car, bhp: c63.bhp, nm: c63.nm, photo: "/images/work/mercedes-c63.webp", review: sophie },
+    goodToKnow: [
+      "It takes longer than a remap through the port, as the ECU has to come out and go back in. We'll give you a time when we agree the job.",
+      "Tell your insurer. A remap is a modification, and most insurers need to know about it.",
+      "Your original software is saved before we start, so the car can always go back to standard.",
+      "Every remap has our lifetime software warranty. Terms and conditions apply.",
+    ],
+  },
+
+  "stage-2-remap": {
+    heroImage: "stage-2-remap",
+    lead: "Stage 1 gets the most from the parts you have. Stage 2 is for when you've upgraded the parts.",
+    plain: [
+      "Once a car has hardware upgrades, such as an uprated intercooler, intake, downpipe or exhaust, the standard software can't make use of them. A Stage 2 file is written for your car with those parts in mind.",
+      "Stage 2 needs the ECU unlocked on the bench first, and that's included in the price. If your car is standard, Stage 1 is the right job, and better value.",
+    ],
+    goodFor: [
+      "Cars that already have supporting hardware upgrades fitted",
+      "Owners who know what's been changed on the car, so the file can match it",
+      "Cars that are healthy and well maintained",
+    ],
+    notFor: [
+      { text: "A standard car with no upgrades.", link: "Stage 1 is the right job", href: "/performance/stage-1-remap" },
+      { text: "A car with a fault or warning light. That needs sorting first, and our health check will show it." },
+      { text: "Anyone not sure what's been fitted. Tell us, and we'll check before quoting." },
+    ],
+    result: { car: "your car" },
+    goodToKnow: [
+      "Tell us every upgrade fitted when you get in touch. The file is written for your exact hardware.",
+      "Tell your insurer. A remap and hardware upgrades are modifications, and insurers need to know.",
+      "Your original software is saved before we start, so the car can always go back to standard.",
+      "Every remap has our lifetime software warranty. Terms and conditions apply.",
+    ],
+  },
+
+  "dsg-gearbox-remap": {
+    heroImage: "dsg-gearbox-remap",
+    lead: "Tune the engine and the gearbox is still working to the old numbers. A gearbox remap brings it up to match.",
+    plain: [
+      "Automatic and DSG gearboxes have their own computer, the TCU. It decides when to change gear, how fast, and how much torque it will take. After an engine remap, those limits can hold the car back.",
+      "A gearbox remap recalibrates the TCU: quicker, firmer shifts, and torque limits raised to match your engine. It's done through the diagnostic port, with the car where it's parked.",
+    ],
+    goodFor: [
+      "DSG and automatic cars that have had, or are having, an engine remap",
+      "Gearboxes that feel slow or hesitant to change",
+      "Cars we can remap the gearbox on. Your reg tells us",
+    ],
+    notFor: [
+      { text: "Manual gearboxes. There's no gearbox computer to remap." },
+      { text: "A gearbox with a fault or warning light. That needs sorting first, and our health check will show it." },
+      { text: "Doing the engine too? It's cheaper together as", link: "the ECU + TCU bundle", href: "/offers#ecu-tcu-stage-1-bundle" },
+    ],
+    steps: [
+      { icon: "scan", title: "Health check", text: "We scan the car, gearbox included, on our diagnostic tool before anything changes." },
+      { icon: "wrench", title: "Hardware check", text: "A look over the car and anything the gearbox relies on." },
+      { icon: "save", title: "Gearbox file, saved", text: "The TCU's original software is read and backed up, so it can always go back." },
+      { icon: "battery", title: "Power kept steady", text: "A battery support unit holds the voltage steady while the file is written." },
+      { icon: "gearbox", title: "The gearbox remap", text: "Shift speed, shift points and torque limits are recalibrated and checked." },
+    ],
+    result: { car: "your car" },
+    goodToKnow: [
+      "Best done with, or after, an engine remap. On its own, the engine's limits stay the same.",
+      "Tell your insurer. A remap is a modification, and most insurers need to know about it.",
+      "Your gearbox's original software is saved, so it can always go back to standard.",
+      "Covered by our lifetime software warranty. Terms and conditions apply.",
+    ],
+  },
+
+  "remap-add-ons": {
+    heroImage: "remap-add-ons",
+    dayTitle: "Added while we're there.",
+    lead: "The extras that make a remap feel like yours. £50 each, added on the same visit.",
+    plain: [
+      "Add-ons are written into your remap file, so there's no second visit and nothing bolted on. Pick any: pops and bangs (a burble on the overrun), speed limiter removal, or launch control.",
+      "Not every car can take every add-on. Send your reg and we'll tell you which ones yours can have before you book.",
+    ],
+    goodFor: [
+      "Anyone booking a remap who wants it to sound or launch differently",
+      "Cars with an existing Revved remap. Ask us about adding one",
+      "Picking exactly what you want: each add-on is £50",
+    ],
+    notFor: [
+      { text: "A car with no remap. Add-ons are added to a remap, not done on their own." },
+      { text: "Pops and bangs if you'd rather keep things quiet for the neighbours." },
+      { text: "Removing the limiter doesn't change the law. Speed limits still apply on the road." },
+    ],
+    steps: [
+      { icon: "scan", title: "Health check", text: "The same check as every remap, before anything changes." },
+      { icon: "save", title: "Your original file, saved", text: "Backed up first, so it can always go back to standard." },
+      { icon: "chip", title: "Written into your file", text: "Your add-ons go into the remap file, so it's one job, one visit." },
+    ],
+    result: { car: "your car" },
+    goodToKnow: [
+      "£50 for each add-on, on top of the remap.",
+      "Tell your insurer about your remap and any add-ons.",
+      "Your original software is saved, so it can always go back to standard.",
     ],
   },
 };

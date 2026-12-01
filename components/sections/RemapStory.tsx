@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, BatteryCharging, Check, Cpu, HardDriveDownload, ScanLine, Wrench, X } from "lucide-react";
+import { ArrowRight, BatteryCharging, Check, CircleCheckBig, Cog, Cpu, HardDriveDownload, MemoryStick, ScanLine, Wrench, X } from "lucide-react";
 import { Band, BandHeader } from "./Band";
 import { RevealPhone } from "./RevealPhone";
 import { PlateInput } from "./PlateInput";
-import { RemapStory } from "../../data/remapStories";
+import { cn } from "../../lib/utils";
+import { DayStep, RemapStory } from "../../data/remapStories";
 
 // A remap page told as a story: what it is, whether it suits your car, how the day goes,
 // a real result, and then the reveal: what lands on your phone when it's done.
@@ -61,32 +62,40 @@ export function RightForYou({ story }: { story: RemapStory }) {
   );
 }
 
-const DAY = [
-  { icon: ScanLine, title: "Health check", text: "We scan the car on our diagnostic tool first. If anything's wrong, you hear it before anything changes." },
-  { icon: Wrench, title: "Hardware check", text: "A look over the engine and the parts a remap leans on." },
-  { icon: HardDriveDownload, title: "Your original file, saved", text: "The car's software is backed up, so it can always go back to standard." },
-  { icon: BatteryCharging, title: "Power kept steady", text: "A battery support unit holds the voltage steady while the file is written." },
-  { icon: Cpu, title: "The remap", text: "Your Top Gear Tuning file is written to the ECU and checked." },
-];
+const ICONS = { scan: ScanLine, wrench: Wrench, save: HardDriveDownload, battery: BatteryCharging, chip: Cpu, ecu: MemoryStick, gearbox: Cog, check: CircleCheckBig };
 
-export function OnTheDay() {
+const DAY: DayStep[] = [
+  { icon: "scan", title: "Health check", text: "We scan the car on our diagnostic tool first. If anything's wrong, you hear it before anything changes." },
+  { icon: "wrench", title: "Hardware check", text: "A look over the engine and the parts a remap leans on." },
+  { icon: "save", title: "Your original file, saved", text: "The car's software is backed up, so it can always go back to standard." },
+  { icon: "battery", title: "Power kept steady", text: "A battery support unit holds the voltage steady while the file is written." },
+  { icon: "chip", title: "The remap", text: "Your Top Gear Tuning file is written to the ECU and checked." },
+];
+const COUNT = ["", "One step", "Two steps", "Three steps", "Four steps", "Five steps", "Six steps"];
+const COLS: Record<number, string> = { 3: "md:grid-cols-3", 4: "md:grid-cols-4", 5: "md:grid-cols-5", 6: "md:grid-cols-3 lg:grid-cols-6" };
+
+export function OnTheDay({ story }: { story: RemapStory }) {
+  const steps = story.steps ?? DAY;
   return (
     <section className="relative isolate overflow-hidden bg-dark py-16 text-cream lg:py-24">
       <div className="mx-auto w-full max-w-[1440px] px-6 md:px-8 lg:px-12">
-        <BandHeader tone="dark" eyebrow="On the day" title="Five steps. No shortcuts." />
-        <ol className="grid gap-3 md:grid-cols-5 md:gap-4">
-          {DAY.map((s, i) => (
-            <li key={s.title} className="relative flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 md:flex-col md:gap-3 md:p-6">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-plate text-ink">
-                <s.icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span className="flex flex-col">
-                <span className="font-display text-[15px] tracking-[0.08em] text-white/50">0{i + 1}</span>
-                <span className="text-[18px] font-bold leading-snug">{s.title}</span>
-                <span className="mt-1 text-[14.5px] leading-relaxed text-white/70">{s.text}</span>
-              </span>
-            </li>
-          ))}
+        <BandHeader tone="dark" eyebrow="On the day" title={story.dayTitle ?? `${COUNT[steps.length]}. No shortcuts.`} />
+        <ol className={cn("grid gap-3 md:gap-4", COLS[steps.length])}>
+          {steps.map((s, i) => {
+            const Icon = ICONS[s.icon];
+            return (
+              <li key={s.title} className="relative flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 md:flex-col md:gap-3 md:p-6">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-plate text-ink">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span className="flex flex-col">
+                  <span className="font-display text-[15px] tracking-[0.08em] text-white/50">0{i + 1}</span>
+                  <span className="text-[18px] font-bold leading-snug">{s.title}</span>
+                  <span className="mt-1 text-[14.5px] leading-relaxed text-white/70">{s.text}</span>
+                </span>
+              </li>
+            );
+          })}
         </ol>
         <p className="mt-8 text-[15px] text-white/60">Then one more thing, and it&apos;s our favourite part.</p>
       </div>
@@ -114,7 +123,7 @@ export function TheReveal({ story }: { story: RemapStory }) {
             </figure>
           )}
         </div>
-        {r && <RevealPhone car={r.car} bhp={r.bhp} nm={r.nm} photo={r.photo} />}
+        <RevealPhone car={r?.car ?? "your car"} bhp={r?.bhp} nm={r?.nm} photo={r?.photo} />
       </div>
     </section>
   );
