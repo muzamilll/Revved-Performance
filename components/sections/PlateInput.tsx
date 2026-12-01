@@ -4,7 +4,6 @@ import * as React from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { buildWhatsAppUrl } from "../../lib/whatsapp";
 import { formatUkReg, isUkReg, normaliseReg } from "../../lib/vehicle";
-import { rememberReg } from "../../lib/my-reg";
 import { cn } from "../../lib/utils";
 
 // The reg typed straight into a UK rear plate, checked as it's typed.
@@ -43,7 +42,7 @@ export function PlateInput({ className }: { className?: string }) {
           <input
             ref={input}
             value={reg}
-            onChange={(e) => { setRaw(e.target.value); setTried(false); rememberReg(e.target.value); }}
+            onChange={(e) => { setRaw(e.target.value); setTried(false); }}
             placeholder="YOUR REG"
             autoComplete="off"
             autoCapitalize="characters"

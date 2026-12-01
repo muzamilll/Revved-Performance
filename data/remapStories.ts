@@ -30,7 +30,7 @@ const sophie = review("Sophie Bennett");
 
 export const remapStories: Record<string, RemapStory> = {
   "stage-1-remap": {
-    heroImage: "stage-1-remap",
+    heroImage: "https://d8j0ntlcm91z4.cloudfront.net/user_3Lq6HjlsKOKwZWURPVwawRpTUIR/hf_20261201_164832_cee4023c-7431-402e-b5dd-8e950730928f.png", // PREVIEW: Higgsfield-hosted until the file is added
     lead: "Your engine is run by a computer, and from the factory it's set to play safe.",
     plain: [
       "That computer, the ECU, ships with software set to suit every market, fuel and driver. A Stage 1 remap rewrites it with a file made for your engine by Top Gear Tuning, so it uses more of the power and torque it already has.",
@@ -55,7 +55,7 @@ export const remapStories: Record<string, RemapStory> = {
   },
 
   "stage-1-remap-bench": {
-    heroImage: "stage-1-remap-bench",
+    heroImage: "https://d8j0ntlcm91z4.cloudfront.net/user_3Lq6HjlsKOKwZWURPVwawRpTUIR/hf_20261201_165552_0bd3723d-526b-463d-a3a8-cb8e4906c3db.png", // PREVIEW: Higgsfield-hosted until the file is added
     dayTitle: "Six steps. No shortcuts.",
     lead: "Some ECUs won't open up through the port. So we take them out and work on them directly.",
     plain: [
@@ -90,7 +90,7 @@ export const remapStories: Record<string, RemapStory> = {
   },
 
   "stage-2-remap": {
-    heroImage: "stage-2-remap",
+    heroImage: "https://d8j0ntlcm91z4.cloudfront.net/user_3Lq6HjlsKOKwZWURPVwawRpTUIR/hf_20261201_170432_6ca955f5-943c-4ea0-aca4-3a110b3cf82b.png", // PREVIEW: Higgsfield-hosted until the file is added
     lead: "Stage 1 gets the most from the parts you have. Stage 2 is for when you've upgraded the parts.",
     plain: [
       "Once a car has hardware upgrades, such as an uprated intercooler, intake, downpipe or exhaust, the standard software can't make use of them. A Stage 2 file is written for your car with those parts in mind.",
@@ -116,7 +116,7 @@ export const remapStories: Record<string, RemapStory> = {
   },
 
   "dsg-gearbox-remap": {
-    heroImage: "dsg-gearbox-remap",
+    heroImage: "https://d8j0ntlcm91z4.cloudfront.net/user_3Lq6HjlsKOKwZWURPVwawRpTUIR/hf_20261201_170856_e1ed4e06-c1a4-4bd1-a5da-5d89fb727372.png", // PREVIEW: Higgsfield-hosted until the file is added
     lead: "Tune the engine and the gearbox is still working to the old numbers. A gearbox remap brings it up to match.",
     plain: [
       "Automatic and DSG gearboxes have their own computer, the TCU. It decides when to change gear, how fast, and how much torque it will take. After an engine remap, those limits can hold the car back.",

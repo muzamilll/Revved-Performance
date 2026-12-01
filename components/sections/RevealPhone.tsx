@@ -1,9 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowRight, FileText } from "lucide-react";
-import { useMyReg } from "../../lib/my-reg";
-import { buildWhatsAppUrl } from "../../lib/whatsapp";
+import { FileText } from "lucide-react";
 import { cn } from "../../lib/utils";
 
 // The reveal: what lands on WhatsApp when the remap is done. Messages arrive one by one when the
@@ -13,7 +11,6 @@ const DEFAULT_FILES = [{ title: "Before and after", sub: "Your car\u2019s figure
 export function RevealPhone({ car, bhp, nm, photo, files }: { car: string; bhp?: [number, number]; nm?: [number, number]; photo?: string; files?: { title: string; sub: string }[] }) {
   const ref = React.useRef<HTMLDivElement>(null);
   const [step, setStep] = React.useState(0);
-  const myReg = useMyReg();
 
   React.useEffect(() => {
     const el = ref.current;
@@ -24,7 +21,7 @@ export function RevealPhone({ car, bhp, nm, photo, files }: { car: string; bhp?:
       if (!e.isIntersecting) return;
       io.disconnect();
       if (still) { setStep(9); return; }
-      [1, 2, 3, 4, 5, 6].forEach((n, i) => timers.push(setTimeout(() => setStep(n), 300 + i * 900 + (n === 6 ? 700 : 0))));
+      [1, 2, 3, 4, 5].forEach((n, i) => timers.push(setTimeout(() => setStep(n), 300 + i * 900)));
     }, { threshold: 0.35 });
     io.observe(el);
     return () => { io.disconnect(); timers.forEach(clearTimeout); };
@@ -88,30 +85,6 @@ export function RevealPhone({ car, bhp, nm, photo, files }: { car: string; bhp?:
           <p className={cn("max-w-[86%] self-start rounded-2xl rounded-bl-md bg-white px-3 py-2 shadow-[0_1px_1px_rgba(0,0,0,0.08)]", show(5))}>
             Your original file is saved too, if you ever want it back.
           </p>
-          {/* The last message is about them: their own plate once they've typed it anywhere on the site */}
-          <div className={cn("mt-1 max-w-[90%] self-start rounded-2xl rounded-bl-md bg-white px-3 py-2.5 shadow-[0_1px_1px_rgba(0,0,0,0.08)]", show(6))}>
-            {myReg ? (
-              <>
-                <span className="flex items-center gap-2">
-                  <span className="inline-flex overflow-hidden rounded-[3px] border border-ink font-display text-[15px] leading-none">
-                    <span className="bg-[#1E4FB0] px-1 pb-0.5 pt-1 text-[8px] font-sans font-bold text-white">UK</span>
-                    <span className="bg-plate px-1.5 pb-0.5 pt-1 tracking-[0.05em]">{myReg}</span>
-                  </span>
-                  <span className="font-semibold">is next.</span>
-                </span>
-                <a
-                  href={buildWhatsAppUrl(`Hi Revved, what would my car gain from a remap? My reg is ${myReg}.`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-semibold text-plum underline underline-offset-2"
-                >
-                  Get {myReg}&apos;s figures <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </>
-            ) : (
-              <span><span className="font-semibold">Yours is next.</span> Type your reg into the plate below and we&apos;ll send its figures.</span>
-            )}
-          </div>
         </div>
       </div>
       <figcaption className="mt-2.5 text-center text-[12px] text-white/65">{bhp ? <>Illustrative. Figures from a real {car} job.</> : "Illustrative."}</figcaption>

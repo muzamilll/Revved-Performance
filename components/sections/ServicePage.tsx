@@ -82,7 +82,7 @@ export function ServicePage({
           <HeroPriceBox label={job.name} price={job.price} note={priceNote} />
         }
         promises={trustLine}
-        image={story?.heroImage ? { name: story.heroImage, alt: `${job.name} at the customer's home` } : undefined}
+        image={story?.heroImage ? { name: story.heroImage, alt: job.name } : undefined}
       />
 
       {story && (
