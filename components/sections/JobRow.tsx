@@ -12,6 +12,7 @@ export function JobRow({
   price,
   description,
   includes,
+  includesLabel,
   note,
   tone = "cream",
   anchor,
@@ -22,6 +23,7 @@ export function JobRow({
   price: string;
   description: string;
   includes?: string[];
+  includesLabel?: string;  // what the list is, when it isn't "what's included", e.g. "the add-ons"
   note?: string;           // small print under the job, e.g. the emissions disclaimer
   tone?: "cream" | "dark";
   anchor?: string;
@@ -53,8 +55,8 @@ export function JobRow({
                 dark ? "text-white" : "text-plum"
               )}
             >
-              <span className="group-open:hidden">What&apos;s included</span>
-              <span className="hidden group-open:inline">Hide what&apos;s included</span>
+              <span className="group-open:hidden">{includesLabel ? `See ${includesLabel}` : "What\u2019s included"}</span>
+              <span className="hidden group-open:inline">{includesLabel ? `Hide ${includesLabel}` : "Hide what\u2019s included"}</span>
               <ChevronDown className="h-4 w-4 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
             </summary>
             <ul className="grid gap-x-6 gap-y-1.5 pb-1 pt-1 text-[15px] sm:grid-cols-2">

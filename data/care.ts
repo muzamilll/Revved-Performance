@@ -379,14 +379,14 @@ export function getCareCategory(slug: string): CareCategory | undefined {
 export const howItWorks: { title: string; text: string }[] = [
   {
     title: "Tell us the job",
-    text: "Pick the job and add your registration and postcode. It takes about a minute.",
+    text: "On the site or on WhatsApp. About a minute.",
   },
   {
-    title: "We reply on WhatsApp",
-    text: "With the price for your car and a time that suits you.",
+    title: "We agree it on WhatsApp",
+    text: "The price, any deposit and a time that suits you.",
   },
   {
     title: "We come to you",
-    text: "At your home or work, 7am to midnight. The price, any deposit and the time are agreed with you on WhatsApp.",
+    text: "Home or work, 7am to midnight. Sorted where it's parked.",
   },
 ];

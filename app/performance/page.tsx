@@ -6,8 +6,6 @@ import { site } from "../../data/site";
 import { getOffersForDisplay } from "../../lib/offers";
 import { absoluteUrl, areaServedLd, getSiteUrl } from "../../lib/seo";
 import { getWhatsAppNumber } from "../../lib/whatsapp";
-import { EnquiryButton } from "../../components/enquiry/EnquiryButton";
-import { WhatsAppLink } from "../../components/ui/actions";
 import { TrackView } from "../../components/analytics/TrackView";
 import { PageHero, HeroPriceBox } from "../../components/sections/PageHero";
 import { BandHeader } from "../../components/sections/Band";
@@ -48,15 +46,12 @@ export default function PerformancePage() {
       <PageHero
         tone="dark"
         crumb="Performance"
-        image={{ name: "performance", alt: "ECU remapping at your door with Revved Performance" }}
+        backdrop={{ src: "/images/hero-r8.webp", alt: "A grey Audi R8 with a Revved number plate on a road at sunset", focus: "50% 72%" }}
         chip="Top Gear Tuning agent"
         title="More from your car."
         intro={<p>ECU and gearbox remapping at your home or work, with a file written for your engine and a lifetime software warranty.</p>}
         aside={
-          <HeroPriceBox label={stage1.name} price={stage1.price} note="The exact price depends on your car.">
-            <EnquiryButton choice={stage1.id} className="w-full min-h-[56px] text-[16px]" />
-            <WhatsAppLink className="w-full min-h-[48px] text-white" />
-          </HeroPriceBox>
+          <HeroPriceBox label={stage1.name} price={stage1.price} note="The exact price depends on your car." />
         }
         promises={performanceTrustLine}
       />

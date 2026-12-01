@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ChevronDown } from "lucide-react";
+import { BadgeCheck, ChevronDown, MapPin, MessageCircle } from "lucide-react";
 import { EnquiryButton } from "../enquiry/EnquiryButton";
 import { WhatsAppLink, CallLink } from "../ui/actions";
 import { Band, BandHeader, Eyebrow, Heading, cardClass } from "./Band";
@@ -28,19 +28,28 @@ export function PromiseRow({ items, className }: { items: string[]; className?: 
 }
 
 export function HowItWorks() {
+  // Same look as the home page: three cards on a rail, an icon, the step, one short line.
+  const icons = [MessageCircle, BadgeCheck, MapPin];
   return (
     <Band className="border-t border-line">
       <BandHeader eyebrow="How it works" title="From message to done." />
-      <ol className="grid gap-4 lg:grid-cols-3 lg:gap-5">
-        {howItWorks.map((item, i) => (
-          <li key={item.title} className={cn(cardClass.cream, "flex gap-4 p-6 lg:flex-col lg:gap-3 lg:p-7")}>
-            <span aria-hidden="true" className="w-6 shrink-0 font-accent text-[32px] italic leading-none text-plum">{i + 1}</span>
-            <div>
-              <h3 className="text-[19px] font-semibold tracking-[-0.01em]">{item.title}</h3>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">{item.text}</p>
-            </div>
-          </li>
-        ))}
+      <ol className="relative grid gap-3 lg:grid-cols-3 lg:gap-5">
+        <span aria-hidden="true" className="absolute bottom-10 left-[27px] top-10 w-0 border-l-2 border-dashed border-plum/30 lg:hidden" />
+        {howItWorks.map((item, i) => {
+          const Icon = icons[i] ?? MapPin;
+          return (
+            <li key={item.title} className="relative flex items-center gap-4 rounded-2xl border border-line bg-white p-4 pr-5 sm:gap-5 lg:flex-col lg:items-start lg:p-7">
+              <span className="relative grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full bg-plum text-white ring-[6px] ring-white lg:h-11 lg:w-11 lg:ring-0">
+                <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+              </span>
+              <span className="flex min-w-0 flex-col">
+                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-plum">Step {i + 1}</span>
+                <span className="mt-0.5 text-[18px] font-bold leading-snug tracking-[-0.01em] sm:text-[19px]">{item.title}</span>
+                <span className="mt-0.5 text-[15px] leading-snug text-ink-soft">{item.text}</span>
+              </span>
+            </li>
+          );
+        })}
       </ol>
     </Band>
   );

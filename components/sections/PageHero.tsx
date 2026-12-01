@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "../layout/layout-primitives";
 import { PromiseRow } from "./shared";
 import { HeaderImage, hasHeaderSlot } from "./HeaderImage";
+import { Img } from "../ui/Img";
 import { cn } from "../../lib/utils";
 
 // The hero for every inner page: breadcrumb, chip, heading, intro, and a price box on the right.
@@ -17,6 +18,7 @@ export function PageHero({
   aside,
   promises,
   image,
+  backdrop,
 }: {
   tone?: "plum" | "dark";
   crumb: string;
@@ -27,8 +29,9 @@ export function PageHero({
   aside?: React.ReactNode;
   promises?: string[];
   image?: { name: string; alt: string };   // page header image (public/images/headers/<name>.webp)
+  backdrop?: { src: string; alt: string; focus?: string };   // a photo filling the whole hero, text over it
 }) {
-  const withImage = !!image && hasHeaderSlot(image.name);
+  const withImage = !backdrop && !!image && hasHeaderSlot(image.name);
   const heading = (
     <>
       {chip && (
@@ -48,12 +51,21 @@ export function PageHero({
     <section
       className={cn("relative isolate overflow-hidden text-white", tone === "plum" ? "bg-plum" : "bg-dark")}
       style={
-        tone === "dark"
+        tone === "dark" && !backdrop
           ? { backgroundImage: "radial-gradient(ellipse 900px 520px at 70% 0%, rgba(105,60,86,0.85), rgba(105,60,86,0) 70%)" }
           : undefined
       }
     >
-      <Container className="pt-5 pb-8 lg:pt-10 lg:pb-12">
+      {backdrop && (
+        <>
+          <div className="absolute inset-x-0 top-0 -z-20 h-[56%] md:h-full">
+            <Img src={backdrop.src} alt={backdrop.alt} fill preload sizes="100vw" className="object-cover" style={{ objectPosition: backdrop.focus ?? "50% 50%" }} />
+          </div>
+          {/* Darkens the photo where the words sit: from below on phones, from the left on wider screens */}
+          <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(21,11,18,1)_44%,rgba(21,11,18,0.2)_70%,rgba(21,11,18,0.1)_100%)] md:bg-[linear-gradient(to_right,rgba(21,11,18,0.95)_25%,rgba(21,11,18,0.6)_55%,rgba(21,11,18,0.15)_100%)]" />
+        </>
+      )}
+      <Container className={cn("pt-5 pb-8 lg:pt-10 lg:pb-12", backdrop && "pt-[34vh] md:pt-10 lg:min-h-[640px] lg:pt-16")}>
         <nav aria-label="Breadcrumb" className="hero-rise text-[13px] text-white/70" style={{ "--i": 0 } as React.CSSProperties}>
           <ol className="flex min-w-0 items-center gap-2">
             <li><Link href="/" className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-white hover:underline">Home</Link></li>
@@ -92,13 +104,13 @@ export function PageHero({
 }
 
 // The price box in a page hero
-export function HeroPriceBox({ label, price, note, children }: { label: string; price: string; note?: string; children: React.ReactNode }) {
+export function HeroPriceBox({ label, price, note, children }: { label: string; price: string; note?: string; children?: React.ReactNode }) {
   return (
     <div className="rounded-xl border border-white/20 bg-white/[0.08] p-5 lg:p-6">
       <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-white/70">{label}</p>
       <p className="mt-1.5 text-[32px] font-bold leading-tight tracking-[-0.02em] text-plate lg:text-[36px]">{price}</p>
       {note && <p className="mt-2 text-[14px] leading-relaxed text-white/75">{note}</p>}
-      <div className="mt-5 flex flex-col gap-2.5">{children}</div>
+      {children && <div className="mt-5 flex flex-col gap-2.5">{children}</div>}
     </div>
   );
 }

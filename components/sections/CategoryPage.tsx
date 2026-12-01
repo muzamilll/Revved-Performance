@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { EnquiryButton } from "../enquiry/EnquiryButton";
 import { TrackView } from "../analytics/TrackView";
 import { CareIcon } from "./CareIcon";
 import { FaqSection, FinalCall, HowItWorks } from "./shared";
@@ -74,9 +73,7 @@ export function CategoryPage({ category }: { category: CareCategory }) {
         title={category.heroTitle}
         intro={<p>{category.heroIntro}</p>}
         aside={
-          <HeroPriceBox label={category.heroLabel ?? primaryJob.name} price={category.heroPrice} note={category.heroPriceNote}>
-            <EnquiryButton choice={primaryJob.id} timing={batteries ? "asap" : undefined} className="w-full min-h-[56px] text-[16px]" />
-          </HeroPriceBox>
+          <HeroPriceBox label={category.heroLabel ?? primaryJob.name} price={category.heroPrice} note={category.heroPriceNote} />
         }
         promises={category.trustLine}
       />

@@ -23,6 +23,7 @@ export const remapJobs = remapServices.map((s) => ({
   price: formatServicePrice(s, EACH.has(s.slug) ? " each" : ""),
   description: s.shortDescription ?? "",
   includes: s.includedItems ?? undefined,
+  includesLabel: EACH.has(s.slug) ? "the add-ons" : undefined,
   note: s.emissionsRelated ? emissionsDisclaimer : undefined,
   seoTitle: s.seoTitle,
   seoDescription: s.seoDescription,

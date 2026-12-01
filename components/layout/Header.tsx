@@ -169,9 +169,25 @@ export function Header() {
               ))}
             </ul>
 
-            <p className="pt-7 pb-1 text-[12px] font-bold uppercase tracking-[0.18em] text-white/70">Tuning and offers</p>
+            <p className="pt-7 pb-1 text-[12px] font-bold uppercase tracking-[0.18em] text-white/70">Tuning</p>
             <ul>
-              {otherLinks.map((link) => (
+              {otherLinks.filter((link) => link.href !== "/offers").map((link) => (
+                <li key={link.href} className="border-b border-white/15">
+                  <Link
+                    href={link.href}
+                    onClick={() => closeMenu(false)}
+                    aria-current={isCurrent(link.href) ? "page" : undefined}
+                    className="flex min-h-[56px] items-center justify-between text-[22px] font-semibold tracking-[-0.01em] aria-[current=page]:text-plate"
+                  >
+                    {link.label}
+                    <ChevronRight className="h-5 w-5 text-white/60" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="pt-7 pb-1 text-[12px] font-bold uppercase tracking-[0.18em] text-white/70">Offers</p>
+            <ul>
+              {otherLinks.filter((link) => link.href === "/offers").map((link) => (
                 <li key={link.href} className="border-b border-white/15">
                   <Link
                     href={link.href}

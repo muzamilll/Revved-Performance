@@ -1,7 +1,5 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { EnquiryButton } from "../enquiry/EnquiryButton";
-import { WhatsAppLink } from "../ui/actions";
 import { TrackView } from "../analytics/TrackView";
 import { PageHero, HeroPriceBox } from "./PageHero";
 import { Band, BandHeader, cardClass, cardInteractive } from "./Band";
@@ -77,17 +75,14 @@ export function ServicePage({
         title={job.name}
         intro={<p>{job.description}</p>}
         aside={
-          <HeroPriceBox label={job.name} price={job.price} note={priceNote}>
-            <EnquiryButton choice={job.id} className="w-full min-h-[56px] text-[16px]" />
-            <WhatsAppLink className="w-full min-h-[48px] text-white" />
-          </HeroPriceBox>
+          <HeroPriceBox label={job.name} price={job.price} note={priceNote} />
         }
         promises={trustLine}
       />
 
       {(job.includes?.length || job.note) && (
         <Band tone={dark ? "dark" : "cream"}>
-          <BandHeader tone={dark ? "dark" : "cream"} eyebrow={job.name} title="What's included" />
+          <BandHeader tone={dark ? "dark" : "cream"} eyebrow={job.name} title={job.id.endsWith("add-ons") ? "£50 each. Pick any." : "What's included"} />
           {job.includes && job.includes.length > 0 && (
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
               {job.includes.map((item) => (
