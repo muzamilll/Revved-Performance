@@ -1,74 +1,81 @@
 import { Metadata } from "next";
-import { BadgeCheck, Clock, Handshake, MapPin, ScanLine, ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { site } from "../../data/site";
-import { workItems, type WorkPhoto, type WorkReview } from "../../data/work";
-import { remapResults } from "../../data/results";
 import { PageHero } from "../../components/sections/PageHero";
 import { Band, BandHeader, cardClass } from "../../components/sections/Band";
 import { FaqSection } from "../../components/sections/shared";
+import { TwoPaths } from "../../components/sections/TwoPaths";
+import { JobReportPhone } from "../../components/sections/JobReportPhone";
 import { WhatsAppLink } from "../../components/ui/actions";
-import { Img } from "../../components/ui/Img";
 import { cn } from "../../lib/utils";
 
-// Revved for business. The page's one job: make a garage, dealer or partner comfortable saying
-// yes to a first conversation. Remaps lead (where Revved is different and the margin is);
-// car care for fleets and dealers is offered too. Fees, rates and terms live in the outreach,
-// not here. Each section has an id so outreach messages can link straight to it.
+// Revved for business. One story: the work you can't do, can't fit in or can't wait for, done at
+// your premises, and why that's a win for both sides. Trust without reviews: you see everything
+// (the job report), and you only have to try us on one vehicle. Fees, rates and terms live in the
+// outreach, not here. Sections have ids so outreach messages can link straight to them.
 export const metadata: Metadata = {
-  title: "Trade Remapping for Garages, East London & Essex",
-  description: "Stage 1, Stage 2 and gearbox remaps at your workshop, for garages, dealers and fitters across East London & Essex. Your customer stays yours. Trade rates on request.",
+  title: "Mobile Mechanic for Garages & Fleets, East London",
+  description: "Servicing, diagnostics, software and remaps at your premises for garages, fleets and dealers across East London & Essex. Try us on one vehicle.",
   alternates: { canonical: "/business" },
 };
 
 const TRADE_MESSAGE = "Hi Revved, trade enquiry.\nBusiness: \nReg: \nWhat it needs: ";
-const PARTNER_MESSAGE = "Hi Revved, I'd like to talk about a partnership. I run a car club / I'm a creator: ";
+const PARTNER_MESSAGE = "Hi Revved, I'd like to talk about a partnership. I run a car club / I'm a creator / I have a business: ";
 
-const reasons = [
-  { icon: BadgeCheck, title: "Authorised Top Gear Tuning agent", text: "Custom files for each car, checked against the reg before we quote." },
-  { icon: ScanLine, title: "Health check before and after", text: "The original file is saved first, so any car can go back to standard." },
-  { icon: Handshake, title: "Your customer stays yours", text: "We never sell to your customer behind your back. Your name on the job, if you want it." },
-  { icon: Clock, title: "At your premises, 7am to midnight", text: "Early or late, so we don't get in the way of your day. Price agreed before we start." },
+const youGet = [
+  "Work you'd turn away, done at yours and billed by you",
+  "Vehicles back earning the same day, not next week",
+  "Your customer stays yours, always",
+  "No kit to buy, no bay tied up",
+];
+const weGet = [
+  "Work on our quieter days",
+  "Vehicles we'd never reach on our own",
+  "A partner to send work back to: MOTs, tyres, bodywork",
 ];
 
-const steps = [
-  { title: "Send the reg", text: "And what the car needs. A message on WhatsApp is enough." },
-  { title: "We quote", text: "Checked for that exact car. You agree the price and a time." },
-  { title: "We do it at yours", text: "At your workshop or forecourt. Before and after figures sent to you." },
-];
-
-const partners = [
-  { id: "garages", title: "Specialist garages and MOT centres", text: "Customers ask about tuning. Book us in instead of sending them elsewhere." },
-  { id: "fitters", title: "Exhaust and performance fitters", text: "Hardware fitted? We map it to match, Stage 2 included." },
-  { id: "dealers", title: "Car dealers", text: "Remaps for buyers, plus diagnostics, batteries and pre-sale checks on stock." },
-  { id: "fleets", title: "Fleets", text: "Servicing, brakes and batteries where the cars are parked." },
-  { id: "referrers", title: "Detailers, wrap and tyre shops", text: "Your customers ask who to trust with their car. Send them our way." },
+const who = [
+  {
+    id: "garages",
+    title: "Garages and MOT centres",
+    lead: "The jobs you turn away, or can't fit in.",
+    points: ["Remaps, gearbox and software work", "Coding, DPF and fault-finding", "Overflow when the bays are full"],
+  },
+  {
+    id: "fleets",
+    title: "Fleets, vans and trucks",
+    lead: "Every day off the road costs you.",
+    points: ["Servicing, brakes and batteries on site", "Checks and diagnostics, early or late", "Software and economy tuning for high-mileage vehicles"],
+  },
+  {
+    id: "dealers",
+    title: "Car dealers",
+    lead: "Stock sorted on the forecourt, not in a queue.",
+    points: ["Diagnostics and checks before sale", "Batteries on cars that sit", "Remaps for buyers who ask"],
+  },
 ];
 
 const faqs = [
-  { question: "Will you take our customers?", answer: "No. On trade work the customer is yours: you book us and bill them. We don't sell other work to them behind your back." },
-  { question: "Which cars can you remap?", answer: "Most cars and vans. Send the reg and we check it with Top Gear Tuning before quoting. Some ECUs need bench work, and we'll tell you before we start." },
+  { question: "Will you take our customers?", answer: "No. When you book us, the customer is yours and you bill them. We never sell other work to them behind your back." },
+  { question: "What can you work on?", answer: "Cars and vans, and many trucks. Send the reg and what it needs, and we'll tell you straight away if it's something we can do." },
   { question: "Where do you work?", answer: `At your premises, anywhere within about 20 miles of Ilford, across ${site.serviceAreaSummary}. Further out, ask us.` },
-  { question: "What do trade rates look like?", answer: "They depend on the job and how often you send work. Tell us about your business and we'll send them over." },
-  { question: "Do you only do remaps?", answer: "No. For dealers and fleets we also do diagnostics, batteries, servicing and brakes." },
+  { question: "What do trade rates look like?", answer: "They depend on the work and how often you need us. Try us on one vehicle first, then we'll talk rates." },
 ];
 
 export default function BusinessPage() {
-  const photos = workItems.filter((w): w is WorkPhoto => w.kind === "photo" && /remap/i.test(w.job));
-  const review = workItems.find((w): w is WorkReview => w.kind === "review" && /remap/i.test(w.job));
-
   return (
     <>
       <PageHero
         tone="dark"
         crumb="Revved for business"
-        image={{ name: "stage-1-remap-bench", alt: "A car ECU on the workbench, wired to a programming tool and a laptop" }}
         chip="Trade"
-        title="Trade remapping, at your workshop."
-        intro={<p>Stage 1, Stage 2 and gearbox remaps for garages, dealers and fitters across {site.serviceAreaSummary}. Your customer stays yours.</p>}
+        title="The work you can't fit in. Done at yours."
+        intro={<p>Servicing, checks, diagnostics, software and remaps for garages, fleets and dealers across {site.serviceAreaSummary}. At your premises, early or late.</p>}
+        visual={<TwoPaths />}
         aside={
           <div className="rounded-xl border border-white/20 bg-white/[0.08] p-5 lg:p-6">
-            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-white/70">Got a car this week?</p>
-            <p className="mt-2 text-[20px] font-semibold leading-snug">Send us the reg and what it needs. We&apos;ll quote it.</p>
+            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-white/70">Try us on one vehicle</p>
+            <p className="mt-2 text-[20px] font-semibold leading-snug">No contract. Send one reg and judge us on that job.</p>
             <WhatsAppLink variant="primary" message={TRADE_MESSAGE} className="mt-5 w-full min-h-[56px] text-[16px]">
               Send a reg
             </WhatsAppLink>
@@ -76,94 +83,99 @@ export default function BusinessPage() {
         }
       />
 
-      <Band id="why">
-        <BandHeader eyebrow="Why work with us" title="A tuner you can put your name to." />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-          {reasons.map(({ icon: Icon, title, text }) => (
-            <li key={title} className={cn(cardClass.cream, "p-6")}>
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-plum/10 text-plum">
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <h3 className="mt-4 text-[18px] font-semibold leading-snug tracking-[-0.01em]">{title}</h3>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">{text}</p>
-            </li>
-          ))}
-        </ul>
-      </Band>
-
-      <Band id="proof" tone="dark">
-        <BandHeader tone="dark" eyebrow="Real jobs" title="Recent remaps." />
-        <ul className="grid gap-4 sm:grid-cols-3 lg:gap-5">
-          {photos.slice(0, 3).map((p) => {
-            const r = remapResults.find((x) => p.detail.startsWith(x.car.split(" ")[0]));   // match by make
-            return (
-              <li key={p.src} className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.04]">
-                <div className="relative aspect-[4/3]">
-                  <Img src={p.src} alt={p.alt} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover" />
-                </div>
-                <div className="p-5">
-                  <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-white/60">{r ? `${r.stage} · ${r.detail}` : p.job}</p>
-                  <p className="mt-1 text-[18px] font-semibold">{r ? r.car : p.detail}</p>
-                  {r && (
-                    <p className="mt-2 text-[15px] text-white/80">
-                      <span className="font-semibold text-plate">{r.bhp[0]} → {r.bhp[1]} bhp</span>
-                      <span className="mx-2 text-white/30">·</span>
-                      {r.nm[0]} → {r.nm[1]} Nm
-                    </p>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-        {review && (
-          <figure className="mt-8 max-w-2xl">
-            <blockquote className="text-[19px] leading-relaxed text-white/90">&ldquo;{review.quote}&rdquo;</blockquote>
-            <figcaption className="mt-3 text-[14px] text-white/60">{review.firstName} · {review.job}</figcaption>
-          </figure>
-        )}
-      </Band>
-
-      <Band id="how">
-        <BandHeader eyebrow="How trade jobs work" title="One message to start." />
-        <ol className="grid gap-4 lg:grid-cols-3 lg:gap-5">
-          {steps.map((s, i) => (
-            <li key={s.title} className={cn(cardClass.cream, "p-6")}>
-              <span aria-hidden="true" className="font-accent text-[32px] italic leading-none text-plum">{i + 1}</span>
-              <h3 className="mt-3 text-[18px] font-semibold tracking-[-0.01em]">{s.title}</h3>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">{s.text}</p>
-            </li>
-          ))}
-        </ol>
+      <Band id="win-win">
+        <BandHeader eyebrow="Why it works" title="A win for you. A win for us." />
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-5">
+          <div className={cn(cardClass.cream, "p-6 lg:p-8")}>
+            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-plum">You get</p>
+            <ul className="mt-4 flex flex-col gap-3 text-[17px]">
+              {youGet.map((t) => (
+                <li key={t} className="flex items-start gap-3">
+                  <Check className="mt-1 h-5 w-5 shrink-0 text-plum" aria-hidden="true" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-xl bg-plum p-6 text-white lg:p-8">
+            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-plum-tint">We get</p>
+            <ul className="mt-4 flex flex-col gap-3 text-[17px]">
+              {weGet.map((t) => (
+                <li key={t} className="flex items-start gap-3">
+                  <Check className="mt-1 h-5 w-5 shrink-0 text-plate" aria-hidden="true" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 border-t border-white/15 pt-4 text-[15px] leading-relaxed text-white/75">No catch. We&apos;re building a business on work done well, and on partners who send more of it.</p>
+          </div>
+        </div>
       </Band>
 
       <Band id="who" className="border-t border-line">
-        <BandHeader eyebrow="Who we work with" title="Built around how your business runs." />
-        <ul className="grid gap-x-10 border-t border-line sm:grid-cols-2">
-          {partners.map((p) => (
-            <li key={p.id} id={p.id} className="scroll-mt-24 border-b border-line py-5">
-              <h3 className="text-[18px] font-semibold tracking-[-0.01em]">{p.title}</h3>
-              <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{p.text}</p>
+        <BandHeader eyebrow="Who it's for" title="Built around how your business runs." />
+        <ul className="grid gap-4 lg:grid-cols-3 lg:gap-5">
+          {who.map((w) => (
+            <li key={w.id} id={w.id} className={cn(cardClass.cream, "scroll-mt-24 p-6")}>
+              <h3 className="text-[20px] font-semibold tracking-[-0.01em]">{w.title}</h3>
+              <p className="mt-1 text-[16px] text-ink-soft">{w.lead}</p>
+              <ul className="mt-4 flex flex-col gap-2 text-[15px]">
+                {w.points.map((p) => (
+                  <li key={p} className="flex items-start gap-2.5">
+                    <Check className="mt-[3px] h-4 w-4 shrink-0 text-plum" aria-hidden="true" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ul>
-        <WhatsAppLink variant="secondary" message={TRADE_MESSAGE} className="mt-8 px-6 text-plum hover:bg-plum/10">
-          Talk to us about trade work <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </WhatsAppLink>
+      </Band>
+
+      <Band id="report" tone="dark">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16">
+          <div>
+            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-white/70">You see everything</p>
+            <h2 className="mt-3 text-[clamp(2rem,6vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.02em]">Every job ends with a report.</h2>
+            <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-white/80">
+              Photos, what we checked, what we did and the figures before and after, sent to you on WhatsApp the moment we finish. One for every vehicle. Forward it to your customer, or keep it for your records.
+            </p>
+            <ul className="mt-6 flex flex-col gap-2.5 text-[16px] text-white/85">
+              {["The price agreed before we start", "The original software saved on every software job", "Nothing done that you didn't approve"].map((t) => (
+                <li key={t} className="flex items-start gap-3">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-plate" aria-hidden="true" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <JobReportPhone />
+        </div>
+      </Band>
+
+      <Band id="start" tone="plum">
+        <div className="flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+          <div>
+            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-white/70">Start small</p>
+            <h2 className="mt-3 font-display text-[clamp(2.5rem,8vw,5rem)] uppercase leading-[0.95]">Try us on one vehicle.</h2>
+            <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-white/80">No contract, no commitment. Send one reg and what it needs. If we don&apos;t earn the next one, you&apos;ve lost nothing.</p>
+          </div>
+          <WhatsAppLink variant="primary" message={TRADE_MESSAGE} className="min-h-[56px] shrink-0 px-7 text-[16px]">
+            Send a reg <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </WhatsAppLink>
+        </div>
       </Band>
 
       <FaqSection id="questions" title="Trade questions." items={faqs} />
 
-      <Band id="partners" tone="plum">
+      <Band id="partners" className="border-t border-line">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
           <div>
-            <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-white/70">
-              <MapPin className="h-4 w-4" aria-hidden="true" /> Car clubs and creators
-            </p>
+            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-plum">Detailers, tyre shops, car clubs and creators</p>
             <h2 className="mt-3 text-[clamp(1.9rem,6.4vw,2.875rem)] font-medium leading-[1.08] tracking-[-0.02em]">Let&apos;s work together.</h2>
-            <p className="mt-3 max-w-xl text-[17px] leading-relaxed text-white/80">Run a car club, a meet or a local channel? Ask us about a partner code for your members.</p>
+            <p className="mt-3 max-w-xl text-[17px] leading-relaxed text-ink-soft">Your customers or followers ask who to trust with their car? Ask us about a partner code.</p>
           </div>
-          <WhatsAppLink message={PARTNER_MESSAGE} className="min-h-[56px] shrink-0 px-7 text-[16px] text-white">
+          <WhatsAppLink message={PARTNER_MESSAGE} className="min-h-[56px] shrink-0 px-7 text-[16px] text-plum hover:bg-plum/10">
             Message us on WhatsApp
           </WhatsAppLink>
         </div>
