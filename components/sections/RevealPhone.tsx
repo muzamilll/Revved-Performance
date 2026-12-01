@@ -6,7 +6,9 @@ import { cn } from "../../lib/utils";
 
 // The reveal: what lands on WhatsApp when the remap is done. Messages arrive one by one when the
 // phone scrolls into view; the figures fill in last. Reduced motion shows it all at once.
-export function RevealPhone({ car, bhp, nm, photo }: { car: string; bhp?: [number, number]; nm?: [number, number]; photo?: string }) {
+const DEFAULT_FILES = [{ title: "Before and after", sub: "Your car\u2019s figures" }, { title: "Health report", sub: "Before and after" }];
+
+export function RevealPhone({ car, bhp, nm, photo, files }: { car: string; bhp?: [number, number]; nm?: [number, number]; photo?: string; files?: { title: string; sub: string }[] }) {
   const ref = React.useRef<HTMLDivElement>(null);
   const [step, setStep] = React.useState(0);
 
@@ -49,14 +51,14 @@ export function RevealPhone({ car, bhp, nm, photo }: { car: string; bhp?: [numbe
             </div>
           )}
           <p className={cn("max-w-[86%] self-start rounded-2xl rounded-bl-md bg-white px-3 py-2 shadow-[0_1px_1px_rgba(0,0,0,0.08)]", show(2))}>
-            {bhp && nm ? <>All done. Here&apos;s what your {car} gained:</> : <>All done. Here&apos;s your before and after:</>}
+            {bhp && nm ? <>All done. Here&apos;s what your {car} gained:</> : files ? <>All done. Here&apos;s what we did:</> : <>All done. Here&apos;s your before and after:</>}
           </p>
-          {!(bhp && nm) && (
-            <div className={cn("flex max-w-[86%] items-center gap-3 self-start rounded-2xl rounded-bl-md bg-white px-3 py-2.5 shadow-[0_1px_1px_rgba(0,0,0,0.08)]", show(3))}>
+          {!(bhp && nm) && (files ?? DEFAULT_FILES).slice(0, 1).map((f) => (
+            <div key={f.title} className={cn("flex max-w-[86%] items-center gap-3 self-start rounded-2xl rounded-bl-md bg-white px-3 py-2.5 shadow-[0_1px_1px_rgba(0,0,0,0.08)]", show(3))}>
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-plate text-ink"><FileText className="h-5 w-5" aria-hidden="true" /></span>
-              <span className="flex flex-col"><span className="font-semibold">Before and after</span><span className="text-[12px] text-ink-soft">Your car&apos;s figures</span></span>
+              <span className="flex flex-col"><span className="font-semibold">{f.title}</span><span className="text-[12px] text-ink-soft">{f.sub}</span></span>
             </div>
-          )}
+          ))}
           {bhp && nm && (
           <div className={cn("max-w-[92%] self-start rounded-2xl rounded-bl-md bg-white p-3 shadow-[0_1px_1px_rgba(0,0,0,0.08)]", show(2))}>
             {([["Power", bhp, "bhp"], ["Torque", nm, "Nm"]] as const).map(([label, v, unit]) => {

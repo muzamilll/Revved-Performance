@@ -114,7 +114,7 @@ export function TheReveal({ story }: { story: RemapStory }) {
             The proof lands<br />on your phone.
           </h2>
           <p className="mt-5 max-w-md text-[17px] leading-relaxed text-white/85">
-            Your car&apos;s before and after figures, and its health report, sent to you on WhatsApp. Not a promise of what it might do: what it did.
+            {story.revealText ?? "Your car\u2019s before and after figures, and its health report, sent to you on WhatsApp. Not a promise of what it might do: what it did."}
           </p>
           {r?.review && (
             <figure className="mt-10 max-w-md border-l-2 border-plate pl-5">
@@ -123,7 +123,7 @@ export function TheReveal({ story }: { story: RemapStory }) {
             </figure>
           )}
         </div>
-        <RevealPhone car={r?.car ?? "your car"} bhp={r?.bhp} nm={r?.nm} photo={r?.photo} />
+        <RevealPhone car={r?.car ?? "your car"} bhp={r?.bhp} nm={r?.nm} photo={r?.photo} files={story.revealFiles} />
       </div>
     </section>
   );

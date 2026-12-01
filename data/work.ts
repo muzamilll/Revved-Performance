@@ -14,6 +14,7 @@ export type WorkItem = WorkPhoto | WorkReview;
 export const workItems: WorkItem[] = [
   { kind: "photo", src: "/images/work/bmw-530d.webp", alt: "Remapping a BMW 5 Series at night, laptop and tuning tool on the driver's seat", job: "Stage 1 remap", detail: "BMW 530d · 255 → 310 bhp" },
   { kind: "review", quote: "Came round after work and remapped the BMW at home. Everything explained clearly and it feels much more responsive.", firstName: "Daniel Okafor", job: "BMW remap" },
+  { kind: "photo", src: "/images/work/brake-service.webp", alt: "Brake disc and caliper being worked on, the car on stands on a block-paved driveway", job: "Brake service", detail: "On the driveway" },
   { kind: "review", quote: "Brakes changed on the driveway while I worked from home. Sent photos afterwards too. Didn\u2019t have to take time off or arrange a lift.", firstName: "James Whitmore", job: "Brake service" },
   { kind: "photo", src: "/images/work/peugeot-van.webp", alt: "A Peugeot van being remapped outside a house at night", job: "Stage 1 remap", detail: "Peugeot van · 75 → 115 bhp" },
   { kind: "review", quote: "Worked around my last job so I didn\u2019t lose a day\u2019s work. Van was ready for the morning. No hassle.", firstName: "Ravi Patel", job: "Van remap" },

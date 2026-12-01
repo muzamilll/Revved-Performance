@@ -15,6 +15,8 @@ export type EnquiryChoice = {
   price: string;           // short price shown next to the job in the form
   basis: string;           // pricing basis shown on the review step: a published price, never a personalised one
   note?: string;
+  options?: string[];      // add-ons: the customer picks which, each at unitPrice
+  unitPrice?: number;
   track: { service?: string; offer?: string };
 };
 
@@ -39,6 +41,7 @@ export function getEnquiryChoices(): EnquiryChoice[] {
     price: job.price,
     basis: job.price.startsWith("From") ? `${job.price}. The exact price depends on your car.` : `${job.price}.`,
     note: job.note,
+    ...(job.id.endsWith("add-ons") && job.includes ? { options: job.includes, unitPrice: 50 } : {}),
     track: { service: job.id },
   }));
 
@@ -79,6 +82,7 @@ export const TIMING_OPTIONS: { id: EnquiryTiming; label: string }[] = [
 
 export type EnquiryValues = {
   choiceIds: string[];     // every job in the booking, in the order added
+  options: Record<string, string[]>;   // for add-on jobs: which ones were picked
   reg: string;
   postcode: string;
   timing: EnquiryTiming | "";
@@ -88,6 +92,7 @@ export type EnquiryValues = {
 
 export const EMPTY_ENQUIRY: EnquiryValues = {
   choiceIds: [],
+  options: {},
   reg: "",
   postcode: "",
   timing: "",
@@ -134,7 +139,11 @@ export function isPlausiblePostcode(postcode: string): boolean {
 // The readable request that is prefilled in WhatsApp. The customer presses Send there.
 export function buildEnquiryMessage(values: EnquiryValues, selected: EnquiryChoice[]): string {
   const quoteOnly = values.timing === "quote";
-  const names = selected.map((c) => c.messageLabel ?? c.label);
+  const names = selected.map((c) => {
+    const name = c.messageLabel ?? c.label;
+    const picked = c.options ? values.options[c.id] ?? [] : [];
+    return picked.length ? `${name}: ${picked.join(", ")} (£${picked.length * (c.unitPrice ?? 0)})` : name;
+  });
   const lines = [quoteOnly ? "Hi Revved, I'd like a price." : "Hi Revved, I'd like to book a visit.", ""];
   if (names.length === 1) lines.push(`Job: ${names[0]}`);
   else lines.push("Jobs:", ...names.map((n) => `- ${n}`));
@@ -146,4 +155,11 @@ export function buildEnquiryMessage(values: EnquiryValues, selected: EnquiryChoi
   const notes = values.notes.trim();
   if (notes) lines.push(`Notes: ${notes}`);
   return lines.join("\n");
+}
+
+// "£50 each" until some are picked, then what was picked comes to
+export function describeOptions(c: EnquiryChoice, picked: string[] = []): string {
+  if (!c.options) return c.price;
+  if (!picked.length) return `${c.price}. Pick which below.`;
+  return `${picked.length} × £${c.unitPrice} = £${picked.length * (c.unitPrice ?? 0)}`;
 }

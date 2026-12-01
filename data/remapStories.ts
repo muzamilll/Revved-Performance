@@ -18,6 +18,8 @@ export type RemapStory = {
   // Only a review from that same kind of job goes beside it.
   result?: { car: string; bhp?: [number, number]; nm?: [number, number]; photo?: string; review?: WorkReview };
   goodToKnow: string[];
+  revealText?: string;                         // the line under "The proof lands on your phone."
+  revealFiles?: { title: string; sub: string }[];   // the files in the phone, when there are no figures
 };
 
 const bmw = remapResults.find((r) => r.car === "BMW 530d")!;
@@ -174,6 +176,72 @@ export const remapStories: Record<string, RemapStory> = {
       "£50 for each add-on, on top of the remap.",
       "Tell your insurer about your remap and any add-ons.",
       "Your original software is saved, so it can always go back to standard.",
+    ],
+  },
+
+  "emissions-add-ons": {
+    heroImage: "emissions-add-ons",
+    dayTitle: "Added while we're there.",
+    lead: "Added to a remap, for cars that are used off the road.",
+    plain: [
+      "These are changes written into your remap file that switch off emissions systems: AdBlue, EGR, swirl flaps or the DPF. Each is £50, added on the same visit as your remap.",
+      "They're for off-road and competition use only. A car with emissions equipment removed or switched off isn't legal to use on public roads, and it will fail its MOT. We'll ask you to sign a form confirming off-road use before we start.",
+    ],
+    goodFor: [
+      "Track, competition and off-road vehicles",
+      "Cars already booked in for a remap",
+      "Owners happy to sign our off-road use form",
+    ],
+    notFor: [
+      { text: "A car you drive on public roads. Removing emissions equipment makes it illegal on the road and an MOT failure." },
+      { text: "A car with no remap. These are added to one.", link: "See Stage 1", href: "/performance/stage-1-remap" },
+      { text: "An emissions fault you want fixed rather than switched off.", link: "That's a diagnostic check", href: "/diagnostics" },
+    ],
+    steps: [
+      { icon: "scan", title: "Health check", text: "The same check as every remap, before anything changes." },
+      { icon: "save", title: "Your original file, saved", text: "Backed up first, so it can always go back to standard." },
+      { icon: "chip", title: "Written into your file", text: "The add-ons go into your remap file, so it's one job, one visit." },
+    ],
+    revealText: "A report of what was changed, and the car's health report, sent to you on WhatsApp.",
+    revealFiles: [{ title: "Job report", sub: "What was changed" }, { title: "Health report", sub: "Before and after" }],
+    goodToKnow: [
+      "£50 for each add-on, on top of the remap.",
+      "For off-road and competition use only. You'll sign a form confirming this before we start.",
+      "It affects road legality, insurance and warranty. Check before you go ahead.",
+      "Your original software is saved, so the car can go back to standard.",
+    ],
+  },
+
+  "software-solutions": {
+    heroImage: "software-solutions",
+    lead: "Not every software job is a remap. Sometimes the car needs coding, an update, or someone to find what's wrong.",
+    plain: [
+      "Software solutions is ECU work on its own, with no remap: coding new or replaced parts to the car, updating ECU software, and tracking down faults that keep coming back.",
+      "It also covers EGR, DPF, AdBlue and swirl flap solutions, for off-road and competition use only.",
+    ],
+    goodFor: [
+      "Parts that need coding to the car after being replaced",
+      "Faults that keep coming back after being cleared",
+      "ECU software that needs updating",
+    ],
+    notFor: [
+      { text: "More power.", link: "That's a Stage 1 remap", href: "/performance/stage-1-remap" },
+      { text: "A warning light you just want read and explained.", link: "That's a diagnostic check", href: "/diagnostics" },
+      { text: "Emissions solutions on a road car. They're for off-road and competition use only." },
+    ],
+    steps: [
+      { icon: "scan", title: "Health check", text: "We scan the car on our diagnostic tool, so we know exactly where we're starting." },
+      { icon: "wrench", title: "Finding the cause", text: "For faults, we look past the code to what's actually behind it." },
+      { icon: "save", title: "Your original file, saved", text: "The software is backed up before anything changes." },
+      { icon: "battery", title: "Power kept steady", text: "A battery support unit holds the voltage steady while we work." },
+      { icon: "chip", title: "The software work", text: "Coding, updates or fixes written, then checked." },
+    ],
+    revealText: "A report of what we found and what we did, sent to you on WhatsApp.",
+    revealFiles: [{ title: "Job report", sub: "What we found and did" }, { title: "Health report", sub: "Before and after" }],
+    goodToKnow: [
+      "£149, with the exact work agreed with you before we start.",
+      "Your original software is saved first, so it can always go back.",
+      "EGR, DPF, AdBlue and swirl flap solutions are for off-road and competition use only.",
     ],
   },
 };

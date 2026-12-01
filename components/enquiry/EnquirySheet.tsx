@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { ArrowLeft, ArrowRight, Pencil, Plus, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Pencil, Plus, X } from "lucide-react";
 import {
   EnquiryChoice,
+  describeOptions,
   EnquiryValues,
   TIMING_OPTIONS,
   buildEnquiryMessage,
@@ -41,6 +42,8 @@ function todayIso(): string {
 function validate(values: EnquiryValues, choices: EnquiryChoice[]): Errors {
   const errors: Errors = {};
   if (!values.choiceIds.some((cid) => choices.some((c) => c.id === cid))) errors.jobs = "Add at least one job.";
+  else if (choices.some((c) => c.options && values.choiceIds.includes(c.id) && !(values.options[c.id]?.length)))
+    errors.jobs = "Pick at least one add-on, or remove it.";
   if (!values.reg.trim()) errors.reg = "Enter your registration.";
   else if (!isPlausibleReg(values.reg)) errors.reg = "That doesn't look like a registration. Use letters and numbers only.";
   if (!values.postcode.trim()) errors.postcode = "Enter the postcode where the car will be.";
@@ -74,6 +77,14 @@ export function EnquirySheet({ choices, visible, step, setStep, values, setValue
     setErrors((e) => ({ ...e, jobs: undefined }));
   };
   const removeJob = (cid: string) => setValues((v) => ({ ...v, choiceIds: v.choiceIds.filter((x) => x !== cid) }));
+  const toggleOption = (cid: string, option: string) => {
+    setValues((v) => {
+      const now = v.options[cid] ?? [];
+      const next = now.includes(option) ? now.filter((o) => o !== option) : [...now, option];
+      return { ...v, options: { ...v.options, [cid]: next } };
+    });
+    setErrors((e) => ({ ...e, jobs: undefined }));
+  };
   const groups = React.useMemo(() => {
     const map = new Map<string, EnquiryChoice[]>();
     choices.forEach((c) => map.set(c.group, [...(map.get(c.group) ?? []), c]));
@@ -233,10 +244,10 @@ export function EnquirySheet({ choices, visible, step, setStep, values, setValue
                 {selected.length > 0 && (
                   <ul className="mt-2 divide-y divide-line overflow-hidden rounded-md border-[1.5px] border-ink/20 bg-white">
                     {selected.map((c) => (
-                      <li key={c.id} className="flex items-center gap-3 py-1.5 pl-4 pr-1.5">
+                      <li key={c.id} className="flex flex-wrap items-center gap-3 py-1.5 pl-4 pr-1.5">
                         <span className="min-w-0 flex-1">
                           <span className="block text-[16px] font-semibold leading-snug">{c.label}</span>
-                          {c.price && <span className="block text-[14px] text-ink-soft">{c.price}</span>}
+                          {c.price && <span className="block text-[14px] text-ink-soft">{describeOptions(c, values.options[c.id])}</span>}
                         </span>
                         <button
                           type="button"
@@ -246,6 +257,27 @@ export function EnquirySheet({ choices, visible, step, setStep, values, setValue
                         >
                           <X className="h-5 w-5" aria-hidden="true" />
                         </button>
+                        {c.options && (
+                          <span role="group" aria-label={`Which ${c.label.toLowerCase()}`} className="flex w-full flex-wrap gap-2 pb-2 pr-2.5">
+                            {c.options.map((o) => {
+                              const on = values.options[c.id]?.includes(o) ?? false;
+                              return (
+                                <button
+                                  key={o}
+                                  type="button"
+                                  aria-pressed={on}
+                                  onClick={() => toggleOption(c.id, o)}
+                                  className={cn(
+                                    "inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border-[1.5px] px-3.5 text-[14px] font-semibold transition-colors",
+                                    on ? "border-ink bg-plate text-ink" : "border-ink/25 bg-white text-ink hover:border-ink"
+                                  )}
+                                >
+                                  {on && <Check className="h-4 w-4" aria-hidden="true" />}{o}
+                                </button>
+                              );
+                            })}
+                          </span>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -423,7 +455,11 @@ export function EnquirySheet({ choices, visible, step, setStep, values, setValue
                         {selected.map((c) => (
                           <li key={c.id}>
                             <span className="block font-semibold">{c.label}</span>
-                            <span className="block text-[14px] leading-relaxed text-ink-soft">{c.basis}</span>
+                            {c.options && values.options[c.id]?.length ? (
+                              <span className="block text-[14px] leading-relaxed text-ink-soft">{values.options[c.id].join(", ")}: {describeOptions(c, values.options[c.id])}</span>
+                            ) : (
+                              <span className="block text-[14px] leading-relaxed text-ink-soft">{c.basis}</span>
+                            )}
                             {c.note && <span className="mt-1 block text-[13px] leading-relaxed text-ink-soft">{c.note}</span>}
                           </li>
                         ))}
