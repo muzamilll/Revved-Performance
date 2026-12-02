@@ -10,28 +10,28 @@ import { WhatsAppLink } from "../../components/ui/actions";
 import { cn } from "../../lib/utils";
 
 // Revved for business. One story: the work you can't do, can't fit in or can't wait for, done at
-// your premises, and why that's a win for both sides. Trust without reviews: you see everything
-// (the job report), and you only have to try us on one vehicle. Fees, rates and terms live in the
+// your premises. Partners send the vehicle or customer; Revved quotes, does the job, bills and
+// handles aftercare; the partner gets a share. Trust without reviews: you see everything (the job
+// report), and it starts with one vehicle. Voice: confident, never needy. Fees, rates and terms live in the
 // outreach, not here. Sections have ids so outreach messages can link straight to them.
 export const metadata: Metadata = {
   title: "Mobile Mechanic for Garages & Fleets, East London",
-  description: "Servicing, diagnostics, software and remaps at your premises for garages, fleets and dealers across East London & Essex. Try us on one vehicle.",
+  description: "Servicing, diagnostics, software and remaps at your premises for garages, fleets and dealers across East London & Essex. Start with one vehicle.",
   alternates: { canonical: "/business" },
 };
 
 const TRADE_MESSAGE = "Hi Revved, trade enquiry.\nBusiness: \nReg: \nWhat it needs: ";
 const PARTNER_MESSAGE = "Hi Revved, I'd like to talk about a partnership. I run a car club / I'm a creator / I have a business: ";
 
-const youGet = [
-  "Work you'd turn away, done at yours and billed by you",
-  "Vehicles back earning the same day, not next week",
-  "Your customer stays yours, always",
-  "No kit to buy, no bay tied up",
+const youDo = [
+  "Your customers stay your customers",
+  "Your share on every paid job",
+  "No tools to buy, no bay tied up",
 ];
-const weGet = [
-  "Work on our quieter days",
-  "Vehicles we'd never reach on our own",
-  "A partner to send work back to: MOTs, tyres, bodywork",
+const weDo = [
+  "The quote, the job and the bill",
+  "A report on WhatsApp when it's done",
+  "The aftercare, if anything comes up",
 ];
 
 const who = [
@@ -56,10 +56,10 @@ const who = [
 ];
 
 const faqs = [
-  { question: "Will you take our customers?", answer: "No. When you book us, the customer is yours and you bill them. We never sell other work to them behind your back." },
+  { question: "Who looks after the customer?", answer: "We quote, do the job, bill them and handle the aftercare. They stay your customer, and we never sell to them behind your back." },
   { question: "What can you work on?", answer: "Cars and vans, and many trucks. Send the reg and what it needs, and we'll tell you straight away if it's something we can do." },
   { question: "Where do you work?", answer: `At your premises, anywhere within about 20 miles of Ilford, across ${site.serviceAreaSummary}. Further out, ask us.` },
-  { question: "What do trade rates look like?", answer: "They depend on the work and how often you need us. Try us on one vehicle first, then we'll talk rates." },
+  { question: "How does the money work?", answer: "You get a share of every job you send us that's paid. It depends on the work, and we agree it with you before the first job." },
 ];
 
 export default function BusinessPage() {
@@ -74,8 +74,8 @@ export default function BusinessPage() {
         visual={<TwoPaths />}
         aside={
           <div className="rounded-xl border border-white/20 bg-white/[0.08] p-5 lg:p-6">
-            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-white/70">Try us on one vehicle</p>
-            <p className="mt-2 text-[20px] font-semibold leading-snug">No contract. Send one reg and judge us on that job.</p>
+            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-white/70">Start with one vehicle</p>
+            <p className="mt-2 text-[20px] font-semibold leading-snug">Send the reg and what it needs. We&apos;ll come back with a price.</p>
             <WhatsAppLink variant="primary" message={TRADE_MESSAGE} className="mt-5 w-full min-h-[56px] text-[16px]">
               Send a reg
             </WhatsAppLink>
@@ -83,13 +83,14 @@ export default function BusinessPage() {
         }
       />
 
-      <Band id="win-win">
-        <BandHeader eyebrow="Why it works" title="A win for you. A win for us." />
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-5">
+      <Band id="how">
+        <BandHeader eyebrow="How it works" title="How it works between us." />
+        <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
           <div className={cn(cardClass.cream, "p-6 lg:p-8")}>
-            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-plum">You get</p>
-            <ul className="mt-4 flex flex-col gap-3 text-[17px]">
-              {youGet.map((t) => (
+            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-plum">You</p>
+            <p className="mt-2 text-[24px] font-semibold leading-snug tracking-[-0.01em]">Send us the vehicle, or the customer.</p>
+            <ul className="mt-5 flex flex-col gap-3 text-[17px]">
+              {youDo.map((t) => (
                 <li key={t} className="flex items-start gap-3">
                   <Check className="mt-1 h-5 w-5 shrink-0 text-plum" aria-hidden="true" />
                   {t}
@@ -98,16 +99,16 @@ export default function BusinessPage() {
             </ul>
           </div>
           <div className="rounded-xl bg-plum p-6 text-white lg:p-8">
-            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-plum-tint">We get</p>
-            <ul className="mt-4 flex flex-col gap-3 text-[17px]">
-              {weGet.map((t) => (
+            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-plum-tint">Revved</p>
+            <p className="mt-2 text-[24px] font-semibold leading-snug tracking-[-0.01em]">We take it from there.</p>
+            <ul className="mt-5 flex flex-col gap-3 text-[17px]">
+              {weDo.map((t) => (
                 <li key={t} className="flex items-start gap-3">
                   <Check className="mt-1 h-5 w-5 shrink-0 text-plate" aria-hidden="true" />
                   {t}
                 </li>
               ))}
             </ul>
-            <p className="mt-6 border-t border-white/15 pt-4 text-[15px] leading-relaxed text-white/75">No catch. We&apos;re building a business on work done well, and on partners who send more of it.</p>
           </div>
         </div>
       </Band>
@@ -138,7 +139,7 @@ export default function BusinessPage() {
             <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-white/70">You see everything</p>
             <h2 className="mt-3 text-[clamp(2rem,6vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.02em]">Every job ends with a report.</h2>
             <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-white/80">
-              Photos, what we checked, what we did and the figures before and after, sent to you on WhatsApp the moment we finish. One for every vehicle. Forward it to your customer, or keep it for your records.
+              Photos, what we checked, what we did and the figures before and after, sent on WhatsApp the moment we finish. One for every vehicle, to you and your customer.
             </p>
             <ul className="mt-6 flex flex-col gap-2.5 text-[16px] text-white/85">
               {["The price agreed before we start", "The original software saved on every software job", "Nothing done that you didn't approve"].map((t) => (
@@ -156,9 +157,9 @@ export default function BusinessPage() {
       <Band id="start" tone="plum">
         <div className="flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
           <div>
-            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-white/70">Start small</p>
-            <h2 className="mt-3 font-display text-[clamp(2.5rem,8vw,5rem)] uppercase leading-[0.95]">Try us on one vehicle.</h2>
-            <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-white/80">No contract, no commitment. Send one reg and what it needs. If we don&apos;t earn the next one, you&apos;ve lost nothing.</p>
+            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-white/70">Get started</p>
+            <h2 className="mt-3 font-display text-[clamp(2.5rem,8vw,5rem)] uppercase leading-[0.95]">Start with one vehicle.</h2>
+            <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-white/80">Send the reg and what it needs. We&apos;ll take it from there.</p>
           </div>
           <WhatsAppLink variant="primary" message={TRADE_MESSAGE} className="min-h-[56px] shrink-0 px-7 text-[16px]">
             Send a reg <ArrowRight className="h-4 w-4" aria-hidden="true" />

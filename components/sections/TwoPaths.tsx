@@ -7,13 +7,13 @@ import { Car, Clock, MapPin, Truck, Wrench, Check, X } from "lucide-react";
 // and you lose the day. Bottom: we come to you, it's done on site, you carry on.
 // Plays when in view and loops while on screen. CSS transforms and opacity only.
 
-const LOOP_MS = 9000;
+const LOOP_MS = 9500;
 
 type Step = { icon: React.ElementType; label: string };
 const TODAY: Step[] = [
   { icon: Car, label: "Leaves your yard" },
   { icon: Clock, label: "Waits for a slot" },
-  { icon: X, label: "Day lost" },
+  { icon: X, label: "Days lost" },
 ];
 const REVVED: Step[] = [
   { icon: MapPin, label: "We come to you" },
@@ -26,10 +26,25 @@ function Lane({ kind, steps }: { kind: "today" | "revved"; steps: Step[] }) {
   const Vehicle = revved ? Truck : Car;
   return (
     <div className={`tp-lane tp-${kind} relative flex flex-1 flex-col justify-center px-5 sm:px-7`}>
-      <p className={`text-[11px] font-bold uppercase tracking-[0.18em] ${revved ? "text-plate" : "text-white/50"}`}>
-        {revved ? "With Revved" : "Today"}
-      </p>
-      <div className="relative mt-7 h-[118px]">
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <p className={`text-[11px] font-bold uppercase tracking-[0.18em] ${revved ? "text-plate" : "text-white/50"}`}>
+            {revved ? "With Revved" : "Today"}
+          </p>
+          <p className={`mt-1 text-[13px] sm:text-[14px] ${revved ? "text-white/75" : "text-white/45"}`}>{revved ? "Back to work" : "Off the road"}</p>
+        </div>
+        {/* the big number: days off the road vs the same day */}
+        <div className="relative h-[52px] min-w-[9.5rem] text-right font-display text-[48px] uppercase leading-none sm:h-[60px] sm:text-[56px]">
+          {revved ? (
+            <span className="tp-stamp absolute right-0 bottom-0 whitespace-nowrap text-plate">Same day</span>
+          ) : (
+            ["Day 1", "Day 2", "Day 3+"].map((d, i) => (
+              <span key={d} className={`tp-day absolute right-0 bottom-0 whitespace-nowrap ${i === 2 ? "text-[#E5484D]" : "text-white/80"}`} style={{ "--d": i } as React.CSSProperties}>{d}</span>
+            ))
+          )}
+        </div>
+      </div>
+      <div className="relative mt-5 h-[110px]">
         {/* the yard: always on the left */}
         <span className="absolute left-0 top-0 grid h-12 w-12 place-items-center rounded-lg border border-white/20 bg-white/[0.06] text-[10px] font-bold uppercase tracking-[0.08em] text-white/70">
           Yard
@@ -96,7 +111,7 @@ export function TwoPaths() {
     <div
       ref={ref}
       role="img"
-      aria-label="Today: the vehicle leaves your yard, waits for a slot, and the day is lost. With Revved: we come to you, it's done on site, and you're back to work."
+      aria-label="Today: the vehicle leaves your yard, waits for a slot, and is off the road for days. With Revved: we come to you, it's done on site the same day, and you're back to work."
       className={`two-paths hero-art relative flex aspect-[4/5] w-full flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0E070B] ${run > 0 ? "is-playing" : ""}`}
     >
       <style>{CSS}</style>
@@ -117,6 +132,9 @@ const CSS = `
 .two-paths .tp-road { transform: scaleX(1); }
 .two-paths .tp-today .tp-carrier { transform: translateX(100%); opacity: 0; }
 .two-paths .tp-revved .tp-carrier { transform: translateX(0); }
+.two-paths .tp-day { opacity: 0; }
+.two-paths .tp-day:last-child { opacity: 1; }
+.two-paths .tp-stamp { opacity: 1; }
 
 .two-paths.is-playing .tp-step { animation: tp-step .45s ease-out both; }
 .two-paths.is-playing .tp-today .tp-step { animation-delay: calc(.9s + var(--i) * .9s); }
@@ -127,6 +145,12 @@ const CSS = `
 .two-paths.is-playing .tp-revved .tp-road { animation: tp-road 1.2s cubic-bezier(.2,.7,.3,1) 3.5s both; }
 .two-paths.is-playing .tp-revved .tp-carrier { animation: tp-arrive 1.2s cubic-bezier(.2,.7,.3,1) 3.5s both; }
 
+.two-paths.is-playing .tp-day { animation: tp-day .8s ease-out calc(2.2s + var(--d) * .8s) both; }
+.two-paths.is-playing .tp-day:last-child { animation: tp-day-last .5s ease-out 3.8s both; }
+.two-paths.is-playing .tp-stamp { animation: tp-stamp .5s cubic-bezier(.2,1.4,.4,1) 5.6s both; }
+@keyframes tp-day { 0% { opacity: 0; transform: translateY(10px); } 25%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-10px); } }
+@keyframes tp-day-last { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes tp-stamp { from { opacity: 0; transform: scale(1.35) rotate(-4deg); } to { opacity: 1; transform: none; } }
 @keyframes tp-step { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes tp-road { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes tp-leave { 0% { transform: translateX(0); opacity: 1; } 75% { opacity: 1; } 100% { transform: translateX(100%); opacity: 0; } }
