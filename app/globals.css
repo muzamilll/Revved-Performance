@@ -1,156 +1,192 @@
 @import "tailwindcss";
 
+/*
+  Colour rule: a section's colour follows its job.
+  - Plum: brand moments (hero, promise band, final call).
+  - Cream: information to read (services, prices, questions, areas).
+  - Dark: the Performance section and pages only.
+  - Plate yellow: small and selective (main buttons, selected states, prices, the reg plate).
+*/
 @theme {
-  --color-brand-carbon: #09090B;
-  --color-brand-plum: #693C56;
-  --color-brand-plum-light: #9B607D;
-  --color-brand-offwhite: #F4F2F0;
-  --color-brand-gunmetal: #25252A;
-  --color-brand-silver: #A7A7AA;
+  /* The palette. Four named colours; borders and muted text use opacity of these. */
+  --color-plum: #693C56;           /* brand plum: header, hero, offer, final call */
+  --color-dark: #150B12;           /* deep plum: Performance only */
+  --color-cream: #F4F2F0;          /* information sections */
+  --color-plate: #FFD500;          /* main actions, selected states, prices */
 
-  --color-background: var(--color-brand-carbon);
-  --color-surface: var(--color-brand-gunmetal);
-  --color-border: var(--color-brand-gunmetal);
-  --color-text: var(--color-brand-offwhite);
-  --color-muted: var(--color-brand-silver);
-  --color-accent: var(--color-brand-plum);
-  /* Plum for text on dark backgrounds: brand plum is too dark to read (2.2:1), this tint passes AA (5.7:1) */
-  --color-accent-light: #B07A95;
+  --color-ink: #1A1418;            /* text on cream */
+  --color-ink-soft: #5E5559;       /* secondary text on cream */
+  --color-line: #D9D2CD;           /* borders on cream */
+  --color-plum-tint: #E3C2D3;      /* the wordmark's PERFORMANCE and the italic accent on plum */
+
+  /* Names the legal pages and older components still use */
+  --color-brand-carbon: #150B12;
+  --color-brand-plum: #693C56;
+  --color-brand-offwhite: #F4F2F0;
+  --color-background: var(--color-dark);
+  --color-surface: #24131E;
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-text: var(--color-cream);
+  --color-muted: rgba(244, 242, 240, 0.75);
+  --color-accent: var(--color-plum);
+  --color-accent-light: var(--color-plum-tint);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+  --font-accent: var(--font-old-standard), Georgia, serif;
+  --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
+  --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
-  html, body {
-    @apply text-text font-sans antialiased selection:bg-accent selection:text-white;
-  }
-
-  /* Solid base colour lives on <html>; <body> stays transparent so the fixed
-     atmosphere and grain layers below can show through the page. */
   html {
-    @apply bg-background;
-  }
-
-  /* Atmosphere: very faint plum light top-right and bottom-left, gunmetal falloff
-     through the middle. Fixed, so it reads as a lit space the page scrolls over. */
-  body::before,
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  body::before {
-    background:
-      radial-gradient(ellipse 70% 55% at 90% 0%, color-mix(in oklab, var(--color-brand-plum) 16%, transparent), transparent 70%),
-      radial-gradient(ellipse 60% 50% at 0% 100%, color-mix(in oklab, var(--color-brand-plum) 9%, transparent), transparent 70%),
-      radial-gradient(ellipse 90% 70% at 50% 45%, color-mix(in oklab, var(--color-brand-gunmetal) 45%, transparent), transparent 75%);
-  }
-
-  /* Film grain: one small SVG noise tile, fixed, so it costs nothing while scrolling */
-  body::after {
-    opacity: 0.06;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 160px 160px;
-  }
-
-  /* Keep anchor targets (#how-it-works, #about…) clear of the sticky header */
-  html {
+    @apply bg-background text-text font-sans antialiased;
+    /* Keep anchor targets clear of the sticky header */
     scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply selection:bg-plate selection:text-ink;
+  }
+
+  /* One visible focus style everywhere, readable on plum, cream and dark */
+  :focus-visible {
+    outline: 2px solid var(--color-plate);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--color-ink);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
 @layer utilities {
-  .bg-noise {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
-  }
-
-  /* Section tones: alternate these so sections read as bands of light rather than one flat canvas.
-     All translucent, so the atmosphere and grain carry through. */
-  .section-tone-raised {
-    background: linear-gradient(180deg,
-      color-mix(in oklab, var(--color-brand-gunmetal) 38%, transparent) 0%,
-      color-mix(in oklab, var(--color-brand-gunmetal) 10%, transparent) 100%);
-    box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-brand-offwhite) 4%, transparent);
-  }
-
-  .section-tone-glow {
-    background:
-      radial-gradient(ellipse 55% 60% at 50% 0%, color-mix(in oklab, var(--color-brand-plum) 13%, transparent), transparent 70%),
-      linear-gradient(180deg, color-mix(in oklab, var(--color-brand-gunmetal) 14%, transparent), transparent 60%);
-  }
-
-  .section-tone-sunk {
-    background: linear-gradient(180deg,
-      color-mix(in oklab, var(--color-brand-carbon) 75%, transparent) 0%,
-      color-mix(in oklab, var(--color-brand-carbon) 35%, transparent) 100%);
-    box-shadow: inset 0 12px 24px -12px color-mix(in oklab, var(--color-brand-carbon) 90%, transparent);
-  }
-
-  .glow-plum {
-    box-shadow: 0 0 20px 0 rgba(105, 60, 86, 0.4);
-  }
-  
-  .glow-plum-hover:hover {
-    box-shadow: 0 0 20px 0 rgba(105, 60, 86, 0.6);
-  }
-
-  .border-thin {
-    border-width: 1px;
-    border-color: var(--color-border);
-  }
-
-  .text-glow {
-    text-shadow: 0 0 10px rgba(244, 242, 240, 0.3);
-  }
-  
-  .text-glow-accent {
-    text-shadow: 0 0 15px rgba(105, 60, 86, 0.8);
-  }
-
-  .bg-gradient-cinematic {
-    background: linear-gradient(180deg, rgba(9, 9, 11, 0) 0%, rgba(9, 9, 11, 0.9) 80%, rgba(9, 9, 11, 1) 100%);
-  }
-
-  .bg-gradient-accent {
-    background: linear-gradient(90deg, var(--color-brand-plum) 0%, var(--color-brand-plum-light) 100%);
-  }
-
-  .text-gradient-accent {
-    background: linear-gradient(90deg, var(--color-brand-plum-light) 0%, #FFFFFF 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .animate-marquee {
-    animation: marquee 30s linear infinite;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .animate-marquee {
-      animation: none;
-    }
-  }
-
-  .mask-edges {
-    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  /* Cream scope for pages written with the dark-page class names (legal pages):
+     the same utilities resolve to ink-on-cream inside this wrapper. */
+  .theme-cream {
+    --color-white: var(--color-ink);
+    --color-text: var(--color-ink);
+    --color-muted: var(--color-ink-soft);
+    --color-accent-light: var(--color-plum);
+    --color-surface: #FFFFFF;
+    --color-border: var(--color-line);
+    --color-background: var(--color-cream);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
   }
 }
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+/* Hero and header images are visible from the first paint (27 Nov: no delayed reveals on
+   main content). Only small things move: the chat, the coverage ring, the work strip. */
+@keyframes hero-show {
+  to { opacity: 1; transform: none; }
 }
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Smooth open and close for <details> (questions, "What's included"), where the browser supports it */
+:root {
+  interpolate-size: allow-keywords;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.28s allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+  }
+}
+
+/* First-visit loader: the road's centre line draws across, then the wordmark, then it lifts away.
+   Pure CSS, so it clears itself even without JavaScript. Skipped for repeat views in a session
+   (the html.no-loader class) and for visitors who prefer reduced motion. */
+#boot-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-plum);
+  pointer-events: none;
+  animation: boot-out 0.35s ease-in 0.85s forwards;
+}
+
+#boot-loader .boot-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+#boot-loader .boot-line {
+  display: flex;
+  gap: 10px;
+}
+
+#boot-loader .boot-line span {
+  width: 26px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-plate);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: boot-dash 0.22s ease-out forwards;
+}
+
+#boot-loader .boot-line span:nth-child(2) { animation-delay: 0.1s; }
+#boot-loader .boot-line span:nth-child(3) { animation-delay: 0.2s; }
+#boot-loader .boot-line span:nth-child(4) { animation-delay: 0.3s; }
+
+#boot-loader .boot-word {
+  opacity: 0;
+  animation: hero-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+@keyframes boot-dash { to { transform: scaleX(1); } }
+@keyframes boot-out { to { opacity: 0; visibility: hidden; } }
+
+html.no-loader #boot-loader { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  #boot-loader { display: none; }
+}
+
+/* Horizontal scrollers that are swiped or dragged rather than scrolled with a bar */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* One treatment for every service photo, so stock from different photographers reads as one set */
+.photo-grade { filter: saturate(0.78) contrast(1.07) brightness(0.93); }
+
+/* Home opening scene (components/sections/HeroScene.tsx) */
+.hero-scene { container-type: inline-size; }
+.hs-bub { position: absolute; font-size: clamp(12px, 2.55cqi, 15px); line-height: 1.35; font-weight: 600; padding: .62em .9em; border-radius: 14px; opacity: 0; transform: translateY(6px); transition: opacity .4s ease, transform .5s cubic-bezier(.2,.8,.2,1); white-space: nowrap; }
+.hs-bub.is-on { opacity: 1; transform: none; }
+.hs-bub small { display: block; font-size: .68em; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .55; margin-bottom: 1px; }
+.hs-ask { right: 4%; top: 4%; background: #fff; color: var(--color-ink); box-shadow: 0 10px 24px -14px rgba(0,0,0,.45); }
+.hs-ask::after { content: ""; position: absolute; left: 24%; bottom: -6px; width: 12px; height: 12px; background: #fff; transform: rotate(45deg); border-radius: 2px; }
+.hs-ok { left: 50%; top: 70%; translate: -50% 0; background: var(--color-plum); color: #fff; display: flex; align-items: center; gap: .5em; }
+.hs-ok svg { width: 1.1em; height: 1.1em; }
+.hs-way { left: 0; top: 0; background: var(--color-ink); color: #fff; font-size: clamp(10px, 2cqi, 12.5px); font-weight: 700; padding: .4em .75em; border-radius: 999px; transition: opacity .3s; }
+.hs-stamp { position: absolute; right: 5%; top: 5%; background: var(--color-plate); color: var(--color-ink); border-radius: 8px; padding: .5em .95em .55em; box-shadow: 0 14px 26px -14px rgba(0,0,0,.5); opacity: 0; transform: rotate(-4deg) scale(.92); transition: opacity .35s ease, transform .45s cubic-bezier(.2,1.25,.4,1); }
+.hs-stamp.is-on { opacity: 1; transform: rotate(-4deg) scale(1); }
+.hs-stamp b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 6cqi, 38px); line-height: 1; letter-spacing: .02em; }
+.hs-stamp span { display: block; font-size: clamp(11px, 2.2cqi, 13.5px); font-weight: 700; margin-top: .25em; }
+@container (max-width: 520px) {
+  .hs-ask { white-space: normal; width: 46%; right: 3%; top: 3%; }
+  .hs-ask::after { left: 22%; }
+  .hs-stamp { right: 3%; top: 3%; padding: .4em .7em .45em; }
+  .hs-stamp b { font-size: 24px; }
+  .hs-stamp span { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .hs-bub, .hs-stamp { transition: none; } }

@@ -5,7 +5,8 @@ export const offers: Offer[] = [
   {
     id: "remap-launch-offer",
     slug: "remap-launch-offer",
-    status: "active",
+    // Draft since the redesign: this promise now lives in the Performance section's trust cards
+    status: "draft",
     indexable: false,
     kind: "included",
     title: "More than a remap. We verify the car before and after.",
@@ -39,29 +40,39 @@ export const offers: Offer[] = [
     status: "active",
     indexable: true,
     kind: "bundle",
-    title: "ECU + TCU Stage 1 Bundle",
-    tagline: "Engine and gearbox tuned together.",
-    description: "A Stage 1 engine remap plus a DSG / gearbox remap in one visit, so the gearbox is set up to handle the extra torque.",
+    title: "ECU + TCU Stage 1 bundle",
+    tagline: "Engine and gearbox remapped in one visit.",
+    description: "A Stage 1 engine remap and a DSG / gearbox remap in one visit, so the gearbox is re-tuned to match the engine. Both come with the health check before and after and the lifetime software warranty.",
     serviceSlugs: [
       "stage-1-remap",
       "dsg-gearbox-remap"
     ],
     includes: [
       "Stage 1 ECU remap",
-      "DSG / gearbox (TCU) remap",
-      "Health check before & after",
-      warranty.includedItem,
-      "Before/after comparison"
+      "DSG / gearbox TCU remap",
+      "Health check before and after",
+      "Lifetime software warranty (terms and conditions apply)"
     ],
-    price: { amount: 325, from: true },
+    price: { amount: 329, from: false },
     discount: null,
     startDate: null,
     endDate: null,
     showCountdown: false,
     featured: true,
-    terms: "Vehicle eligibility applies. We confirm the exact price once we've checked your registration.",
+    terms: null,
     seoTitle: "ECU + TCU Stage 1 Remap Bundle",
-    seoDescription: "Stage 1 engine remap plus DSG / gearbox remap in one visit, so the gearbox handles the extra torque. Mobile across East London & Essex.",
-    whatsappMessage: "Hi Revved, I'm interested in the ECU + TCU Stage 1 Bundle."
+    seoDescription: "Stage 1 engine remap plus DSG / gearbox remap in one visit for £329. Mobile across East London & Essex.",
+    whatsappMessage: "Hi Revved, I'm interested in the ECU + TCU Stage 1 bundle.",
+    eligibility: "For cars with a DSG or automatic gearbox we can remap. Your registration tells us if yours qualifies.",
+    // 28 Nov: Stage 1 OBD back to £250, so booked separately the two cost £400
+    saving: {
+      headline: "Save £71",
+      parts: [
+        { label: "Stage 1 engine remap", price: "£250" },
+        { label: "Gearbox (TCU) remap", price: "£150" }
+      ],
+      separately: "£400"
+    },
+    note: "Send your reg and we'll send you the expected gains for your car."
   }
 ];

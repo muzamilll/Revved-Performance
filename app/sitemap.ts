@@ -1,8 +1,8 @@
 import { MetadataRoute } from "next";
-import { services } from "../data/services";
-import { offers } from "../data/offers";
-import { getVisibleOffers } from "../lib/offers";
-import { absoluteUrl, isItemIndexable } from "../lib/seo";
+import { careCategories } from "../data/care";
+import { remapJobs } from "../data/performance";
+import { guides } from "../data/guides";
+import { absoluteUrl } from "../lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes: MetadataRoute.Sitemap = [];
@@ -15,12 +15,42 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 1,
   });
 
-  // Services list
+  // Car care category pages
+  for (const category of careCategories) {
+    routes.push({
+      url: absoluteUrl(`/${category.slug}`),
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    });
+  }
+
+  // One page per job
+  for (const category of careCategories) {
+    for (const job of category.jobs.filter((j) => j.id === "pre-purchase-inspection")) {
+      routes.push({ url: absoluteUrl(`/${category.slug}/${job.id}`), lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 });
+    }
+  }
+  for (const job of remapJobs.filter((j) => j.indexable)) {
+    routes.push({ url: absoluteUrl(`/performance/${job.id}`), lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 });
+  }
+
+  // Guides
+  for (const guide of guides) {
+    routes.push({ url: absoluteUrl(`/guides/${guide.slug}`), lastModified: new Date(guide.published), changeFrequency: "monthly", priority: 0.6 });
+  }
+
+  // About, Revved for business and the guides list
+  for (const path of ["/about", "/business", "/guides"]) {
+    routes.push({ url: absoluteUrl(path), lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 });
+  }
+
+  // Performance (all remaps)
   routes.push({
-    url: absoluteUrl("/services"),
+    url: absoluteUrl("/performance"),
     lastModified: new Date(),
     changeFrequency: "weekly",
-    priority: 0.8,
+    priority: 0.9,
   });
 
   // Offers list
@@ -30,32 +60,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly",
     priority: 0.8,
   });
-
-  // Individual services
-  const activeServices = services.filter(s => s.status === "active");
-  for (const service of activeServices) {
-    if (isItemIndexable(service)) {
-      routes.push({
-        url: absoluteUrl(`/services/${service.slug}`),
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.7,
-      });
-    }
-  }
-
-  // Individual offers
-  const visibleOffers = getVisibleOffers(offers, activeServices);
-  for (const offer of visibleOffers) {
-    if (isItemIndexable(offer)) {
-      routes.push({
-        url: absoluteUrl(`/offers/${offer.slug}`),
-        lastModified: new Date(),
-        changeFrequency: "weekly",
-        priority: 0.7,
-      });
-    }
-  }
 
   return routes;
 }

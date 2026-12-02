@@ -24,7 +24,8 @@ export type Service = {
 export type Offer = {
   id: string;
   slug: string;
-  status: "active" | "draft";
+  // "preview" = a proposal: shown on preview builds only, hidden on the live site until approved
+  status: "active" | "preview" | "draft";
   indexable: boolean;
   kind: "included" | "bundle" | "discount";
   title: string;
@@ -42,6 +43,52 @@ export type Offer = {
   seoTitle: string | null;
   seoDescription: string | null;
   whatsappMessage: string | null;
+  eligibility?: string;               // who the offer is for
+  // The saving, shown as plain arithmetic
+  saving?: {
+    headline: string;                 // e.g. "Save at least £75."
+    parts: { label: string; price: string }[];
+    separately: string;               // total booked separately
+  };
+  note?: string;                      // line shown under the saving
+};
+
+// A single car care job with its published price
+export type CareJob = {
+  id: string;                         // also the enquiry choice id
+  name: string;
+  price: string;                      // as displayed, e.g. "From £99 fitted" or "Labour £50 plus parts"
+  basis: string;                      // pricing basis shown on the enquiry review step
+  description: string;
+  includes?: string[];
+  includesLabel?: string;             // heading over the includes when they're free extras, e.g. "Free with every fitting"
+  tag?: string;                       // small label on the job card, e.g. "Day or night"
+};
+
+// One of the four car care categories. Each has its own landing page.
+export type CareCategory = {
+  slug: "batteries" | "servicing" | "brakes" | "diagnostics";
+  name: string;
+  cardSummary: string;                // home page card
+  cardPrice: string;
+  cardPriceNote: string;
+  primaryJobId: string;               // preselected by the category's main button
+  heroLabel?: string;
+  trustLine: string[];                // the page's own trust line (brief 5a)                 // label over the hero price, when it isn't the main job's name
+  heroTitle: string;
+  heroIntro: string;
+  heroPrice: string;
+  heroPriceNote: string;
+  jobsHeading: string;
+  jobs: CareJob[];
+  faqs: { question: string; answer: string }[];
+  heroImage?: string;                 // public/images/headers/<name>.webp, when it isn't the category's photo
+  signsHeading?: string;              // "Signs it's time": helps people decide
+  signs?: { title: string; text: string }[];
+  explainer?: { eyebrow: string; title: string; body: string[] };   // the page's own short read
+  scene?: { title: string; jobs: { ask: string; done: string }[] }; // the map story, playing this page's job
+  seoTitle: string;
+  seoDescription: string;
 };
 
 export type Location = {
@@ -112,6 +159,7 @@ export type SiteData = {
   baseTown: string;
   phoneDisplay: string;
   openingHours: { days: string[]; opens: string; closes: string };
+  hoursDisplay: string;               // hours as written in page copy
   serviceAreaSummary: string;
   homeTitle: string;
   homeDescription: string;
@@ -128,11 +176,3 @@ export type SiteData = {
     email: string;
   };
 };
-
-export type AboutData = {
-  heading: string;
-  body: string;
-  personName: string | null;
-  role: string | null;
-  photo: { src: string; alt: string } | null;
-} | null;
