@@ -116,12 +116,11 @@ export function Footer() {
           ))}
         </div>
 
-        {/* Registered company line (Companies Act trading disclosure) and legal links.
+        {/* Company name and legal links. The full disclosure (number, registered office) is on /about.
             The extra bottom padding below desktop width is the space the fixed Call / Get a quote bar sits in. */}
         <div className="mt-10 flex flex-col gap-3 border-t border-line pt-6 pb-[calc(max(env(safe-area-inset-bottom),0.625rem)+5.5rem)] text-[13px] leading-relaxed text-ink-soft lg:flex-row lg:items-start lg:justify-between lg:gap-10 lg:pb-10">
           <p className="max-w-3xl">
-            {site.company.legalName}. Company no. {site.company.number}. Registered in {site.company.registeredIn}.
-            Registered office: {site.company.registeredOffice}.
+            {site.company.legalName}
           </p>
           <ul className="flex shrink-0 gap-5">
             {[
