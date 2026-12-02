@@ -36,7 +36,7 @@ export function RevealPhone({ car, bhp, nm, photo, files }: { car: string; bhp?:
         <div className="flex items-center gap-3 bg-dark px-4 pb-3 pt-4 text-white">
           <span aria-hidden="true" className="inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-black">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/revved-logo-transparent.png" alt="" width={27} height={13} className="w-[27px]" />
+            <img src="/images/revved-mark.png" alt="" width={36} height={36} className="h-9 w-9" />
           </span>
           <span className="flex flex-col">
             <span className="text-[15px] font-semibold leading-tight">Revved Performance</span>
