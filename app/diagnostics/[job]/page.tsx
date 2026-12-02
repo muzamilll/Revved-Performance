@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ job: stri
   const job = category.jobs.find((j) => j.id === id);
   if (!job) return {};
   return {
-    title: `${job.name}, East London & Essex`,
+    title: job.id === "pre-purchase-inspection" ? "Pre-Purchase Car Inspection, East London & Essex" : `${job.name}, East London & Essex`,
     description: `${job.name} at your home or work across East London & Essex, ${job.price.toLowerCase()}. ${job.description}`.slice(0, 160),
     alternates: { canonical: `/diagnostics/${job.id}` },
   };

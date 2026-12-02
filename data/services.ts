@@ -1,6 +1,12 @@
 import { Service } from "../types";
 import { warranty, remapFaqs } from "./warranty";
 
+// Answers the exact question people search ("stage 1 remap price"), in words AI answers can quote.
+const stage1PriceFaq = {
+  question: "How much is a Stage 1 remap?",
+  answer: "A Stage 1 remap costs from £250 through the diagnostic port (OBD), or £350 when the ECU needs bench work, at your home or work across East London & Essex. Add a gearbox remap in the same visit for £329 in total. We confirm the exact price for your car from your reg before we book.",
+};
+
 export const services: Service[] = [
   {
     slug: "stage-1-remap",
@@ -22,8 +28,8 @@ export const services: Service[] = [
       "Before/after comparison"
     ],
     warranty: true,
-    faqs: remapFaqs,
-    seoTitle: "Mobile Stage 1 Remap, Romford & Essex",
+    faqs: [stage1PriceFaq, ...remapFaqs],
+    seoTitle: "Stage 1 Remap from £250, Mobile, East London & Essex",
     seoDescription: "Mobile Stage 1 ECU remap at your home or work in Romford, East London & Essex. Top Gear Tuning file, health check before and after, lifetime software warranty.",
     whatsappMessage: null
   },
@@ -47,8 +53,8 @@ export const services: Service[] = [
       "Before/after comparison"
     ],
     warranty: true,
-    faqs: remapFaqs,
-    seoTitle: "Stage 1 Bench ECU Remap, Romford & Essex",
+    faqs: [stage1PriceFaq, ...remapFaqs],
+    seoTitle: "Stage 1 Bench ECU Remap, East London & Essex",
     seoDescription: "Bench ECU remapping for cars that can't be tuned through the OBD port. Mobile across East London & Essex, with a custom file and lifetime software warranty.",
     whatsappMessage: null
   },
@@ -73,7 +79,7 @@ export const services: Service[] = [
     ],
     warranty: true,
     faqs: remapFaqs,
-    seoTitle: "Mobile Stage 2 Remap, Romford & Essex",
+    seoTitle: "Mobile Stage 2 Remap, East London & Essex",
     seoDescription: "Stage 2 remaps for cars with supporting hardware upgrades, ECU bench unlock included. Mobile across East London & Essex with a lifetime software warranty.",
     whatsappMessage: null
   },
@@ -98,7 +104,7 @@ export const services: Service[] = [
     ],
     warranty: true,
     faqs: remapFaqs,
-    seoTitle: "Mobile DSG & Gearbox Remap, Romford & Essex",
+    seoTitle: "Mobile DSG & Gearbox Remap, East London & Essex",
     seoDescription: "Faster, firmer shifts and gearbox torque limits raised to match your engine remap. Mobile DSG / TCU tuning across East London & Essex.",
     whatsappMessage: null
   },
@@ -194,7 +200,7 @@ export const services: Service[] = [
       { question: "Do I need to bring the car anywhere?", answer: "No. We come to your home or workplace across Romford, East London and Essex." },
       { question: "Is the health check included with a remap?", answer: "Yes. Every remap includes a health check before and after, so you don't need to book one separately." }
     ],
-    seoTitle: "Mobile Car Diagnostics, Romford & Essex",
+    seoTitle: "Mobile Car Diagnostics, East London & Essex",
     seoDescription: "Mobile car diagnostics and health check at your home or work in Romford, East London & Essex. Warning light on? We scan, explain and advise. \u00a375.",
     whatsappMessage: "Hi Revved, I'd like a diagnostic health check. My registration is ______."
   },
@@ -217,7 +223,7 @@ export const services: Service[] = [
       { question: "Can you check a car from a dealer as well as a private seller?", answer: "Yes. Let the seller know we're coming so they're happy for the car to be scanned." },
       { question: "How quickly can you come out?", answer: "Message us the car's registration and the viewing time on WhatsApp and we'll confirm availability." }
     ],
-    seoTitle: "Used Car Inspection, Romford & Essex",
+    seoTitle: "Pre-Purchase Car Inspection, East London & Essex",
     seoDescription: "Pre-purchase car inspection at the seller's, across Romford, East London & Essex. Fault scan and check-over before you buy. \u00a399.",
     whatsappMessage: "Hi Revved, I'd like a pre-purchase inspection. The car's registration is ______."
   },
@@ -239,7 +245,7 @@ export const services: Service[] = [
       { question: "Is this an MOT?", answer: "No. It's a diagnostic check before your MOT. The MOT itself must be done at an approved test centre." },
       { question: "Do you come to me?", answer: "Yes. We come to your home or workplace across Romford, East London and Essex." }
     ],
-    seoTitle: "Pre-MOT Check, Romford & Essex",
+    seoTitle: "Pre-MOT Check, East London & Essex",
     seoDescription: "Mobile pre-MOT diagnostic check at your home or work in Romford, East London & Essex. Find faults and warning lights before the test. \u00a365.",
     whatsappMessage: "Hi Revved, I'd like a pre-MOT check. My registration is ______."
   }
