@@ -30,7 +30,7 @@ export const services: Service[] = [
     warranty: true,
     faqs: [stage1PriceFaq, ...remapFaqs],
     seoTitle: "Stage 1 Remap from £250, Mobile, East London & Essex",
-    seoDescription: "Mobile Stage 1 ECU remap at your home or work in Romford, East London & Essex. Top Gear Tuning file, health check before and after, lifetime software warranty.",
+    seoDescription: "Mobile Stage 1 ECU remap from £250 at your home or work across East London & Essex. Top Gear Tuning file and a health check before and after.",
     whatsappMessage: null
   },
   {

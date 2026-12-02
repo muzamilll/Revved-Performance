@@ -52,7 +52,7 @@ const caveat = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    template: `%s | ${site.name}`,
+    template: `%s | Revved`,   // short brand ending keeps every title under ~65 characters
     default: site.homeTitle,
   },
   description: site.homeDescription,

@@ -12,13 +12,20 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
+// Search engines show about 150 characters: cut at a word and end cleanly
+function shorten(text: string, max = 150): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,.;:]$/, "") + ".";
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ job: string }> }): Promise<Metadata> {
   const { job: id } = await params;
   const job = category.jobs.find((j) => j.id === id);
   if (!job) return {};
   return {
     title: job.id === "pre-purchase-inspection" ? "Pre-Purchase Car Inspection, East London & Essex" : `${job.name}, East London & Essex`,
-    description: `${job.name} at your home or work across East London & Essex, ${job.price.toLowerCase()}. ${job.description}`.slice(0, 160),
+    description: shorten(`${job.name} at your home or work across East London & Essex, ${job.price.toLowerCase()}. ${job.description}`),
     alternates: { canonical: `/diagnostics/${job.id}` },
   };
 }

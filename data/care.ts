@@ -223,7 +223,7 @@ export const careCategories: CareCategory[] = [
         { ask: "Service light's on. This week?", done: "Service done, light reset" },
       ],
     },
-    seoTitle: "Mobile Car Servicing and DPF Cleaning, East London & Essex",
+    seoTitle: "Mobile Car Servicing & DPF Cleaning, East London & Essex",
     seoDescription: "Minor and major car servicing from £50 and DPF cleaning at your home or work across East London & Essex. Price agreed before we start.",
   },
   {
