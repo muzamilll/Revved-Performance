@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { site } from "../../data/site";
 import { Band } from "../../components/sections/Band";
@@ -47,9 +48,15 @@ export default function BusinessPage() {
     <>
       {/* Hero: type only */}
       <section className="bg-dark text-white">
-        <div className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 lg:pb-24 lg:pt-20">
-          <p className={`${eyebrow} text-plate`}>Revved for business</p>
-          <h1 className="mt-5 max-w-4xl text-[clamp(2.5rem,7vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.03em]">
+        <div className="mx-auto max-w-6xl px-5 pb-16 pt-5 sm:px-8 lg:pb-24 lg:pt-10">
+          <nav aria-label="Breadcrumb" className="text-[13px] text-white/70">
+            <ol className="flex items-center gap-2">
+              <li><Link href="/" className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-white hover:underline">Home</Link></li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="font-semibold text-white">Revved for business</li>
+            </ol>
+          </nav>
+          <h1 className="mt-6 max-w-4xl text-[clamp(2.5rem,7vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.03em]">
             Your customers ask about their cars. <span className="text-plum-tint">Send them our way.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-[19px] leading-relaxed text-white/80">
