@@ -8,21 +8,21 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Offers live on one page and remaps on /performance; old links land on the right page.
-      // Temporary (307) while the redesign is under review. AT LAUNCH: set every permanent: true (308).
-      { source: "/offers/:slug", destination: "/offers", permanent: false },
-      { source: "/for-garages", destination: "/business", permanent: false },
+      // Permanent (308) since launch, so search engines move the old pages over.
+      { source: "/offers/:slug", destination: "/offers", permanent: true },
+      { source: "/for-garages", destination: "/business", permanent: true },
       // The old services pages: each service now has one home
-      { source: "/services", destination: "/performance", permanent: false },
-      { source: "/services/pre-purchase-inspection", destination: "/diagnostics/pre-purchase-inspection", permanent: false },
-      { source: "/services/pre-mot-check", destination: "/diagnostics#pre-mot-check", permanent: false },
-      { source: "/services/vehicle-diagnostics", destination: "/diagnostics#vehicle-diagnostics", permanent: false },
+      { source: "/services", destination: "/performance", permanent: true },
+      { source: "/services/pre-purchase-inspection", destination: "/diagnostics/pre-purchase-inspection", permanent: true },
+      { source: "/services/pre-mot-check", destination: "/diagnostics#pre-mot-check", permanent: true },
+      { source: "/services/vehicle-diagnostics", destination: "/diagnostics#vehicle-diagnostics", permanent: true },
       // 28 Nov: car care jobs live on their category page (no separate job pages), except the
       // pre-purchase inspection, which keeps its own page (different buyer, different search).
-      { source: "/batteries/:job", destination: "/batteries#:job", permanent: false },
-      { source: "/servicing/:job", destination: "/servicing#:job", permanent: false },
-      { source: "/brakes/:job", destination: "/brakes#:job", permanent: false },
-      { source: "/diagnostics/:job((?!pre-purchase-inspection$).*)", destination: "/diagnostics#:job", permanent: false },
-      { source: "/services/:slug", destination: "/performance/:slug", permanent: false },
+      { source: "/batteries/:job", destination: "/batteries#:job", permanent: true },
+      { source: "/servicing/:job", destination: "/servicing#:job", permanent: true },
+      { source: "/brakes/:job", destination: "/brakes#:job", permanent: true },
+      { source: "/diagnostics/:job((?!pre-purchase-inspection$).*)", destination: "/diagnostics#:job", permanent: true },
+      { source: "/services/:slug", destination: "/performance/:slug", permanent: true },
     ];
   },
 };
