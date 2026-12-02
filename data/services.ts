@@ -2,7 +2,7 @@ import { Service } from "../types";
 import { warranty, remapFaqs } from "./warranty";
 
 // Answers the exact question people search ("stage 1 remap price"), in words AI answers can quote.
-const stage1PriceFaq = {
+export const stage1PriceFaq = {
   question: "How much is a Stage 1 remap?",
   answer: "A Stage 1 remap costs from £250 through the diagnostic port (OBD), or £350 when the ECU needs bench work, at your home or work across East London & Essex. Add a gearbox remap in the same visit for £329 in total. We confirm the exact price for your car from your reg before we book.",
 };

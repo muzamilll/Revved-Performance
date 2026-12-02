@@ -1,3 +1,4 @@
+import { stage1PriceFaq } from "../../../data/services";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { remapJobs, performanceTrustLine } from "../../../data/performance";
@@ -34,7 +35,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       tone="dark"
       parent={{ label: "Performance", href: "/performance" }}
       priceNote={job.price.startsWith("From") ? "The exact price depends on your car." : undefined}
-      faqs={remapFaqs}
+      faqs={job.id.startsWith("stage-1") ? [stage1PriceFaq, ...remapFaqs] : remapFaqs}
       siblings={remapJobs.filter((j) => j.id !== job.id).map((j) => ({ ...j, href: `/performance/${j.id}` }))}
       path={`/performance/${job.id}`}
       trustLine={performanceTrustLine}
