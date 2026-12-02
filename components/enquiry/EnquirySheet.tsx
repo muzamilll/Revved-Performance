@@ -1,7 +1,21 @@
 "use client";
 
 import * as React from "react";
-import { ArrowLeft, ArrowRight, Check, Pencil, Plus, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BatteryCharging,
+  CircleDot,
+  Gauge,
+  HelpCircle,
+  Check,
+  Pencil,
+  ScanLine,
+  Tag,
+  Wrench,
+  X,
+  ChevronDown,
+} from "lucide-react";
 import {
   EnquiryChoice,
   describeOptions,
@@ -12,6 +26,7 @@ import {
   formatPostcode,
   formatReg,
   isPlausiblePostcode,
+  NOT_SURE_ID,
 } from "../../lib/enquiry";
 import { isPlausibleReg } from "../../lib/vehicle";
 import { buildWhatsAppUrl, getPhoneUrl } from "../../lib/whatsapp";
@@ -19,16 +34,30 @@ import { trackEvent } from "../../lib/analytics";
 import { lockScroll } from "../../lib/scroll-lock";
 import { site } from "../../data/site";
 import { buttonStyles } from "../ui/Button";
-import { WhatsAppLink } from "../ui/actions";
 import { cn } from "../../lib/utils";
 
-type Errors = Partial<Record<"jobs" | "reg" | "postcode" | "timing" | "date", string>>;
+// The booking form, one question at a time: what, reg, postcode, when, anything else, then
+// check and send on WhatsApp. Tapping an answer moves on; a progress bar shows how far along it is.
+// Opened from a service, it starts at the reg (the job is already chosen).
+
+export const STEPS = ["job", "reg", "postcode", "when", "notes", "review"] as const;
+export type StepName = (typeof STEPS)[number];
+const QUESTIONS = 5;   // the steps before review
+
+const TITLES: Record<StepName, string> = {
+  job: "What do you need?",
+  reg: "What's the registration?",
+  postcode: "Where's the car?",
+  when: "When suits you?",
+  notes: "Anything we should know?",
+  review: "Check and send",
+};
 
 interface EnquirySheetProps {
   choices: EnquiryChoice[];
   visible: boolean;
-  step: 1 | 2;
-  setStep: (step: 1 | 2) => void;
+  step: number;
+  setStep: (step: number) => void;
   values: EnquiryValues;
   setValues: React.Dispatch<React.SetStateAction<EnquiryValues>>;
   onClose: () => void;
@@ -39,61 +68,86 @@ function todayIso(): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-function validate(values: EnquiryValues, choices: EnquiryChoice[]): Errors {
-  const errors: Errors = {};
-  if (!values.choiceIds.some((cid) => choices.some((c) => c.id === cid))) errors.jobs = "Add at least one job.";
-  else if (choices.some((c) => c.options && values.choiceIds.includes(c.id) && !(values.options[c.id]?.length)))
-    errors.jobs = "Pick at least one add-on, or remove it.";
-  if (!values.reg.trim()) errors.reg = "Enter your registration.";
-  else if (!isPlausibleReg(values.reg)) errors.reg = "That doesn't look like a registration. Use letters and numbers only.";
-  if (!values.postcode.trim()) errors.postcode = "Enter the postcode where the car will be.";
-  else if (!isPlausiblePostcode(values.postcode)) errors.postcode = "Enter a UK postcode, such as RM1 3AB.";
-  if (!values.timing) errors.timing = "Choose when you'd like us, or pick Just a price.";
-  else if (values.timing === "date") {
-    if (!values.date) errors.date = "Choose a date.";
-    else if (values.date < todayIso()) errors.date = "Choose today or a later date.";
-  }
-  return errors;
+function groupIcon(group: string) {
+  const g = group.toLowerCase();
+  if (g.includes("batter")) return BatteryCharging;
+  if (g.includes("brake")) return CircleDot;
+  if (g.includes("diagnos") || g.includes("inspect")) return ScanLine;
+  if (g.includes("perform")) return Gauge;
+  if (g.includes("offer")) return Tag;
+  if (g.includes("servic")) return Wrench;
+  return HelpCircle;
 }
 
-const labelClass = "block text-[13px] font-bold uppercase tracking-[0.12em] text-ink";
-const inputClass =
-  "w-full min-h-[52px] rounded-md border-[1.5px] border-ink/35 bg-white px-4 text-[17px] text-ink placeholder:text-ink-soft/70 focus:border-ink";
-const errorClass = "mt-2 text-sm font-medium text-[#A4161A]";
+const errorClass = "mt-3 text-[15px] font-medium text-[#A4161A]";
 
 export function EnquirySheet({ choices, visible, step, setStep, values, setValues, onClose }: EnquirySheetProps) {
   const panelRef = React.useRef<HTMLDivElement>(null);
   const scrollRef = React.useRef<HTMLDivElement>(null);
   const headingRef = React.useRef<HTMLHeadingElement>(null);
-  const [errors, setErrors] = React.useState<Errors>({});
+  const [error, setError] = React.useState("");
   const [sent, setSent] = React.useState(false);
+  // Start with the group of a job that's already chosen open, so it shows ticked
+  const [openGroup, setOpenGroup] = React.useState<string | null>(
+    () => choices.find((c) => c.id !== NOT_SURE_ID && values.choiceIds.includes(c.id))?.group ?? null
+  );
   const id = React.useId();
+  const name = STEPS[step] ?? "job";
 
-  // The jobs in this booking, in the order they were added
   const selected = values.choiceIds.flatMap((cid) => choices.filter((c) => c.id === cid));
-  const addJob = (cid: string) => {
-    if (!cid) return;
-    setValues((v) => (v.choiceIds.includes(cid) ? v : { ...v, choiceIds: [...v.choiceIds, cid] }));
-    setErrors((e) => ({ ...e, jobs: undefined }));
+  const groups = React.useMemo(() => {
+    const map = new Map<string, EnquiryChoice[]>();
+    choices.filter((c) => c.id !== NOT_SURE_ID).forEach((c) => map.set(c.group, [...(map.get(c.group) ?? []), c]));
+    return Array.from(map.entries());
+  }, [choices]);
+
+  const toggleJob = (cid: string) => {
+    setValues((v) => (v.choiceIds.includes(cid) ? { ...v, choiceIds: v.choiceIds.filter((x) => x !== cid) } : { ...v, choiceIds: [...v.choiceIds, cid] }));
+    setError("");
   };
-  const removeJob = (cid: string) => setValues((v) => ({ ...v, choiceIds: v.choiceIds.filter((x) => x !== cid) }));
   const toggleOption = (cid: string, option: string) => {
     setValues((v) => {
       const now = v.options[cid] ?? [];
       const next = now.includes(option) ? now.filter((o) => o !== option) : [...now, option];
       return { ...v, options: { ...v.options, [cid]: next } };
     });
-    setErrors((e) => ({ ...e, jobs: undefined }));
+    setError("");
   };
-  const groups = React.useMemo(() => {
-    const map = new Map<string, EnquiryChoice[]>();
-    choices.forEach((c) => map.set(c.group, [...(map.get(c.group) ?? []), c]));
-    return Array.from(map.entries());
-  }, [choices]);
-
   const set = <K extends keyof EnquiryValues>(key: K, value: EnquiryValues[K]) => {
     setValues((v) => ({ ...v, [key]: value }));
-    if (key in errors) setErrors((e) => ({ ...e, [key]: undefined }));
+    setError("");
+  };
+
+  const go = (to: number) => {
+    setError("");
+    setStep(to);
+  };
+
+  // Check the current answer; move on if it's fine
+  const next = () => {
+    if (name === "job") {
+      if (!selected.length) return setError("Pick at least one job.");
+      if (selected.some((c) => c.options && !(values.options[c.id]?.length))) return setError("Pick at least one add-on, or untick it.");
+    }
+    if (name === "reg") {
+      if (!values.reg.trim()) return setError("Enter your registration.");
+      if (!isPlausibleReg(values.reg)) return setError("That doesn't look like a registration. Letters and numbers only.");
+      setValues((v) => ({ ...v, reg: formatReg(v.reg) }));
+    }
+    if (name === "postcode") {
+      if (!values.postcode.trim()) return setError("Enter the postcode where the car will be.");
+      if (!isPlausiblePostcode(values.postcode)) return setError("Enter a UK postcode, such as RM1 3AB.");
+      setValues((v) => ({ ...v, postcode: formatPostcode(v.postcode) }));
+    }
+    if (name === "when") {
+      if (!values.timing) return setError("Pick when you'd like us.");
+      if (values.timing === "date") {
+        if (!values.date) return setError("Choose a date.");
+        if (values.date < todayIso()) return setError("Choose today or a later date.");
+      }
+    }
+    if (name === "notes") setSent(false);
+    go(step + 1);
   };
 
   // Lock the page behind the sheet; Escape closes it
@@ -109,8 +163,7 @@ export function EnquirySheet({ choices, visible, step, setStep, values, setValue
     };
   }, [onClose]);
 
-  // Keep the sheet above the on-screen keyboard. Phones shrink the visual viewport when the
-  // keyboard opens, so the sheet's bottom edge and height follow it and the fields stay reachable.
+  // Keep the sheet above the on-screen keyboard
   React.useEffect(() => {
     const vv = window.visualViewport;
     const panel = panelRef.current;
@@ -129,20 +182,19 @@ export function EnquirySheet({ choices, visible, step, setStep, values, setValue
     };
   }, []);
 
-  // Move focus to the step heading when the sheet opens and when the step changes.
-  // (Not to the first field: that would throw the keyboard up before the form has been seen.)
+  // Each question: focus its text field (reg, postcode, notes) or its heading
   React.useEffect(() => {
-    headingRef.current?.focus({ preventScroll: true });
     scrollRef.current?.scrollTo({ top: 0 });
-  }, [step]);
+    const field = document.getElementById(`${id}-${STEPS[step]}`);
+    if (field && step > 0 && field instanceof HTMLInputElement) field.focus({ preventScroll: true });
+    else headingRef.current?.focus({ preventScroll: true });
+  }, [step, id]);
 
   // Keep Tab inside the sheet
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key !== "Tab" || !panelRef.current) return;
     const focusable = Array.from(
-      panelRef.current.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])'
-      )
+      panelRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled])')
     ).filter((el) => el.offsetParent !== null);
     if (focusable.length === 0) return;
     const first = focusable[0];
@@ -157,192 +209,186 @@ export function EnquirySheet({ choices, visible, step, setStep, values, setValue
     }
   };
 
-  const goToReview = (e: React.FormEvent) => {
-    e.preventDefault();
-    const found = validate(values, choices);
-    setErrors(found);
-    const firstError = (["jobs", "reg", "postcode", "timing", "date"] as const).find((k) => found[k]);
-    if (firstError) {
-      const target = firstError === "timing" ? `${id}-timing-asap` : `${id}-${firstError}`;
-      document.getElementById(target)?.focus();
-      return;
-    }
-    // Tidy what was typed before showing it back
-    setValues((v) => ({ ...v, reg: formatReg(v.reg), postcode: formatPostcode(v.postcode) }));
-    setSent(false);
-    setStep(2);
-  };
-
   const whatsappUrl = buildWhatsAppUrl(buildEnquiryMessage(values, selected));
+  const tile = (on: boolean) =>
+    cn(
+      "flex w-full cursor-pointer items-center gap-3 rounded-xl border-[1.5px] px-4 text-left transition-colors duration-150",
+      on ? "border-ink bg-plate text-ink" : "border-ink/15 bg-white text-ink hover:border-ink/60"
+    );
+  const nextButton = (label = "Next") => (
+    <button type="submit" className={buttonStyles("primary", "mt-6 w-full min-h-[56px] cursor-pointer text-[16px]")}>
+      {label}
+      <ArrowRight className="h-5 w-5" aria-hidden="true" />
+    </button>
+  );
 
   return (
     <div className="fixed inset-0 z-[60]" onKeyDown={onKeyDown}>
-      {/* Backdrop */}
       <div
         aria-hidden="true"
         onClick={onClose}
-        className={cn(
-          "absolute inset-0 bg-ink/65 transition-opacity duration-200 motion-reduce:transition-none",
-          visible ? "opacity-100" : "opacity-0"
-        )}
+        className={cn("absolute inset-0 bg-ink/65 transition-opacity duration-200 motion-reduce:transition-none", visible ? "opacity-100" : "opacity-0")}
       />
 
-      {/* Sheet: slides up from the bottom on phones, in from the right on larger screens */}
       <div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={`${id}-title`}
         className={cn(
-          "absolute inset-x-0 bottom-[var(--kb,0px)] flex max-h-[calc(var(--vvh,100dvh)-0.75rem)] flex-col rounded-t-2xl bg-cream text-ink shadow-[0_-12px_48px_rgba(11,6,9,0.45)]",
+          "absolute inset-x-0 bottom-[var(--kb,0px)] flex max-h-[calc(var(--vvh,100dvh)-0.75rem)] min-h-[min(34rem,calc(var(--vvh,100dvh)-0.75rem))] flex-col rounded-t-2xl bg-cream text-ink shadow-[0_-12px_48px_rgba(11,6,9,0.45)]",
           "md:inset-y-0 md:left-auto md:right-0 md:bottom-0 md:h-full md:max-h-none md:w-[480px] md:rounded-none md:shadow-[-12px_0_48px_rgba(11,6,9,0.45)]",
           "transition-transform duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
           visible ? "translate-y-0 md:translate-x-0" : "translate-y-full md:translate-y-0 md:translate-x-full"
         )}
       >
-        {/* Header: Back (step 2), step title, Close */}
-        <div className="flex shrink-0 items-center gap-1 border-b border-line px-2 py-2">
-          {step === 2 ? (
-            <button
-              type="button"
-              onClick={() => setStep(1)}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-md px-3 text-[15px] font-semibold text-ink hover:bg-ink/5"
-            >
-              <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-              Back
+        {/* Top: back, progress, close */}
+        <div className="shrink-0 px-2 pt-2">
+          <div className="flex items-center justify-between">
+            {step > 0 ? (
+              <button type="button" onClick={() => go(step - 1)} className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-md px-3 text-[15px] font-semibold hover:bg-ink/5">
+                <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+                Back
+              </button>
+            ) : (
+              <span />
+            )}
+            <button type="button" onClick={onClose} aria-label="Close" className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md hover:bg-ink/5">
+              <X className="h-5 w-5" aria-hidden="true" />
             </button>
-          ) : (
-            <span className="w-3" aria-hidden="true" />
-          )}
-          <div className="min-w-0 flex-1 px-1">
-            <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-plum">Step {step} of 2</p>
-            <h2 id={`${id}-title`} ref={headingRef} tabIndex={-1} className="truncate text-[19px] font-semibold tracking-[-0.01em] outline-none">
-              {step === 1 ? "Get a quote" : "Check and send"}
-            </h2>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-md px-3 text-[15px] font-semibold text-ink hover:bg-ink/5"
-          >
-            Close
-            <X className="h-5 w-5" aria-hidden="true" />
-          </button>
+          <div className="flex gap-1.5 px-3 pt-1" aria-hidden="true">
+            {Array.from({ length: QUESTIONS }, (_, i) => (
+              <span key={i} className={cn("h-1.5 flex-1 rounded-full transition-colors duration-300", i <= Math.min(step, QUESTIONS - 1) || name === "review" ? "bg-ink" : "bg-ink/10")} />
+            ))}
+          </div>
         </div>
 
         <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain px-5 pb-[max(env(safe-area-inset-bottom),1.25rem)] pt-5">
-          {step === 1 ? (
-            <form onSubmit={goToReview} noValidate className="flex flex-col gap-6">
-              <p className="text-[15px] leading-relaxed text-ink-soft">
-                Add every job you need. Just a question instead?{" "}
-                <WhatsAppLink plain icon={false} className="font-semibold text-plum underline underline-offset-2">Ask on WhatsApp</WhatsAppLink>.
-              </p>
+          <p className="text-[13px] font-semibold text-ink-soft">{name === "review" ? "Last step" : `Question ${step + 1} of ${QUESTIONS}`}</p>
+          <h2 id={`${id}-title`} ref={headingRef} tabIndex={-1} className="mt-1 text-[28px] font-semibold leading-tight tracking-[-0.02em] outline-hidden focus:outline-hidden">
+            {TITLES[name]}
+          </h2>
 
-              {/* Jobs: as many as the customer wants */}
-              <fieldset aria-describedby={errors.jobs ? `${id}-jobs-error` : undefined}>
-                <legend className={labelClass}>{selected.length > 1 ? `Jobs (${selected.length})` : "Job"}</legend>
-                {selected.length > 0 && (
-                  <ul className="mt-2 divide-y divide-line overflow-hidden rounded-md border-[1.5px] border-ink/20 bg-white">
-                    {selected.map((c) => (
-                      <li key={c.id} className="flex flex-wrap items-center gap-3 py-1.5 pl-4 pr-1.5">
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-[16px] font-semibold leading-snug">{c.label}</span>
-                          {c.price && <span className="block text-[14px] text-ink-soft">{describeOptions(c, values.options[c.id])}</span>}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => removeJob(c.id)}
-                          aria-label={`Remove ${c.label}`}
-                          className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink-soft hover:bg-ink/5 hover:text-ink"
-                        >
-                          <X className="h-5 w-5" aria-hidden="true" />
+          <form
+            key={name}
+            noValidate
+            onSubmit={(e) => {
+              e.preventDefault();
+              next();
+            }}
+            className="enq-step mt-5"
+          >
+            <style>{`.enq-step{animation:enq-in .28s cubic-bezier(.22,1,.36,1) both}@keyframes enq-in{from{opacity:0;transform:translateX(14px)}}@media (prefers-reduced-motion:reduce){.enq-step{animation:none}}`}</style>
+
+            {name === "job" && (
+              <>
+                <p className="-mt-2 mb-4 text-[15px] text-ink-soft">Pick as many as you need.</p>
+                <ul className="flex flex-col gap-2.5">
+                  {groups.map(([group, items]) => {
+                    const Icon = groupIcon(group);
+                    const open = openGroup === group;
+                    const count = items.filter((c) => values.choiceIds.includes(c.id)).length;
+                    return (
+                      <li key={group}>
+                        <button type="button" aria-expanded={open} onClick={() => setOpenGroup(open ? null : group)} className={cn(tile(false), "min-h-[64px]", open && "border-ink")}>
+                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-plum/10 text-plum"><Icon className="h-5 w-5" aria-hidden="true" /></span>
+                          <span className="flex-1 text-[17px] font-semibold">{group}</span>
+                          {count > 0 && <span className="rounded-full bg-plate px-2 py-0.5 text-[13px] font-bold">{count}</span>}
+                          <ChevronDown className={cn("h-5 w-5 text-ink-soft transition-transform", open && "rotate-180")} aria-hidden="true" />
                         </button>
-                        {c.options && (
-                          <span role="group" aria-label={`Which ${c.label.toLowerCase()}`} className="flex w-full flex-wrap gap-2 pb-2 pr-2.5">
-                            {c.options.map((o) => {
-                              const on = values.options[c.id]?.includes(o) ?? false;
+                        {open && (
+                          <ul className="mt-2 flex flex-col gap-2 pl-3">
+                            {items.map((c) => {
+                              const on = values.choiceIds.includes(c.id);
                               return (
-                                <button
-                                  key={o}
-                                  type="button"
-                                  aria-pressed={on}
-                                  onClick={() => toggleOption(c.id, o)}
-                                  className={cn(
-                                    "inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border-[1.5px] px-3.5 text-[14px] font-semibold transition-colors",
-                                    on ? "border-ink bg-plate text-ink" : "border-ink/25 bg-white text-ink hover:border-ink"
+                                <li key={c.id}>
+                                  <button type="button" aria-pressed={on} onClick={() => toggleJob(c.id)} className={cn(tile(on), "min-h-[56px] py-2")}>
+                                    <span className={cn("grid h-6 w-6 shrink-0 place-items-center rounded-md border-[1.5px]", on ? "border-ink bg-ink text-plate" : "border-ink/30")}>
+                                      {on && <Check className="h-4 w-4" aria-hidden="true" />}
+                                    </span>
+                                    <span className="flex-1">
+                                      <span className="block text-[16px] font-semibold leading-snug">{c.label}</span>
+                                      {c.price && <span className="block text-[14px] text-ink-soft">{describeOptions(c, values.options[c.id])}</span>}
+                                    </span>
+                                  </button>
+                                  {on && c.options && (
+                                    <span role="group" aria-label={`Which ${c.label.toLowerCase()}`} className="mt-2 flex flex-wrap gap-2 pl-2">
+                                      {c.options.map((o) => {
+                                        const picked = values.options[c.id]?.includes(o) ?? false;
+                                        return (
+                                          <button
+                                            key={o}
+                                            type="button"
+                                            aria-pressed={picked}
+                                            onClick={() => toggleOption(c.id, o)}
+                                            className={cn(
+                                              "inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border-[1.5px] px-3.5 text-[14px] font-semibold",
+                                              picked ? "border-ink bg-plate" : "border-ink/25 bg-white hover:border-ink"
+                                            )}
+                                          >
+                                            {picked && <Check className="h-4 w-4" aria-hidden="true" />}
+                                            {o}
+                                          </button>
+                                        );
+                                      })}
+                                    </span>
                                   )}
-                                >
-                                  {on && <Check className="h-4 w-4" aria-hidden="true" />}{o}
-                                </button>
+                                </li>
                               );
                             })}
-                          </span>
+                          </ul>
                         )}
                       </li>
-                    ))}
-                  </ul>
-                )}
-                <div className="relative mt-2">
-                  <label htmlFor={`${id}-jobs`} className="sr-only">{selected.length ? "Add another job" : "Choose a job"}</label>
-                  <select
-                    id={`${id}-jobs`}
-                    value=""
-                    onChange={(e) => addJob(e.target.value)}
-                    aria-invalid={!!errors.jobs}
-                    className={cn(
-                      inputClass,
-                      "cursor-pointer appearance-none pl-11 pr-11 font-semibold",
-                      selected.length ? "border-dashed text-plum" : "",
-                      errors.jobs && "border-[#A4161A]"
-                    )}
-                  >
-                    <option value="" disabled>{selected.length ? "Add another job" : "Choose a job"}</option>
-                    {groups.map(([group, items]) => {
-                      const available = items.filter((c) => !values.choiceIds.includes(c.id));
-                      if (available.length === 0) return null;
-                      return (
-                        <optgroup key={group} label={group}>
-                          {available.map((c) => (
-                            <option key={c.id} value={c.id}>{c.price ? `${c.label} · ${c.price}` : c.label}</option>
-                          ))}
-                        </optgroup>
-                      );
-                    })}
-                  </select>
-                  <Plus aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-plum" />
-                  <svg aria-hidden="true" viewBox="0 0 24 24" className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
-                </div>
-                {errors.jobs && <p id={`${id}-jobs-error`} className={errorClass}>{errors.jobs}</p>}
-              </fieldset>
+                    );
+                  })}
+                  <li>
+                    <button
+                      type="button"
+                      aria-pressed={values.choiceIds.includes(NOT_SURE_ID)}
+                      onClick={() => toggleJob(NOT_SURE_ID)}
+                      className={cn(tile(values.choiceIds.includes(NOT_SURE_ID)), "min-h-[64px]")}
+                    >
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-plum/10 text-plum"><HelpCircle className="h-5 w-5" aria-hidden="true" /></span>
+                      <span className="flex-1 text-[17px] font-semibold">Not sure. I&apos;ll describe it</span>
+                    </button>
+                  </li>
+                </ul>
+                {error && <p className={errorClass}>{error}</p>}
+                {nextButton(selected.length > 1 ? `Next (${selected.length} jobs)` : "Next")}
+              </>
+            )}
 
-              {/* Registration, as a number plate */}
-              <div>
-                <label htmlFor={`${id}-reg`} className={labelClass}>Registration</label>
+            {name === "reg" && (
+              <>
+                <label htmlFor={`${id}-reg`} className="sr-only">Registration</label>
                 <input
                   id={`${id}-reg`}
                   type="text"
-                  inputMode="text"
                   autoCapitalize="characters"
                   autoComplete="off"
                   autoCorrect="off"
                   spellCheck={false}
+                  enterKeyHint="next"
                   maxLength={9}
                   placeholder="AB12 CDE"
                   value={values.reg}
                   onChange={(e) => set("reg", e.target.value.toUpperCase())}
-                  aria-invalid={!!errors.reg}
-                  aria-describedby={errors.reg ? `${id}-reg-error` : undefined}
+                  aria-invalid={!!error}
                   className={cn(
-                    "mt-2 w-full min-h-[60px] rounded-md border-[2.5px] border-ink bg-plate px-4 text-center text-[28px] font-bold uppercase tracking-[0.08em] text-ink placeholder:text-ink/25",
-                    errors.reg && "border-[#A4161A]"
+                    "w-full min-h-[72px] rounded-lg border-[3px] border-ink bg-plate px-4 text-center text-[34px] font-bold uppercase tracking-[0.08em] text-ink placeholder:text-ink/25",
+                    error && "border-[#A4161A]"
                   )}
                 />
-                {errors.reg && <p id={`${id}-reg-error`} className={errorClass}>{errors.reg}</p>}
-              </div>
+                <p className="mt-3 text-[15px] text-ink-soft">So we can check the right parts and price for your car.</p>
+                {error && <p className={errorClass}>{error}</p>}
+                {nextButton()}
+              </>
+            )}
 
-              {/* Postcode */}
-              <div>
-                <label htmlFor={`${id}-postcode`} className={labelClass}>Postcode</label>
+            {name === "postcode" && (
+              <>
+                <label htmlFor={`${id}-postcode`} className="sr-only">Postcode</label>
                 <input
                   id={`${id}-postcode`}
                   type="text"
@@ -350,179 +396,148 @@ export function EnquirySheet({ choices, visible, step, setStep, values, setValue
                   autoComplete="postal-code"
                   autoCorrect="off"
                   spellCheck={false}
+                  enterKeyHint="next"
                   maxLength={9}
                   placeholder="RM1 3AB"
                   value={values.postcode}
                   onChange={(e) => set("postcode", e.target.value.toUpperCase())}
-                  aria-invalid={!!errors.postcode}
-                  aria-describedby={`${id}-postcode-hint${errors.postcode ? ` ${id}-postcode-error` : ""}`}
-                  className={cn(inputClass, "mt-2 font-semibold uppercase tracking-[0.04em]", errors.postcode && "border-[#A4161A]")}
+                  aria-invalid={!!error}
+                  className={cn(
+                    "w-full min-h-[64px] rounded-lg border-[1.5px] border-ink/35 bg-white px-4 text-[24px] font-semibold uppercase tracking-[0.04em] placeholder:text-ink-soft/50 focus:border-ink",
+                    error && "border-[#A4161A]"
+                  )}
                 />
-                <p id={`${id}-postcode-hint`} className="mt-2 text-sm text-ink-soft">Where the car will be: home, work or the seller&apos;s.</p>
-                {errors.postcode && <p id={`${id}-postcode-error`} className={errorClass}>{errors.postcode}</p>}
-              </div>
+                <p className="mt-3 text-[15px] text-ink-soft">Home, work, or the seller&apos;s address.</p>
+                {error && <p className={errorClass}>{error}</p>}
+                {nextButton()}
+              </>
+            )}
 
-              {/* Preferred timing */}
-              <fieldset aria-describedby={errors.timing ? `${id}-timing-error` : undefined}>
-                <legend className={labelClass}>Preferred timing</legend>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {TIMING_OPTIONS.map((option) => {
-                    const selected = values.timing === option.id;
+            {name === "when" && (
+              <>
+                <div className="flex flex-col gap-2.5" role="radiogroup" aria-label="When suits you">
+                  {TIMING_OPTIONS.map((o) => {
+                    const on = values.timing === o.id;
                     return (
-                      <label
-                        key={option.id}
-                        className={cn(
-                          "relative inline-flex min-h-[48px] cursor-pointer items-center rounded-md border-[1.5px] px-4 text-[15px] font-semibold transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink",
-                          selected ? "border-ink bg-plate text-ink" : "border-ink/35 bg-white text-ink hover:border-ink"
-                        )}
+                      <button
+                        key={o.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={on}
+                        onClick={() => {
+                          setValues((v) => ({ ...v, timing: o.id }));
+                          setError("");
+                          if (o.id !== "date") setTimeout(() => go(step + 1), 180);
+                        }}
+                        className={cn(tile(on), "min-h-[60px] text-[17px] font-semibold")}
                       >
-                        <input
-                          id={`${id}-timing-${option.id}`}
-                          type="radio"
-                          name={`${id}-timing`}
-                          value={option.id}
-                          checked={selected}
-                          onChange={() => set("timing", option.id)}
-                          className="sr-only"
-                        />
-                        {option.label}
-                      </label>
+                        {o.label}
+                      </button>
                     );
                   })}
                 </div>
-                {errors.timing && <p id={`${id}-timing-error`} className={errorClass}>{errors.timing}</p>}
-
                 {values.timing === "date" && (
-                  <div className="mt-4">
-                    <label htmlFor={`${id}-date`} className={labelClass}>Date</label>
+                  <>
+                    <label htmlFor={`${id}-date`} className="mt-4 block text-[13px] font-bold uppercase tracking-[0.12em]">Date</label>
                     <input
                       id={`${id}-date`}
                       type="date"
                       min={todayIso()}
                       value={values.date}
                       onChange={(e) => set("date", e.target.value)}
-                      aria-invalid={!!errors.date}
-                      aria-describedby={errors.date ? `${id}-date-error` : undefined}
-                      className={cn(inputClass, "mt-2", errors.date && "border-[#A4161A]")}
+                      className="mt-2 w-full min-h-[56px] rounded-lg border-[1.5px] border-ink/35 bg-white px-4 text-[17px]"
                     />
-                    {errors.date && <p id={`${id}-date-error`} className={errorClass}>{errors.date}</p>}
-                  </div>
+                    {nextButton()}
+                  </>
                 )}
-                <p className="mt-3 text-sm text-ink-soft">We&apos;ll reply with a time that suits you.</p>
-              </fieldset>
+                {error && <p className={errorClass}>{error}</p>}
+              </>
+            )}
 
-              {/* Notes */}
-              <div>
-                <label htmlFor={`${id}-notes`} className={labelClass}>
-                  Notes <span className="font-medium normal-case tracking-normal text-ink-soft">(optional)</span>
-                </label>
+            {name === "notes" && (
+              <>
+                <label htmlFor={`${id}-notes`} className="sr-only">Notes</label>
                 <textarea
                   id={`${id}-notes`}
-                  rows={3}
+                  rows={4}
                   maxLength={500}
                   value={values.notes}
                   onChange={(e) => set("notes", e.target.value)}
-                  aria-describedby={`${id}-notes-hint`}
-                  className={cn(inputClass, "mt-2 py-3 leading-relaxed")}
+                  placeholder="Warning lights, where it's parked, a time that suits."
+                  className="w-full rounded-lg border-[1.5px] border-ink/35 bg-white px-4 py-3 text-[17px] leading-relaxed placeholder:text-ink-soft/60 focus:border-ink"
                 />
-                <p id={`${id}-notes-hint`} className="mt-2 text-sm text-ink-soft">Symptoms, where the car is parked, a preferred time.</p>
-              </div>
+                <p className="mt-3 text-[15px] text-ink-soft">Optional. Skip it if there&apos;s nothing to add.</p>
+                {nextButton(values.notes.trim() ? "Next" : "Skip")}
+              </>
+            )}
 
-              <button type="submit" className={buttonStyles("primary", "w-full min-h-[56px] cursor-pointer text-[16px]")}>
-                Check my request
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </form>
-          ) : (
-            <div className="flex flex-col gap-5">
-              <div className="rounded-lg border border-line bg-white">
-                <div className="flex items-center justify-between border-b border-line py-1.5 pl-4 pr-1.5">
-                  <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-ink">Your request</p>
-                  <button
-                    type="button"
-                    onClick={() => setStep(1)}
-                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-md px-3 text-[15px] font-semibold text-plum hover:bg-plum/10"
-                  >
-                    <Pencil className="h-4 w-4" aria-hidden="true" />
-                    Edit
-                  </button>
-                </div>
-                <dl className="divide-y divide-line px-4 text-[15px]">
-                  <div className="py-3.5">
-                    <dt className="text-ink-soft">{selected.length > 1 ? `Jobs (${selected.length})` : "Job"}</dt>
-                    <dd>
-                      <ul className="mt-2 flex flex-col gap-3">
+            {name === "review" && (
+              <div className="flex flex-col gap-5">
+                <dl className="divide-y divide-line rounded-lg border border-line bg-white px-4 text-[15px]">
+                  {[
+                    { k: selected.length > 1 ? `Jobs (${selected.length})` : "Job", step: 0, v: (
+                      <ul className="flex flex-col gap-1.5">
                         {selected.map((c) => (
                           <li key={c.id}>
-                            <span className="block font-semibold">{c.label}</span>
+                            <span className="font-semibold">{c.label}</span>
                             {c.options && values.options[c.id]?.length ? (
-                              <span className="block text-[14px] leading-relaxed text-ink-soft">{values.options[c.id].join(", ")}: {describeOptions(c, values.options[c.id])}</span>
+                              <span className="block text-[14px] text-ink-soft">{values.options[c.id].join(", ")}: {describeOptions(c, values.options[c.id])}</span>
                             ) : (
-                              <span className="block text-[14px] leading-relaxed text-ink-soft">{c.basis}</span>
+                              <span className="block text-[14px] text-ink-soft">{c.basis}</span>
                             )}
-                            {c.note && <span className="mt-1 block text-[13px] leading-relaxed text-ink-soft">{c.note}</span>}
                           </li>
                         ))}
                       </ul>
-                    </dd>
-                  </div>
-                  <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-3 py-3.5">
-                    <dt className="text-ink-soft">Registration</dt>
-                    <dd>
-                      <span className="inline-block rounded border-2 border-ink bg-plate px-2.5 py-0.5 text-[17px] font-bold tracking-[0.06em]">{values.reg}</span>
-                    </dd>
-                  </div>
-                  <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 py-3.5">
-                    <dt className="text-ink-soft">Postcode</dt>
-                    <dd className="font-semibold">{values.postcode}</dd>
-                  </div>
-                  <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 py-3.5">
-                    <dt className="text-ink-soft">Timing</dt>
-                    <dd className="font-semibold">{describeTiming(values)}</dd>
-                  </div>
-                  {values.notes.trim() && (
-                    <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 py-3.5">
-                      <dt className="text-ink-soft">Notes</dt>
-                      <dd className="whitespace-pre-wrap break-words">{values.notes.trim()}</dd>
+                    ) },
+                    { k: "Registration", step: 1, v: <span className="inline-block rounded border-2 border-ink bg-plate px-2.5 py-0.5 text-[17px] font-bold tracking-[0.06em]">{values.reg}</span> },
+                    { k: "Postcode", step: 2, v: <span className="font-semibold">{values.postcode}</span> },
+                    { k: "When", step: 3, v: <span className="font-semibold">{describeTiming(values)}</span> },
+                    ...(values.notes.trim() ? [{ k: "Notes", step: 4, v: <span className="whitespace-pre-wrap break-words">{values.notes.trim()}</span> }] : []),
+                  ].map((row) => (
+                    <div key={row.k} className="flex items-start gap-3 py-3">
+                      <dt className="w-24 shrink-0 pt-0.5 text-ink-soft">{row.k}</dt>
+                      <dd className="min-w-0 flex-1">{row.v}</dd>
+                      <button type="button" onClick={() => go(row.step)} aria-label={`Change ${row.k.toLowerCase()}`} className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-plum hover:bg-plum/10">
+                        <Pencil className="h-4 w-4" aria-hidden="true" />
+                      </button>
                     </div>
-                  )}
+                  ))}
                 </dl>
-              </div>
 
-              <p className="text-[15px] leading-relaxed text-ink-soft">
-                WhatsApp opens with this written out. Press Send and we&apos;ll reply with the price for your car and a time. If parts need ordering, we&apos;ll agree that with you first.
-              </p>
+                <p className="text-[15px] leading-relaxed text-ink-soft">
+                  WhatsApp opens with this written out. Press Send and we&apos;ll reply with the price for your car and a time.
+                </p>
 
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => {
-                  trackEvent("whatsapp_click", { jobs: selected.map((c) => c.id).join(",") });
-                  setSent(true);
-                }}
-                className={buttonStyles("primary", "w-full min-h-[56px] text-[16px]")}
-              >
-                Send on WhatsApp
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </a>
-
-              <p role="status" className="text-sm leading-relaxed text-ink-soft">
-                {sent ? (
-                  <>
-                    <strong className="font-semibold text-ink">WhatsApp has your request ready. Press Send there.</strong>{" "}
-                    Didn&apos;t open? Call{" "}
-                  </>
-                ) : (
-                  <>No WhatsApp? Call </>
-                )}
-                <a href={getPhoneUrl()} onClick={() => trackEvent("phone_click")} className="font-semibold text-plum underline underline-offset-2">
-                  {site.phoneDisplay}
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => {
+                    trackEvent("whatsapp_click", { jobs: selected.map((c) => c.id).join(",") });
+                    setSent(true);
+                  }}
+                  className={buttonStyles("primary", "w-full min-h-[56px] text-[16px]")}
+                >
+                  Send on WhatsApp
+                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </a>
-                .
-              </p>
-            </div>
-          )}
+
+                <p role="status" className="text-sm leading-relaxed text-ink-soft">
+                  {sent ? (
+                    <>
+                      <strong className="font-semibold text-ink">WhatsApp has your request ready. Press Send there.</strong> Didn&apos;t open? Call{" "}
+                    </>
+                  ) : (
+                    <>No WhatsApp? Call </>
+                  )}
+                  <a href={getPhoneUrl()} onClick={() => trackEvent("phone_click")} className="font-semibold text-plum underline underline-offset-2">
+                    {site.phoneDisplay}
+                  </a>
+                  .
+                </p>
+              </div>
+            )}
+          </form>
         </div>
       </div>
     </div>

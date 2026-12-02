@@ -16,6 +16,7 @@ type EnquiryContextValue = {
   // Opens the booking form. Pass a job id to add that job to the booking.
   openEnquiry: (choiceId?: string, options?: OpenOptions) => void;
   isOpen: boolean;
+  choices: EnquiryChoice[];
 };
 
 const EnquiryContext = React.createContext<EnquiryContextValue | null>(null);
@@ -33,7 +34,7 @@ export function EnquiryProvider({ choices, children }: { choices: EnquiryChoice[
   // mounted: the sheet is in the page. visible: it has slid in. Two flags so it can animate both ways.
   const [mounted, setMounted] = React.useState(false);
   const [visible, setVisible] = React.useState(false);
-  const [step, setStep] = React.useState<1 | 2>(1);
+  const [step, setStep] = React.useState(0);
   // Kept here, not in the sheet, so nothing typed is lost when the sheet is closed and reopened
   const [values, setValues] = React.useState<EnquiryValues>(EMPTY_ENQUIRY);
   const openerRef = React.useRef<HTMLElement | null>(null);
@@ -50,7 +51,8 @@ export function EnquiryProvider({ choices, children }: { choices: EnquiryChoice[
         choiceIds: choice && !v.choiceIds.includes(choice.id) ? [...v.choiceIds, choice.id] : v.choiceIds,
         timing: options?.timing ?? v.timing,
       }));
-      setStep(1);
+      // Opened from a service: the job is chosen, so start at the reg. Otherwise ask what's needed.
+      setStep(choice ? 1 : 0);
       setMounted(true);
       // Next frame, so the sheet is painted off-screen first and then slides in
       requestAnimationFrame(() => requestAnimationFrame(() => setVisible(true)));
@@ -72,7 +74,7 @@ export function EnquiryProvider({ choices, children }: { choices: EnquiryChoice[
     if (closeTimer.current) clearTimeout(closeTimer.current);
   }, []);
 
-  const ctx = React.useMemo(() => ({ openEnquiry, isOpen: mounted }), [openEnquiry, mounted]);
+  const ctx = React.useMemo(() => ({ openEnquiry, isOpen: mounted, choices }), [openEnquiry, mounted, choices]);
 
   return (
     <EnquiryContext.Provider value={ctx}>

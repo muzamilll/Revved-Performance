@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ChevronRight, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { EnquiryButton } from "../enquiry/EnquiryButton";
-import { CallLink, WhatsAppLink } from "../ui/actions";
+import { CallLink } from "../ui/actions";
 import { careCategories } from "../../data/care";
 import { site } from "../../data/site";
 import { lockScroll } from "../../lib/scroll-lock";
@@ -104,12 +104,11 @@ export function Header() {
           <CallLink plain icon={false} className="hidden 2xl:inline-flex min-h-[44px] items-center rounded-md px-3 text-[15px] font-semibold whitespace-nowrap hover:text-plate">
             {site.phoneDisplay}
           </CallLink>
-          <WhatsAppLink plain aria-label="Ask on WhatsApp" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-md px-2 text-[14px] font-semibold whitespace-nowrap hover:text-plate xl:px-3">
-            <span className="hidden xl:inline">WhatsApp</span>
-          </WhatsAppLink>
-          <EnquiryButton className="ml-1 min-h-[44px] px-4 text-[14px] whitespace-nowrap xl:px-5">
-            <span className="xl:hidden">Quote</span>
+          <EnquiryButton plain icon aria-label="Get a quote on WhatsApp" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-md px-2 text-[14px] font-semibold whitespace-nowrap hover:text-plate xl:px-3">
             <span className="hidden xl:inline">Get a quote</span>
+          </EnquiryButton>
+          <EnquiryButton mode="book" className="ml-1 min-h-[44px] px-4 text-[14px] whitespace-nowrap xl:px-5">
+            Book
           </EnquiryButton>
         </div>
 
@@ -209,8 +208,8 @@ export function Header() {
 
           <div className="grid shrink-0 grid-cols-[1fr_1fr_1.5fr] gap-2 border-t border-white/15 px-6 pt-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] md:px-8">
             <CallLink className="min-h-[48px] px-2 text-white" onClick={() => closeMenu(false)}>Call</CallLink>
-            <WhatsAppLink className="min-h-[48px] px-2 text-white" onClick={() => closeMenu(false)}>WhatsApp</WhatsAppLink>
-            <EnquiryButton className="min-h-[48px] px-3" onClickCapture={() => closeMenu(false)}>Get a quote</EnquiryButton>
+            <EnquiryButton variant="secondary" icon className="min-h-[48px] gap-1.5 px-2 text-white" onClickCapture={() => closeMenu(false)}>Quote</EnquiryButton>
+            <EnquiryButton mode="book" className="min-h-[48px] px-3" onClickCapture={() => closeMenu(false)}>Book</EnquiryButton>
           </div>
         </div>
       )}

@@ -89,7 +89,7 @@ function OfferBlock({ offer }: { offer: Offer }) {
             </div>
           )}
           {offer.eligibility && <p className="text-[14px] leading-relaxed text-ink-soft">{offer.eligibility}</p>}
-          <EnquiryButton choice={`offer-${offer.slug}`} className="w-full min-h-[56px] text-[16px]">
+          <EnquiryButton mode="book" choice={`offer-${offer.slug}`} className="w-full min-h-[56px] text-[16px]">
             Book this offer
           </EnquiryButton>
           {offer.note && (

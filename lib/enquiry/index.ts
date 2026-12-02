@@ -77,8 +77,15 @@ export const TIMING_OPTIONS: { id: EnquiryTiming; label: string }[] = [
   { id: "today", label: "Today" },
   { id: "tomorrow", label: "Tomorrow" },
   { id: "date", label: "Pick a date" },
-  { id: "quote", label: "Just a price" },
 ];
+
+// "Get a quote" skips the form: WhatsApp opens with this written out, and the customer adds their reg.
+export function buildQuoteMessage(choice?: Pick<EnquiryChoice, "label" | "messageLabel">): string {
+  const what = choice ? ` for ${(choice.messageLabel ?? choice.label).replace(/^Not sure.*$/, "a job")}` : "";
+  return choice
+    ? `Hi Revved, can I get a price${what}?\nMy reg: \nPostcode: `
+    : "Hi Revved, can I get a price?\nWhat it needs: \nMy reg: \nPostcode: ";
+}
 
 export type EnquiryValues = {
   choiceIds: string[];     // every job in the booking, in the order added

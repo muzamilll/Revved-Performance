@@ -158,7 +158,7 @@ export function JumpStart() {
           </dl>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <CallLink variant="primary" className="min-h-[56px] px-8 text-[16px]">Call {site.phoneDisplay}</CallLink>
-            <EnquiryButton plain choice="emergency-jump-start" timing="asap" className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-white underline-offset-4 hover:underline">
+            <EnquiryButton mode="book" plain choice="emergency-jump-start" timing="asap" className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-white underline-offset-4 hover:underline">
               Or send the details <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </EnquiryButton>
           </div>

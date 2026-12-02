@@ -1,7 +1,7 @@
 import * as React from "react";
 import { BadgeCheck, ChevronDown, MapPin, MessageCircle } from "lucide-react";
 import { EnquiryButton } from "../enquiry/EnquiryButton";
-import { WhatsAppLink, CallLink } from "../ui/actions";
+import { CallLink } from "../ui/actions";
 import { Band, BandHeader, Eyebrow, Heading, cardClass } from "./Band";
 import { Skyline } from "./personality";
 import { howItWorks } from "../../data/care";
@@ -109,8 +109,8 @@ export function FinalCall({ choice, skyline }: { choice?: string; skyline?: bool
           We come to you.
         </h2>
         <div className="mt-9 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
-          <EnquiryButton choice={choice} className="w-full min-h-[56px] px-8 text-[16px] sm:w-auto" />
-          <WhatsAppLink className="w-full min-h-[56px] px-7 text-[16px] text-white sm:w-auto" />
+          <EnquiryButton mode="book" choice={choice} className="w-full min-h-[56px] px-8 text-[16px] sm:w-auto" />
+          <EnquiryButton variant="secondary" icon choice={choice} className="w-full min-h-[56px] gap-2 px-7 text-[16px] text-white sm:w-auto" />
         </div>
         <CallLink plain className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-[15px] font-semibold text-white/85 underline-offset-4 hover:text-white hover:underline" />
       </div>
