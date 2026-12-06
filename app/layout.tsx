@@ -59,9 +59,13 @@ export const metadata: Metadata = {
   // Search Console and Bing Webmaster Tools ownership tags; set the env vars in Vercel
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
-    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
-      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
-      : undefined,
+    other: {
+      // Meta Business Settings > Brand safety > Domains (revvedperformance.uk)
+      "facebook-domain-verification": "llg4p38cdoch8o2dkjkd9onettw6cj",
+      ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+        ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+        : {}),
+    },
   },
   openGraph: {
     title: site.homeTitle,
