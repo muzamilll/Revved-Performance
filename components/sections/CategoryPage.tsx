@@ -80,7 +80,7 @@ export function CategoryPage({ category }: { category: CareCategory }) {
 
       {category.slug === "servicing" ? (
         <Band>
-          <BandHeader eyebrow="Servicing" title="Minor or major?" aside="Both done where the car is parked. Here's exactly what each one includes." />
+          <BandHeader eyebrow="Servicing" title="Interim or full?" aside="Both done where the car is parked, at one all-in price. Here's exactly what each one includes." />
           <ServiceCompare />
           <ul className="mt-12 border-b border-line">
             {category.jobs.filter((j) => j.id === "dpf-service").map((job) => (

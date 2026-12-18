@@ -28,7 +28,7 @@ const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=cro
 export const sampleWorkItems: WorkItem[] = [
   { kind: "photo", src: u("photo-1597766321604-9de3ff9e93e2"), alt: "Jump leads over an engine bay", job: "Battery fitted", detail: "Romford" },
   { kind: "review", quote: "Sample review: the customer's own words about the job go here, kept short.", firstName: "First name", job: "Battery" },
-  { kind: "photo", src: u("photo-1642075223291-f9ec545889fa"), alt: "Old oil draining from a filter", job: "Major service", detail: "Ilford" },
+  { kind: "photo", src: u("photo-1642075223291-f9ec545889fa"), alt: "Old oil draining from a filter", job: "Full service", detail: "Ilford" },
   { kind: "photo", src: u("photo-1760317890314-e964ffd7e6a6"), alt: "A brake disc and caliper", job: "Front pads", detail: "Barking" },
   { kind: "review", quote: "Sample review: a second customer, a different job, a different town.", firstName: "First name", job: "Stage 1 remap" },
   { kind: "photo", src: "/images/hero-r8.webp", alt: "An Audi R8 on a road at sunset", job: "Stage 1 remap", detail: "Chigwell" },

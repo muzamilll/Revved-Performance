@@ -57,7 +57,7 @@ export type Offer = {
 export type CareJob = {
   id: string;                         // also the enquiry choice id
   name: string;
-  price: string;                      // as displayed, e.g. "From £99 fitted" or "Labour £50 plus parts"
+  price: string;                      // as displayed, e.g. "£219" or "From £109"
   basis: string;                      // pricing basis shown on the enquiry review step
   description: string;
   includes?: string[];

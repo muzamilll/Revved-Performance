@@ -2,7 +2,8 @@ import { CareCategory } from "../types";
 
 // Everyday car care: the four categories and their published prices.
 // Prices follow the Revved price sheet (Google Sheet on info@revved.uk, 22 Nov 2026).
-// Rayyan's rule: never say "labour" or "plus parts" to customers; show a discreet "from".
+// All-in pricing (agreed with Rayyan, Dec 2026): one price for most cars covering parts, labour and the visit.
+// Bigger cars and extras are priced from the reg on WhatsApp before booking. Promise: "We come to you. No surprises."
 // Each category has a landing page at /<slug>. Each job id is also an enquiry choice.
 // Still to come from Rayyan: battery prices by type, the 90-minute postcodes,
 // the parts and labour warranty, and the street parking answer. Nothing here claims them.
@@ -23,21 +24,36 @@ export const careCategories: CareCategory[] = [
     trustLine: ["Usually with you within 90 minutes", "3-year battery warranty", "Day or night"],
     name: "Batteries",
     cardSummary: "Fitting, testing and help when your car won't start.",
-    cardPrice: "Fitting from £99",
-    cardPriceNote: "3-year warranty, free car checks",
+    cardPrice: "£219 fitted",
+    cardPriceNote: "Most cars. Battery and fitting included",
     primaryJobId: "battery-replacement",
     heroTitle: "A new car battery, fitted at your door.",
-    heroIntro: "A new AGM battery brought to your home or work and fitted there. Flat battery? We'll jump-start it, day or night.",
-    heroPrice: "From £99",
-    heroPriceNote: "AGM battery as standard, priced for your car. 3-year warranty, and free car checks with every fitting.",
+    heroIntro: "A new battery brought to your home or work and fitted there. Flat battery? We'll jump-start it, day or night.",
+    heroPrice: "£219 fitted",
+    heroPriceNote: "For most cars: battery, fitting and registration included. Send your reg and we'll confirm your exact price before we book. We come to you. No surprises.",
     jobsHeading: "Battery jobs and prices",
     jobs: [
       {
         id: "battery-replacement",
-        name: "Battery fitting",
-        price: "From £99",
-        basis: "From £99. An AGM battery as standard, priced for your car and agreed before we start. 3-year warranty.",
-        description: "A new AGM battery supplied and fitted where the car is parked, with a 3-year warranty. Want a different type? Tell us and we'll sort it.",
+        name: "Stop-start battery, fitted",
+        price: "£219",
+        basis: "£219 for most cars: the battery, fitting, registration to the car and taking the old one away. Larger batteries are priced from your reg before we book. 3-year warranty.",
+        description: "For most cars from the last 10 years. A new AGM or EFB battery supplied, fitted where the car is parked and registered to the car, with a 3-year warranty. Larger batteries, such as BMW boot batteries, are priced from your reg.",
+        includesLabel: "Free with every fitting",
+        includes: [
+          "Charging-system check",
+          "Coolant and antifreeze check",
+          "Tyre tread and pressure check",
+          "Lights and wipers check",
+          "Screenwash top-up",
+        ],
+      },
+      {
+        id: "battery-standard",
+        name: "Standard battery, fitted",
+        price: "From £149",
+        basis: "From £149: the battery, fitting and taking the old one away. 3-year warranty.",
+        description: "For cars without stop-start. A new battery supplied and fitted where the car is parked, with a 3-year warranty.",
         includesLabel: "Free with every fitting",
         includes: [
           "Charging-system check",
@@ -74,7 +90,7 @@ export const careCategories: CareCategory[] = [
         name: "Battery registration and BMS reset",
         price: "£40",
         basis: "£40.",
-        description: "Many newer cars need a new battery registered so they charge it correctly. We'll tell you if yours does.",
+        description: "Already have a new battery? Many newer cars need it registered so they charge it correctly. Included in our stop-start battery price.",
       },
       {
         id: "starting-system-diagnosis",
@@ -94,10 +110,10 @@ export const careCategories: CareCategory[] = [
     ],
     explainer: {
       eyebrow: "Good to know",
-      title: "AGM as standard.",
+      title: "The right battery for your car.",
       body: [
-        "We fit AGM batteries as standard. They're made for cars with stop-start and lots of electrics, and cope better with short trips than a basic battery. If you'd prefer a different type or brand, tell us when you get in touch and we'll sort it.",
-        "Why registration matters: many newer cars keep track of their battery's age and charge. When a new one goes in, the car needs to be told, or it can keep charging it like the old one and shorten its life. That's battery registration. If your car needs it, we'll say so before we start.",
+        "Cars with stop-start need an AGM or EFB battery, made for constant restarts and lots of electrics. Cars without it can take a standard battery. Send your reg and we'll fit the right one. If you'd prefer a particular brand, tell us and we'll quote it.",
+        "Why registration matters: many newer cars keep track of their battery's age and charge. When a new one goes in, the car needs to be told, or it can keep charging it like the old one and shorten its life. That's battery registration, and it's included in our stop-start battery price.",
       ],
     },
     scene: {
@@ -110,11 +126,11 @@ export const careCategories: CareCategory[] = [
     faqs: [
       {
         question: "How much is a new battery?",
-        answer: "Fitting is from £99, and the battery is priced for your car. You'll know the full price before we start.",
+        answer: "£219 fitted for most stop-start cars, with the battery, fitting and registration included. Cars without stop-start are from £149. Larger batteries are priced from your reg, and you'll know the full price before we book.",
       },
       {
         question: "What battery do you fit?",
-        answer: "An AGM battery as standard. If you'd like a different type or brand, tell us and we'll sort it.",
+        answer: "The right battery for your car: AGM or EFB for stop-start cars, a standard battery for the rest. If you'd like a particular brand, tell us and we'll quote it.",
       },
       {
         question: "What's free with a battery fitting?",
@@ -126,7 +142,7 @@ export const careCategories: CareCategory[] = [
       },
       {
         question: "Does my car need battery registration?",
-        answer: "Some cars need a new battery registered to the car. If yours does, registration and BMS reset is £40, and we'll tell you before we start.",
+        answer: "Many newer cars need a new battery registered to the car. It's included in our stop-start battery price.",
       },
       {
         question: "Can you come out at night?",
@@ -135,38 +151,38 @@ export const careCategories: CareCategory[] = [
       WHEN_TO_PAY,
     ],
     seoTitle: "Mobile Car Battery Replacement, East London & Essex",
-    seoDescription: "Car battery fitting at your home or work across East London & Essex, from £99 with a 3-year warranty. Battery call-outs day and night.",
+    seoDescription: "New car battery fitted at your home or work across East London & Essex: £219 for most cars, battery and fitting included, 3-year warranty. Day and night.",
   },
   {
     slug: "servicing",
     trustLine: ["Done while you work", "Price confirmed before we start", "Service light reset included"],
     name: "Servicing",
     heroImage: "servicing-still",
-    cardSummary: "Minor and major servicing and DPF cleaning at your home or work.",
-    cardPrice: "From £50",
-    cardPriceNote: "Minor and major services, plus DPF",
+    cardSummary: "Interim and full servicing and DPF cleaning at your home or work.",
+    cardPrice: "From £129",
+    cardPriceNote: "All-in: parts, labour and the visit",
     primaryJobId: "minor-service",
     heroTitle: "Your car serviced where it's parked.",
-    heroIntro: "A minor or major service, or a DPF clean, at your home or work across East London & Essex, 7am to midnight.",
-    heroPrice: "From £50",
-    heroPriceNote: "Your price depends on your car and is agreed before we start.",
+    heroIntro: "An interim or full service, or a DPF clean, at your home or work across East London & Essex, 7am to midnight.",
+    heroPrice: "From £129",
+    heroPriceNote: "All-in for most cars: parts, labour and the visit. Send your reg and we'll confirm your exact price before we book. We come to you. No surprises.",
     jobsHeading: "Service options and prices",
     jobs: [
       {
         id: "minor-service",
-        name: "Minor service",
-        price: "From £50",
-        basis: "From £50. Your price depends on your car and is agreed before we start.",
-        description: "The regular service between major ones.",
-        includes: ["Oil and oil filter change", "Safety check", "Fluid top-ups", "Service light reset"],
+        name: "Interim service",
+        price: "£129",
+        basis: "£129 for most cars, all-in. Larger cars (more than 5 litres of oil, or 6 or more cylinders) £169. We confirm which from your reg before we book.",
+        description: "The in-between service: new oil and filter, plus checks.",
+        includes: ["New oil, up to 5 litres, to your car's spec", "Standard oil filter", "Safety check", "Fluid top-ups", "Service light reset"],
       },
       {
         id: "major-service",
-        name: "Major service",
-        price: "From £70",
-        basis: "From £70. Your price depends on your car and is agreed before we start.",
-        description: "Everything in a minor service, plus the items below.",
-        includes: ["Everything in a minor service", "Engine air filter", "Cabin pollen filter", "Spark plugs", "Washer fluid top-up"],
+        name: "Full service",
+        price: "£169",
+        basis: "£169 for most cars, all-in. Larger cars (more than 5 litres of oil, or 6 or more cylinders) £219. Spark plugs are quoted separately. We confirm the price from your reg before we book.",
+        description: "Everything in an interim service, plus new filters.",
+        includes: ["Everything in an interim service", "Engine air filter", "Cabin pollen filter"],
       },
       {
         id: "dpf-service",
@@ -187,15 +203,19 @@ export const careCategories: CareCategory[] = [
     faqs: [
       {
         question: "How much will my service cost?",
-        answer: "A minor service is from £50 and a major service from £70. Your price depends on your car and is agreed before we start.",
+        answer: "For most cars, an interim service is £129 and a full service £169, with parts, labour and the visit included. Larger cars (more than 5 litres of oil, or 6 or more cylinders) are £169 and £219. Send your reg and we'll confirm your exact price before we book.",
+      },
+      {
+        question: "What isn't included?",
+        answer: "Extra parts like spark plugs, a fuel filter or gearbox oil. If your car needs them, we quote them on WhatsApp before we book, and nothing is added on the day without your OK.",
       },
       {
         question: "Does the service light get reset?",
-        answer: "Yes. Resetting the service light is part of every minor and major service.",
+        answer: "Yes. Resetting the service light is part of every interim and full service.",
       },
       {
-        question: "Minor or major: which do I need?",
-        answer: "A major service includes everything in a minor service and adds the engine air filter, cabin pollen filter, spark plugs and a washer fluid top-up. If you're not sure, tell us when the car was last serviced in your request.",
+        question: "Interim or full: which do I need?",
+        answer: "A full service includes everything in an interim service and adds a new engine air filter and cabin pollen filter. Most cars need a full service once a year. If you're not sure, tell us when the car was last serviced in your request.",
       },
       WHERE_IS_IT_DONE,
       WHEN_TO_PAY,
@@ -224,7 +244,7 @@ export const careCategories: CareCategory[] = [
       ],
     },
     seoTitle: "Mobile Car Servicing & DPF Cleaning, East London & Essex",
-    seoDescription: "Minor and major car servicing from £50 and DPF cleaning at your home or work across East London & Essex. Price agreed before we start.",
+    seoDescription: "Interim service £129 and full service £169, all-in for most cars, plus DPF cleaning, at your home or work across East London & Essex.",
   },
   {
     slug: "brakes",
@@ -232,27 +252,28 @@ export const careCategories: CareCategory[] = [
     name: "Brakes",
     heroImage: "brakes-still",
     cardSummary: "Brake pad replacement at your location.",
-    cardPrice: "From £100",
-    cardPriceNote: "Fitted where the car is parked",
+    cardPrice: "From £109",
+    cardPriceNote: "Front pads, fitted, pads included",
     primaryJobId: "brake-pads",
     heroTitle: "Brake pads replaced at your door.",
     heroIntro: "New brake pads fitted at your home or work across East London & Essex, 7am to midnight.",
-    heroPrice: "From £100",
-    heroPriceNote: "Your price depends on your car and is agreed before we start.",
+    heroPrice: "From £109",
+    heroPriceNote: "Front pads for most cars, pads and fitting included. Send your reg and we'll confirm your exact price before we book. We come to you. No surprises.",
     jobsHeading: "Brake work and prices",
     jobs: [
       {
         id: "brake-pads",
-        name: "Brake pads",
-        price: "From £100",
-        basis: "From £100. Your price depends on your car and is agreed before we start.",
-        description: "New brake pads supplied and fitted where the car is parked.",
+        name: "Front brake pads",
+        price: "From £109",
+        basis: "From £109 for most cars: new front pads, fitting and a road test. Rear pads, discs and performance pads are priced from your reg before we book.",
+        description: "New front pads supplied and fitted where the car is parked.",
+        includes: ["New front brake pads", "Sliders cleaned and greased", "Discs checked", "Road test"],
       },
     ],
     faqs: [
       {
         question: "How much are new brake pads?",
-        answer: "From £100. Your price depends on your car and is agreed before we start.",
+        answer: "Front pads are from £109 for most cars, with the pads and fitting included. Rear pads, discs and performance pads are priced from your reg. You'll know the exact price before we book.",
       },
       {
         question: "Is it safe to drive with squeaky brakes?",
@@ -289,7 +310,7 @@ export const careCategories: CareCategory[] = [
       ],
     },
     seoTitle: "Mobile Brake Pad Replacement, East London & Essex",
-    seoDescription: "Brake pads replaced at your home or work across East London & Essex, from £100. Price agreed before we start.",
+    seoDescription: "Front brake pads fitted at your home or work across East London & Essex, from £109 with the pads included. Price confirmed before we book.",
   },
   {
     slug: "diagnostics",
