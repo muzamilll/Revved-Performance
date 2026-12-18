@@ -3,22 +3,21 @@ import { EnquiryButton } from "../enquiry/EnquiryButton";
 import { WhatsAppLink } from "../ui/actions";
 import { cn } from "../../lib/utils";
 
-// Minor or major, side by side: what each includes, what's different, and the price.
+// Interim or full, side by side: what each includes, what's different, and the price.
 // Answers the question a servicing customer actually has: which one do I need?
 const rows: { item: string; minor: boolean; note?: string }[] = [
-  { item: "Oil and oil filter change", minor: true },
+  { item: "New oil, up to 5 litres", minor: true },
+  { item: "Standard oil filter", minor: true },
   { item: "Safety check", minor: true },
   { item: "Fluid top-ups", minor: true },
   { item: "Service light reset", minor: true },
   { item: "Engine air filter", minor: false },
   { item: "Cabin pollen filter", minor: false },
-  { item: "Spark plugs", minor: false, note: "petrol cars" },
-  { item: "Washer fluid top-up", minor: false },
 ];
 
 const plans = [
-  { id: "minor-service", name: "Minor service", price: "From £50", best: "The in-between service: oil, filter and checks." },
-  { id: "major-service", name: "Major service", price: "From £70", best: "The full service: everything in a minor, plus filters and plugs." },
+  { id: "minor-service", name: "Interim service", short: "an interim", price: "£129", larger: "Larger cars £169", best: "The in-between service: oil, filter and checks." },
+  { id: "major-service", name: "Full service", short: "a full", price: "£169", larger: "Larger cars £219", best: "The yearly service: everything in an interim, plus filters." },
 ];
 
 export function ServiceCompare() {
@@ -33,6 +32,7 @@ export function ServiceCompare() {
               <span className={cn("mb-2 inline-block rounded-sm px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em]", i === 1 ? "bg-plate text-ink" : "invisible")}>Most complete</span>
               <p className="text-[20px] font-semibold tracking-[-0.01em]">{p.name}</p>
               <p className="mt-1 text-[30px] font-bold leading-tight tracking-[-0.02em] text-plum">{p.price}</p>
+              <p className="text-[13px] font-semibold text-ink-soft">{p.larger}</p>
               <p className="mt-1 text-[14px] leading-snug text-ink-soft">{p.best}</p>
             </div>
           ))}
@@ -48,11 +48,11 @@ export function ServiceCompare() {
               ))}
             </div>
           ))}
-          <div className="border-t border-line px-6 py-5 text-[14px] text-ink-soft">Parts quoted for your car before we start.</div>
+          <div className="border-t border-line px-6 py-5 text-[14px] text-ink-soft">All-in for most cars: parts, labour and the visit. Spark plugs and other extras quoted before we book.</div>
           {plans.map((p, i) => (
             <div key={p.id} className={cn("border-l border-t border-line p-5", i === 1 && "bg-plum/[0.04]")}>
               <EnquiryButton choice={p.id} variant={i === 1 ? "primary" : "secondary"} className={cn("w-full min-h-[50px]", i === 0 && "text-plum hover:bg-plum/10")}>
-                Quote for a {p.name.split(" ")[0].toLowerCase()}
+                Quote for {p.short} service
               </EnquiryButton>
             </div>
           ))}
@@ -68,9 +68,10 @@ export function ServiceCompare() {
               <p className="text-[20px] font-semibold">{p.name}</p>
               <p className="text-[24px] font-bold text-plum whitespace-nowrap">{p.price}</p>
             </div>
+            <p className="text-[13px] font-semibold text-ink-soft">{p.larger}</p>
             <p className="mt-1 text-[14px] text-ink-soft">{p.best}</p>
             <ul className="mt-4 flex flex-col gap-2 text-[15px]">
-              {(i === 0 ? rows.filter((r) => r.minor) : [{ item: "Everything in a minor service", minor: true }, ...rows.filter((r) => !r.minor)]).map((r) => (
+              {(i === 0 ? rows.filter((r) => r.minor) : [{ item: "Everything in an interim service", minor: true }, ...rows.filter((r) => !r.minor)]).map((r) => (
                 <li key={r.item} className="flex items-start gap-2.5">
                   <Check className="mt-[3px] h-4 w-4 shrink-0 text-plum" aria-hidden="true" />
                   <span>{r.item}{"note" in r && r.note && <span className="ml-1 text-[13px] text-ink-soft">({r.note})</span>}</span>
@@ -78,11 +79,11 @@ export function ServiceCompare() {
               ))}
             </ul>
             <EnquiryButton choice={p.id} variant={i === 1 ? "primary" : "secondary"} className={cn("mt-5 w-full min-h-[50px]", i === 0 && "text-plum")}>
-              Quote for a {p.name.split(" ")[0].toLowerCase()}
+              Quote for {p.short} service
             </EnquiryButton>
           </div>
         ))}
-        <p className="text-[14px] text-ink-soft">Parts quoted for your car before we start.</p>
+        <p className="text-[14px] text-ink-soft">All-in for most cars: parts, labour and the visit. Spark plugs and other extras quoted before we book.</p>
       </div>
 
       {/* Not sure which */}

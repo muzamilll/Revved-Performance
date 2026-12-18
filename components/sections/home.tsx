@@ -154,7 +154,7 @@ export function JumpStart() {
           </p>
           <dl className="mt-7 grid max-w-md grid-cols-2 gap-px overflow-hidden rounded-xl bg-white/12">
             <div className="bg-dark p-4 sm:p-5"><dt className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/60">Jump-start</dt><dd className="mt-1 text-[24px] font-bold text-plate">£45</dd></div>
-            <div className="bg-dark p-4 sm:p-5"><dt className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/60">New battery</dt><dd className="mt-1 text-[24px] font-bold text-plate">From £99</dd></div>
+            <div className="bg-dark p-4 sm:p-5"><dt className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/60">New battery, fitted</dt><dd className="mt-1 text-[24px] font-bold text-plate">£219</dd></div>
           </dl>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <CallLink variant="primary" className="min-h-[56px] px-8 text-[16px]">Call {site.phoneDisplay}</CallLink>
