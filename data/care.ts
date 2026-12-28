@@ -118,10 +118,7 @@ export const careCategories: CareCategory[] = [
     },
     scene: {
       title: "Flat battery? Sorted where it's parked.",
-      jobs: [
-        { ask: "Battery\u2019s flat. Can you come today?", done: "New battery fitted" },
-        { ask: "Won\u2019t start this morning. Can you help?", done: "Jump-started and running" },
-      ],
+      clip: "batteries",
     },
     faqs: [
       {
@@ -238,10 +235,7 @@ export const careCategories: CareCategory[] = [
     },
     scene: {
       title: "Service due? Done where it's parked.",
-      jobs: [
-        { ask: "Service is due. Can you do Thursday?", done: "Service complete" },
-        { ask: "Service light's on. This week?", done: "Service done, light reset" },
-      ],
+      clip: "servicing",
     },
     seoTitle: "Mobile Car Servicing & DPF Cleaning, East London & Essex",
     seoDescription: "Interim service £129 and full service £169, all-in for most cars, plus DPF cleaning, at your home or work across East London & Essex.",
@@ -304,10 +298,7 @@ export const careCategories: CareCategory[] = [
     },
     scene: {
       title: "Brakes grinding? Fixed where it's parked.",
-      jobs: [
-        { ask: "Brakes are grinding. This week?", done: "New brake pads fitted" },
-        { ask: "Brakes squeaking. Can you check them?", done: "Brakes checked and sorted" },
-      ],
+      clip: "brakes",
     },
     seoTitle: "Mobile Brake Pad Replacement, East London & Essex",
     seoDescription: "Front brake pads fitted at your home or work across East London & Essex, from £109 with the pads included. Price confirmed before we book.",
@@ -382,10 +373,7 @@ export const careCategories: CareCategory[] = [
     },
     scene: {
       title: "Warning light on? Checked where it's parked.",
-      jobs: [
-        { ask: "Engine light's on. Can you take a look?", done: "Fault found and explained" },
-        { ask: "Buying a car Saturday. Can you check it?", done: "Car checked before you buy" },
-      ],
+      clip: "diagnostics",
     },
     seoTitle: "Mobile Car Diagnostics, East London & Essex",
     seoDescription: "Mobile car diagnostics at your home or work across East London & Essex. Full health check £75, pre-purchase inspection £99, pre-MOT check £65.",

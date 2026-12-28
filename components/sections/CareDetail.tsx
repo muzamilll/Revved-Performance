@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { EnquiryButton } from "../enquiry/EnquiryButton";
 import { Band, BandHeader } from "./Band";
-import { HeroScene } from "./HeroScene";
+import { InkClip } from "./ink-hero/InkScene";
 import { regions } from "../../data/locations";
 import { CareCategory, CareJob } from "../../types";
 import { cn } from "../../lib/utils";
@@ -142,7 +142,7 @@ export function SceneBand({ category }: { category: CareCategory }) {
             {category.name} across East London &amp; Essex, including {towns.join(", ")}.
           </p>
         </div>
-        <HeroScene jobs={category.scene.jobs} />
+        <InkClip clip={category.scene.clip} />
       </div>
     </Band>
   );
