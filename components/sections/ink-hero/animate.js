@@ -97,7 +97,7 @@ export function createInkScene(root, sky, clip) {
   /* technician */
   const te = $("tech");
   te.innerHTML =
-    '<g id="ik-ta"></g><g id="ik-tl"></g><path id="ik-tt" fill="#1A1418"/><g id="ik-th"><circle r="8" fill="#F6F4F0"/><path d="M-8.500 -1C-9 -12 7.500 -13 8.500 -2Z" fill="#693C56"/><path d="M-8.500 -1.500H8.500" stroke="#693C56" stroke-width="3.400"/></g><g id="ik-tn"><rect x="-13" y="0" width="26" height="16" rx="2" fill="#FFD500"/><path d="M-5 0V-4H5V0" fill="none"/></g><g id="ik-lap"><path d="M-12 0H8L12 -14H-6Z" fill="#fff"/><path d="M-12 0H8" stroke-width="3"/></g><g id="ik-bat"><path d="M-5 -8V-11M5 -8V-11" stroke-width="3.4"/><rect x="-11" y="-8" width="22" height="17" rx="1.5" fill="#fff"/><path d="M-11 -3H11" stroke-width="1.2"/><path d="M-8 3H-3M3 3H8M5.500 0.500V5.500" stroke-width="1.4"/></g><g id="ik-tz"></g>';
+    '<g id="ik-ta"></g><g id="ik-tl"></g><path id="ik-tt" fill="#1A1418"/><g id="ik-th"><circle r="8" fill="#F6F4F0"/><path d="M-8.500 -1C-9 -12 7.500 -13 8.500 -2Z" fill="#693C56"/><path d="M-8.500 -1.500H8.500" stroke="#693C56" stroke-width="3.400"/></g><g id="ik-tn"><rect x="-13" y="0" width="26" height="16" rx="2" fill="#FFD500"/><path d="M-5 0V-4H5V0" fill="none"/></g><g id="ik-lap"><path d="M-12 0H8L12 -14H-6Z" fill="#fff"/><path d="M-6.500 -3.500H5L7.500 -11H-2.500Z" fill="#FFD500" stroke="none"/><path d="M-12 0H8" stroke-width="3"/></g><g id="ik-bat"><path d="M-5 -8V-11M5 -8V-11" stroke-width="3.4"/><rect x="-11" y="-8" width="22" height="17" rx="1.5" fill="#fff"/><path d="M-11 -8H11V-3H-11Z" fill="#FFD500" stroke-width="1.2"/><path d="M-8 3H-3M3 3H8M5.500 0.500V5.500" stroke-width="1.4"/></g><g id="ik-tz"></g>';
   const aB = limb($("ta"), 6, I),
     lB = limb($("tl"), 8, "#5b5357"),
     lF = limb($("tl"), 8, "#5b5357"),
@@ -262,8 +262,10 @@ export function createInkScene(root, sky, clip) {
       h2 = [mx(h2[0], wo >= 1 ? 184 : wx + 13, L2), mx(h2[1], wo >= 1 ? 353 : wy + 5, L2)];
     }
     if (b3) {
-      h1 = [x - 14 + sin(r * 15) * 1.5, 310];
-      h2 = [x - 10 - sin(r * 15) * 1.5, 311];
+      const busy = c?.turn || c?.shut ? 0 : 1.5,
+        low = (c?.turn || 0) * 5;
+      h1 = [x - 14 + sin(r * 15) * busy, 310 + low];
+      h2 = [x - 10 - sin(r * 15) * busy, 311 + low];
     }
     if (!c && t > 7.1 && t < 7.5) {
       h1 = [x + 13, hyy - 58];
@@ -274,7 +276,7 @@ export function createInkScene(root, sky, clip) {
       // the new battery: in his hands, then over and down into the engine bay
       const bx = mx(x + f * 19, 153, bat.over),
         by = mx(311, 303, bat.over) + bat.in * 22;
-      tr($("bat"), `translate(${bx} ${by}) scale(1.35)`);
+      tr($("bat"), `translate(${bx} ${by}) scale(0.88)`);
       h1 = [bx + f * 5, by + 5];
       h2 = [bx - f * 7, by + 5];
     }
@@ -299,7 +301,15 @@ export function createInkScene(root, sky, clip) {
     if (t >= 8.1 && t < 11.3) tr(tl, "translate(240 354)");
     if (t >= 11.3 && t <= 13.4) tr(tl, "translate(258 356)");
     op($("lap"), b3 ? 1 : 0);
-    if (b3) tr($("lap"), `translate(${x - 14} 312) scale(-1 1)`);
+    if (b3) {
+      // he turns the screen round for the goose, then folds it shut
+      const turn = c?.turn || 0,
+        shut = c?.shut || 0;
+      tr(
+        $("lap"),
+        `translate(${x - 14 - turn * 3} ${312 + turn * 5}) scale(${mx(-1, 1, turn) * (1 + turn * 0.3)} ${(1 - shut * 0.85) * (1 + turn * 0.3)})`,
+      );
+    }
     const ck = b3 ? io(sg(t, 11.75, 12.1)) * (1 - io(sg(t, 13.15, 13.4))) : 0;
     op($("cab"), ck > 0 ? 1 : 0);
     $("cab").setAttribute(
@@ -399,7 +409,7 @@ export function createInkScene(root, sky, clip) {
   }
 
   /* every clip ends the same way: the goose leans in, nods, and the tick appears */
-  function signOff({ s, r, nod: n, indoors, gx, tick }) {
+  function signOff({ s, r, nod: n, indoors, gx, tick, goose, tickAt }) {
     const p = sg(s, n, n + 0.7),
       nod = p > 0 && p < 1 ? sin(p * PI * 2) ** 2 * (p < 0.5 ? 1 : 0.75) : 0,
       look = io(sg(s, n - 0.9, n - 0.6)) * (1 - io(sg(s, n - 0.25, n - 0.05)));
@@ -417,6 +427,18 @@ export function createInkScene(root, sky, clip) {
         -57 + nod * 7,
         8 + sin(r * 2.6) * 6 * (1 - look) + nod * 32,
       );
+    else if (goose)
+      Gf(
+        goose.x,
+        382,
+        1,
+        goose.face,
+        mx(15, 21, goose.up),
+        mx(-54, -65, goose.up) + nod * 10,
+        mx(8, 4, goose.up) + sin(r * 3) * 3 + nod * 32,
+        r * 11,
+        goose.walking,
+      );
     else
       Gf(
         gx,
@@ -427,7 +449,8 @@ export function createInkScene(root, sky, clip) {
         -54 + look * 12 + nod * 9,
         8 + sin(r * 3) * 3 + look * 8 + nod * 32,
       );
-    const o = bk(sg(s, n + 0.6, n + 0.9)) * (1 - inn(sg(s, n + 2, n + 2.3)));
+    const at0 = tickAt || n + 0.6,
+      o = bk(sg(s, at0, at0 + 0.3)) * (1 - inn(sg(s, at0 + 1.4, at0 + 1.7)));
     op($("ok"), o > 0.01 ? 1 : 0);
     tr($("ok"), `translate(${tick} 262) scale(${Math.max(0.01, o)})`);
   }
@@ -466,16 +489,15 @@ export function createInkScene(root, sky, clip) {
       ],
     },
     diagnostics: {
-      length: 6.7,
+      length: 9,
       a: 12.35,
-      nod: 4.4,
-      gx: 86,
+      nod: 4.7,
       tick: 172,
       keys: [
         [0, 11.701],
         [0.6, 12.15],
-        [3.5, 13.12],
-        [3.9, 13.399],
+        [2.7, 13.12],
+        [3.1, 13.399],
       ],
     },
     batteries: {
@@ -499,7 +521,21 @@ export function createInkScene(root, sky, clip) {
     if (!clip) return frame(s);
     const { keys, ...k } = CLIPS[clip],
       c = { ...k, s, r: run, t: along(keys, s), lights: false };
-    if (clip === "diagnostics") c.lights = (s > 4 && s < 4.2) || (s > 4.35 && s < 4.6);
+    if (clip === "diagnostics") {
+      // the goose walks over, he shows it the screen, it nods; only then does he pack up
+      const there = io(sg(s, 1.2, 2.7)),
+        home = io(sg(s, 7.1, 8.6));
+      c.goose = {
+        x: mx(60, 146, there - home),
+        face: s > 7.1 && s < 8.65 ? -1 : 1,
+        up: io(sg(s, 2.7, 3.1)) * (1 - io(sg(s, 5.6, 6))),
+        walking: (s > 1.2 && s < 2.7) || (s > 7.1 && s < 8.6) ? 1 : 0,
+      };
+      c.turn = io(sg(s, 3.3, 3.7)) * (1 - io(sg(s, 8.3, 8.6)));
+      c.shut = io(sg(s, 5.45, 5.75)) * (1 - io(sg(s, 8.6, 8.95)));
+      c.lights = (s > 5.8 && s < 6) || (s > 6.15 && s < 6.4);
+      c.tickAt = 5.85;
+    }
     if (clip === "batteries") {
       const back = s > 6.2,
         g = back ? io(sg(s, 6.2, 8.2)) : 1 - ou(sg(s, 0, 1.7));
