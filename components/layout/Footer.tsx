@@ -52,7 +52,7 @@ const columns: { heading: string; links: { label: string; href: string }[] }[] =
       { label: "Guides", href: "/guides" },
       { label: "Offers", href: "/offers" },
       { label: "Revved for business", href: "/business" },
-      { label: "Areas we cover", href: "/#areas" },
+      { label: "Areas we cover", href: "/areas" },
       { label: "Questions", href: "/#questions" },
     ],
   },

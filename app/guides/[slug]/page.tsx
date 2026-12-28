@@ -34,7 +34,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const { slug } = await params;
   const guide = getGuide(slug);
   if (!guide) notFound();
-  const others = guides.filter((g) => g.slug !== guide.slug).slice(0, 2);
+  // Same subject first
+  const others = guides
+    .filter((g) => g.slug !== guide.slug)
+    .sort((a, b) => Number(b.service.href.split("#")[0] === guide.service.href.split("#")[0]) - Number(a.service.href.split("#")[0] === guide.service.href.split("#")[0]) || Number(b.category === guide.category) - Number(a.category === guide.category))
+    .slice(0, 4);
 
   const articleLd = {
     "@context": "https://schema.org",

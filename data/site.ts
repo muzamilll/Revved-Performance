@@ -2,13 +2,13 @@ import { SiteData } from "../types";
 
 export const site: SiteData = {
   name: "Revved Performance",
-  baseTown: "Romford",
+  baseTown: "Ilford",
   // Shown as text wherever the number appears, written exactly as on the Google Business Profile
   phoneDisplay: "07999 200655",
   // Opening hours, kept identical to the Google Business Profile
-  openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "09:00", closes: "21:00" },
-  // Hours as written in page copy (redesign brief). The structured openingHours above still
-  // mirrors the Google Business Profile; update both together when the profile changes.
+  openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "07:00", closes: "23:59" },
+  // Hours as written in page copy: 7am to midnight, confirmed 28 Dec 2026. Keep this, the
+  // structured openingHours above and the Google Business Profile the same.
   hoursDisplay: "7am to midnight",
   serviceAreaSummary: "East London & Essex",
   homeTitle: "Revved Performance: Mobile Mechanic & Remapping, East London",
