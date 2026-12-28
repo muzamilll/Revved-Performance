@@ -86,7 +86,7 @@ export type CareCategory = {
   signsHeading?: string;              // "Signs it's time": helps people decide
   signs?: { title: string; text: string }[];
   explainer?: { eyebrow: string; title: string; body: string[] };   // the page's own short read
-  scene?: { title: string; jobs: { ask: string; done: string }[] }; // the map story, playing this page's job
+  scene?: { title: string; clip: "batteries" | "servicing" | "brakes" | "diagnostics" }; // the ink line drawing, playing this page's job
   seoTitle: string;
   seoDescription: string;
 };
