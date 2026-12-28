@@ -1,7 +1,9 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
+import { areaHref } from "../../data/areas";
 
 // Towns grouped by region. Every town is real text in the page (for search).
 // On phones each region folds; from tablet width they all start open.
@@ -29,6 +31,11 @@ export function RegionList({ regions }: { regions: { name: string; towns: string
                 {town}
               </li>
             ))}
+            <li className="w-full pt-1">
+              <Link href={areaHref(region.name)} className="inline-flex min-h-[44px] items-center text-[15px] font-semibold text-plum underline underline-offset-4 hover:text-ink">
+                Mobile mechanic in {region.name}
+              </Link>
+            </li>
           </ul>
         </details>
       ))}

@@ -10,6 +10,7 @@ import { ServiceCompare } from "./ServiceCompare";
 import { JobCards, SignsBand, ExplainerBand, SceneBand } from "./CareDetail";
 import { cn } from "../../lib/utils";
 import { careCategories } from "../../data/care";
+import { guidesFor } from "../../data/guides";
 import { site } from "../../data/site";
 import { absoluteUrl, areaServedLd, getSiteUrl } from "../../lib/seo";
 import { getWhatsAppNumber } from "../../lib/whatsapp";
@@ -57,6 +58,7 @@ export function CategoryPage({ category }: { category: CareCategory }) {
     }))
   };
 
+  const reading = guidesFor(`/${category.slug}`);
   const batteries = category.slug === "batteries";
 
   return (
@@ -97,6 +99,22 @@ export function CategoryPage({ category }: { category: CareCategory }) {
       {category.scene ? <SceneBand category={category} /> : <HowItWorks />}
 
       <FaqSection title={`${category.name}: your questions.`} items={category.faqs} />
+
+      {reading.length > 0 && (
+        <Band className="border-t border-line">
+          <h2 className="text-[clamp(1.5rem,5vw,1.875rem)] font-semibold tracking-[-0.015em]">Read before you book</h2>
+          <ul className="mt-5 grid gap-4 md:grid-cols-2 lg:gap-5">
+            {reading.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/guides/${g.slug}`} className={cn(cardClass.cream, cardInteractive, "group flex h-full items-center justify-between gap-4 p-6 hover:border-ink/40")}>
+                  <span className="text-[18px] font-semibold leading-snug tracking-[-0.01em]">{g.title}</span>
+                  <ArrowRight className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Band>
+      )}
 
       <Band className="border-t border-line">
         <BandHeader eyebrow="More car care" title="Anything else while we're there?" />

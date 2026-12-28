@@ -9,7 +9,7 @@ import { cn } from "../../lib/utils";
 
 export const metadata: Metadata = {
   title: "Guides",
-  description: "Plain-English guides to car problems and tuning questions: DPF warning lights, cars that won't start, and whether remapping is safe.",
+  description: "Plain-English guides from mobile mechanics: warning lights, batteries, brakes, servicing, buying a used car and remapping.",
   alternates: { canonical: "/guides" },
 };
 

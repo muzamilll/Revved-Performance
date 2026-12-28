@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { careCategories } from "../data/care";
 import { remapJobs } from "../data/performance";
 import { guides } from "../data/guides";
+import { areas } from "../data/areas";
 import { absoluteUrl } from "../lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -38,6 +39,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Guides
   for (const guide of guides) {
     routes.push({ url: absoluteUrl(`/guides/${guide.slug}`), lastModified: new Date(guide.published), changeFrequency: "monthly", priority: 0.6 });
+  }
+
+  // Areas
+  for (const path of ["/areas", ...areas.map((a) => `/areas/${a.slug}`)]) {
+    routes.push({ url: absoluteUrl(path), lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 });
   }
 
   // About, Revved for business and the guides list

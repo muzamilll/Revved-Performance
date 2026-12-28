@@ -87,7 +87,7 @@ export default function Home() {
           .filter(s => s.status === "active" && s.indexable && s.price)
           .map(s => ({
             "@type": "Offer",
-            "itemOffered": { "@type": "Service", "name": s.name, "url": absoluteUrl(`/services/${s.slug}`) },
+            "itemOffered": { "@type": "Service", "name": s.name, "url": absoluteUrl(s.category === "ecu-remapping" ? `/performance/${s.slug}` : "/diagnostics") },
             "price": s.price!.amount,
             "priceCurrency": "GBP"
           }))
@@ -117,7 +117,7 @@ export default function Home() {
           <h1 className="ink-title">Your car, sorted where it&rsquo;s parked.</h1>
           <p className="mt-3 text-[20px] font-medium leading-snug tracking-[-0.01em] lg:mt-4 lg:text-[24px]">You get on with your day.</p>
           <p className="mt-2 max-w-[25rem] text-[16px] leading-relaxed text-ink-soft lg:text-[17px]">
-            Servicing, brakes, batteries, diagnostics and remaps. {site.hoursDisplay} across East London and Essex.
+            Your mobile mechanic for servicing, brakes, batteries, diagnostics and remaps. {site.hoursDisplay} across East London and Essex.
           </p>
           <EnquiryButton className="mt-5 min-h-[52px] px-7 text-[16px]" />
         </Container>

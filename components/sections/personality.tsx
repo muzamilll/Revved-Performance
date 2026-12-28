@@ -227,8 +227,8 @@ export function AreasCovered() {
     <Band id="areas" className="border-t border-line">
       <BandHeader
         eyebrow="East London. Essex. Your door."
-        title={<>Anywhere within 20 miles of Ilford.</>}
-        aside="If you're within 20 miles of Ilford, we'll come to you. Find your town below."
+        title={<>Mobile mechanics within 20 miles of Ilford.</>}
+        aside="If you're within 20 miles of Ilford, we'll come to you. Find your town below, or see how it works in your area."
       />
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-14">
         <CoverageMap />
