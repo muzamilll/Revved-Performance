@@ -20,7 +20,7 @@ const CATEGORIES = [
 ];
 
 // Accept and Reject share one style so neither is pushed over the other
-const choiceButton = buttonStyles("secondary", "flex-1 min-w-0 px-4");
+const choiceButton = buttonStyles("secondary", "min-h-[44px] flex-1 min-w-0 px-4 py-2 text-[14px]");
 
 export function ConsentBanner() {
   const consent = useConsent();
@@ -40,27 +40,25 @@ export function ConsentBanner() {
       aria-modal="false"
       aria-labelledby="consent-title"
       className={cn(
-        "fixed z-50 left-4 right-4 md:right-auto md:left-8 md:w-[26rem] lg:bottom-8",
+        // A slim strip: it must not cover the drawing at the top of the home page
+        "fixed z-50 left-3 right-3 md:right-auto md:left-8 md:w-[25rem] lg:bottom-5",
         // Below desktop width, sit above the fixed Call / Get a quote bar rather than over it
         "bottom-[calc(max(env(safe-area-inset-bottom),0.625rem)+4.5rem)]",
         "max-h-[calc(100dvh-10rem)] lg:max-h-[calc(100dvh-4rem)] overflow-y-auto",
-        "bg-surface/95 backdrop-blur-md border border-white/10 rounded-lg p-5 md:p-6",
+        "bg-surface/95 backdrop-blur-md border border-white/10 rounded-lg px-4 pt-2.5 pb-2",
         "shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)]"
       )}
     >
-      <h2 id="consent-title" className="text-lg font-heading font-bold uppercase tracking-wide text-white mb-2">
-        Cookies
-      </h2>
-      <p className="text-sm text-muted mb-4">
-        We use optional cookies for analytics and marketing, only if you allow them. Our{" "}
+      <h2 id="consent-title" className="sr-only">Cookies</h2>
+      <p className="text-[12.5px] leading-snug text-white/85 sm:text-[13px]">
+        Optional cookies for analytics and ads.{" "}
         <Link href="/cookies" className="text-accent-light underline underline-offset-2 hover:text-white">
           Cookie Policy
-        </Link>{" "}
-        explains what we use and how we track.
+        </Link>
       </p>
 
       {managing && (
-        <fieldset className="mb-4 space-y-3">
+        <fieldset className="mt-3 space-y-2">
           <legend className="sr-only">Cookie categories</legend>
           {CATEGORIES.map(({ key, title, description }) => (
             <label
@@ -82,28 +80,25 @@ export function ConsentBanner() {
         </fieldset>
       )}
 
-      <div className="flex gap-3">
+      <div className="mt-1.5 flex items-center gap-2">
         <button type="button" className={choiceButton} onClick={() => choose({ analytics: false, marketing: false })}>
           Reject
         </button>
         <button type="button" className={choiceButton} onClick={() => choose({ analytics: true, marketing: true })}>
           Accept
         </button>
-      </div>
-
-      <div className="mt-3 flex justify-center">
         {managing ? (
           <button
             type="button"
-            className="text-sm text-accent-light underline underline-offset-2 hover:text-white min-h-[44px] px-2"
+            className="text-sm text-accent-light underline underline-offset-2 hover:text-white min-h-[44px] shrink-0 px-2"
             onClick={() => choose(draft)}
           >
-            Save my choices
+            Save
           </button>
         ) : (
           <button
             type="button"
-            className="text-sm text-muted underline underline-offset-2 hover:text-white min-h-[44px] px-2"
+            className="text-sm text-muted underline underline-offset-2 hover:text-white min-h-[44px] shrink-0 px-2"
             onClick={() => {
               setDraft({ analytics: consent.analytics, marketing: consent.marketing });
               setManaging(true);
