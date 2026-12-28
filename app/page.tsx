@@ -14,7 +14,7 @@ import { EnquiryButton } from "../components/enquiry/EnquiryButton";
 import { FaqSection, FinalCall } from "../components/sections/shared";
 import { CareServices, JumpStart, RecentWork } from "../components/sections/home";
 import { AreasCovered, ChatStrip } from "../components/sections/personality";
-import { HeroScene } from "../components/sections/HeroScene";
+import { InkScene } from "../components/sections/ink-hero/InkScene";
 import { RouteIcon } from "../components/sections/RouteIcon";
 import { PerformanceSection } from "../components/sections/PerformanceSection";
 import { OffersPreview } from "../components/sections/OffersPreview";
@@ -111,34 +111,17 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
-      {/* Opening: the promise on the left, the service story playing on the right.
-          The two routes in sit on the light band right underneath, so the plum stays to one screen. */}
-      <section className="relative isolate overflow-hidden bg-plum text-white">
-        <Container className="pt-8 pb-10 sm:pt-12 lg:pt-14 lg:pb-16">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] lg:items-center lg:gap-14">
-            <div>
-              <p className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
-                <span className="rounded-sm bg-plate px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-ink">{site.hoursDisplay}</span>
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/80">{site.serviceAreaSummary}</span>
-              </p>
-              <h1 className="mt-5">
-                <span className="block font-display text-[clamp(3.4rem,15vw,6.4rem)] uppercase leading-[0.9] tracking-[0.005em]">
-                  We come<br />to you.
-                </span>
-                <span className="mt-2.5 block font-accent text-[clamp(1.6rem,6vw,2.5rem)] italic leading-[1.1] text-white">
-                  You get on with your day.
-                </span>
-              </h1>
-              <p className="mt-4 max-w-[30rem] text-[17px] leading-relaxed text-white/85">
-                Servicing, brakes, batteries and remaps at your home or work. Price and time agreed before we start.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <EnquiryButton className="min-h-[56px] px-8 text-[16px]" />
-              </div>
-            </div>
-            <HeroScene />
-          </div>
+      {/* Opening: what we do and where, over one drawn scene that tells the rest without words */}
+      <section className="ink-hero relative isolate overflow-hidden bg-[#F6F4F0] text-ink">
+        <Container className="relative z-10 pt-7 lg:pt-[min(9vh,72px)]">
+          <h1 className="ink-title">Your car, sorted where it&rsquo;s parked.</h1>
+          <p className="mt-3 text-[20px] font-medium leading-snug tracking-[-0.01em] lg:mt-4 lg:text-[24px]">You get on with your day.</p>
+          <p className="mt-2 max-w-[25rem] text-[16px] leading-relaxed text-ink-soft lg:text-[17px]">
+            Servicing, brakes, batteries, diagnostics and remaps. {site.hoursDisplay} across East London and Essex.
+          </p>
+          <EnquiryButton className="mt-5 min-h-[52px] px-7 text-[16px]" />
         </Container>
+        <InkScene />
       </section>
 
       {/* Two clear routes in, on the light band */}

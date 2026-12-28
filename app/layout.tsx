@@ -40,6 +40,16 @@ const oldStandard = localFont({
   display: "swap",
 });
 
+// The home headline: clean and quiet beside the ink line drawing
+const instrument = localFont({
+  src: [
+    { path: "./fonts/instrument-sans-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/instrument-sans-latin-600-normal.woff2", weight: "600", style: "normal" },
+  ],
+  variable: "--font-instrument",
+  display: "swap",
+});
+
 // Handwritten notes (decorative, at most two on the home page)
 const caveat = localFont({
   src: "./fonts/caveat-latin-600-normal.woff2",
@@ -90,7 +100,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${anton.variable} ${oldStandard.variable} ${caveat.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${anton.variable} ${oldStandard.variable} ${caveat.variable} ${instrument.variable}`} suppressHydrationWarning>
       <body className="min-h-screen flex flex-col">
         {/* Marks JavaScript as on (for the hero entrance), and skips the loader after the first view in a session */}
         <script
