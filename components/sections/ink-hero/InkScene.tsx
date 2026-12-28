@@ -17,7 +17,7 @@ const STORY = {
 const CLIPS: Record<Clip, { finished: number; label: string }> = {
   batteries: { finished: 6.2, label: "On a cloudy day a technician carries a new battery to a yellow car on the drive and fits it. The headlights come on and a goose in a cap nods." },
   servicing: { finished: 5.6, label: "In the sun a technician works under the bonnet of a yellow car on the drive. A goose in a cap checks the finished job and nods." },
-  brakes: { finished: 5.9, label: "In the rain a technician works under a tent, taking a wheel off a yellow car to reach the brakes. A goose in a cap watches from the window and nods." },
+  brakes: { finished: 5.9, label: "On a cloudy day a technician takes a wheel off a yellow car on the drive to reach the brakes. A goose in a cap checks the finished job and nods." },
   diagnostics: { finished: 6.8, label: "A technician plugs a laptop into a yellow car on the drive. A goose in a cap walks over, he turns the screen round to show it, and the goose nods." },
 };
 

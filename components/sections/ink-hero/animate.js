@@ -477,9 +477,10 @@ export function createInkScene(root, sky, clip) {
     },
     brakes: {
       length: 6.9,
-      a: 9,
+      a: 7, // dry and cloudy; 9 is rain with the tent up
+
       nod: 4.6,
-      indoors: true,
+      gx: 70,
       tick: 168,
       keys: [
         [0, 8.101],
