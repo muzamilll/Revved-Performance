@@ -34,7 +34,10 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const { slug } = await params;
   const guide = getGuide(slug);
   if (!guide) notFound();
-  const others = guides.filter((g) => g.slug !== guide.slug).slice(0, 2);
+  const others = guides
+    .filter((g) => g.slug !== guide.slug)
+    .sort((a, b) => Number(b.category === guide.category) - Number(a.category === guide.category))
+    .slice(0, 2);
 
   const articleLd = {
     "@context": "https://schema.org",
@@ -42,6 +45,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     "headline": guide.title,
     "description": guide.description,
     "datePublished": guide.published,
+    "dateModified": guide.updated ?? guide.published,
+    "image": absoluteUrl("/opengraph-image.png"),
+    "mainEntityOfPage": absoluteUrl(`/guides/${guide.slug}`),
     "url": absoluteUrl(`/guides/${guide.slug}`),
     "author": { "@type": "Organization", "name": site.name, "url": getSiteUrl() },
     "publisher": { "@type": "Organization", "name": site.name, "@id": `${getSiteUrl()}/#business` },

@@ -84,7 +84,7 @@ export function CategoryPage({ category }: { category: CareCategory }) {
           <ServiceCompare />
           <ul className="mt-12 border-b border-line">
             {category.jobs.filter((j) => j.id === "dpf-service").map((job) => (
-              <JobRow key={job.id} id={job.id} anchor={job.id} name={job.name} price={job.price} description={job.description} includes={job.includes} />
+              <JobRow key={job.id} id={job.id} anchor={job.id} href="/dpf-cleaning" name={job.name} price={job.price} description={job.description} includes={job.includes} />
             ))}
           </ul>
         </Band>

@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
       // 28 Nov: car care jobs live on their category page (no separate job pages), except the
       // pre-purchase inspection, which keeps its own page (different buyer, different search).
       { source: "/batteries/:job", destination: "/batteries#:job", permanent: true },
+      { source: "/servicing/dpf-service", destination: "/dpf-cleaning", permanent: true },
       { source: "/servicing/:job", destination: "/servicing#:job", permanent: true },
       { source: "/brakes/:job", destination: "/brakes#:job", permanent: true },
       { source: "/diagnostics/:job((?!pre-purchase-inspection$).*)", destination: "/diagnostics#:job", permanent: true },
