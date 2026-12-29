@@ -17,21 +17,21 @@ export type Town = {
   neighbours: string[];     // slugs of other town pages
 };
 
-export const towns: Town[] = [
+const allTowns: Town[] = [
   {
     slug: "ilford", name: "Ilford", miles: 0, postcodes: "IG1 to IG6", ulez: true,
     nearby: ["Gants Hill", "Seven Kings", "Goodmayes", "Newbury Park", "Barkingside", "Redbridge"],
-    intro: "Ilford is the centre of our area. Servicing, brake pads, batteries and diagnostics, done on your drive, on your street or at work.",
+    intro: "Ilford is the centre of our area. Servicing, brake pads, batteries and diagnostics, done at your home or work.",
     local: {
-      title: "Parked on an Ilford terrace?",
+      title: "Where the car is parked matters.",
       body: [
-        "Much of Ilford is terraced streets, with front gardens turned into parking and permit bays outside. Most of our jobs need little more than room to open the bonnet or work beside a wheel. Tell us how the car is parked and we'll say whether it works before you book.",
-        "If you take the Elizabeth line in and leave the car at home all day, that's a good time for a service. We can agree how to collect the key on WhatsApp.",
+        "Much of Ilford is terraced streets, with some front gardens turned into parking and permit bays outside. We need safe, level space around the car, and a driveway or private car park is best. Tell us how yours is parked and we'll say whether it works before you book.",
+        "If you take the Elizabeth line in and leave the car at home all day, that's a good time for a service.",
       ],
     },
     faqs: [
       { question: "Which parts of Ilford do you cover?", answer: "All of it: Gants Hill, Seven Kings, Goodmayes, Newbury Park, Barkingside and Redbridge, across IG1 to IG6. Our whole area is measured from Ilford." },
-      { question: "My road is permit parking. Can you still come?", answer: "Tell us when you get in touch. If the bays are controlled, we'll agree a time or a visitor permit with you before we book." },
+      { question: "I only have street parking. Can you still come?", answer: "Ask us first. A driveway or private car park is best, and it depends on the job. We'll tell you before you book." },
     ],
     neighbours: ["barking", "romford", "stratford", "dagenham"],
   },
@@ -42,13 +42,13 @@ export const towns: Town[] = [
     local: {
       title: "Room on the drive helps.",
       body: [
-        "Many homes around Gidea Park, Collier Row and Harold Wood have their own drive, which is the easiest place for us to work. A service or a set of front pads can be done there while you're indoors.",
-        "If you use the A12 or the A127 every day, your car covers steady miles at speed. Mention your yearly mileage when you ask about a service, as it helps us tell you whether interim or full makes sense.",
+        "Many homes around Gidea Park, Collier Row and Harold Wood have their own drive, which is the easiest place for us to work.",
+        "If you drive the A12 or the A127 every day, the miles add up. Mention your yearly mileage when you ask about a service, as it helps us tell you whether interim or full makes sense.",
       ],
     },
     faqs: [
       { question: "Do you cover Hornchurch and Harold Hill too?", answer: "Yes. We cover the RM postcodes around Romford, including Hornchurch, Harold Hill, Gidea Park, Collier Row and Rush Green." },
-      { question: "Can you come to my workplace in Romford?", answer: "Yes, if there's somewhere to park and your employer is happy with it. Tell us whether it's a car park or on the street." },
+      { question: "Can you come to my workplace in Romford?", answer: "Yes, if there's somewhere to park and your employer is happy with it. A private car park is best." },
     ],
     neighbours: ["dagenham", "brentwood", "ilford", "barking"],
   },
@@ -60,11 +60,11 @@ export const towns: Town[] = [
       title: "Car parks and gated blocks.",
       body: [
         "Barking has a lot of newer flats, especially towards Barking Riverside, where the car lives in a shared or underground car park. Check that your building allows work on cars there, and tell us about any gate code or height limit.",
-        "Drive a van from the estates off the A13? We service and check vans as well as cars, and can work around the hours it's needed.",
+        "Have a van? Send the reg and we'll tell you what we can do and the price.",
       ],
     },
     faqs: [
-      { question: "Can you work in an underground car park?", answer: "Often, if the building allows it and there's light and space around the car. Send us a photo on WhatsApp and we'll tell you before you book." },
+      { question: "Can you work in an underground car park?", answer: "It depends on the building's rules, the light and the space. Send us a photo on WhatsApp and we'll tell you before you book." },
       { question: "Do you cover Barking Riverside?", answer: "Yes, Barking Riverside, Thames View, Upney and the rest of IG11." },
     ],
     neighbours: ["dagenham", "ilford", "stratford", "romford"],
@@ -74,14 +74,14 @@ export const towns: Town[] = [
     nearby: ["Becontree", "Dagenham Heathway", "Chadwell Heath", "Beam Park", "Rainham"],
     intro: "A mobile mechanic for Dagenham: servicing, front brake pads, batteries and fault checks where the car is parked.",
     local: {
-      title: "Cars and working vans.",
+      title: "Evenings are fine.",
       body: [
         "On the Becontree estate, many front gardens have become off-street parking, which gives us space to work close to the house.",
-        "Plenty of vans here are out on the A13 by early morning. We work from 7am to midnight, so a service or a diagnostic check can happen in the evening rather than costing you a working day.",
+        "We work from 7am to midnight, so a service or a diagnostic check can happen in the evening rather than costing you a working day.",
       ],
     },
     faqs: [
-      { question: "Can you service my van after work?", answer: "Yes. We work until midnight, so an evening visit is fine. Send the reg first, as some vans take more oil and are priced differently." },
+      { question: "Can you come after work?", answer: "Yes. We work until midnight. Send your reg, postcode and a few times that suit you." },
       { question: "Do you cover Chadwell Heath and Rainham?", answer: "Yes, both, along with Becontree and Dagenham Heathway." },
     ],
     neighbours: ["barking", "romford", "ilford", "dartford"],
@@ -94,7 +94,7 @@ export const towns: Town[] = [
       title: "The car that only comes out at weekends.",
       body: [
         "With this many trains, a lot of Stratford cars sit for days between drives. That's hard on a battery, and it's a common reason for a car that won't start on a Saturday. Short trips are also hard on a diesel's particulate filter.",
-        "If your car is in a residents' car park around East Village or the High Street, tell us the access rules first. On the street, let us know the bay type and its hours.",
+        "If your car is in a residents' car park around East Village or the High Street, tell us the access rules first. If it's on the street, ask us first.",
       ],
     },
     faqs: [
@@ -106,7 +106,7 @@ export const towns: Town[] = [
   {
     slug: "walthamstow", name: "Walthamstow", miles: 4, postcodes: "E17", ulez: true,
     nearby: ["Highams Park", "Chingford", "Leyton", "Leytonstone", "Wood Street", "Blackhorse Road"],
-    intro: "Servicing, brake pads, batteries and diagnostics on your street in Walthamstow, E17.",
+    intro: "Servicing, brake pads, batteries and diagnostics at your home or work in Walthamstow, E17.",
     local: {
       title: "Narrow streets, low traffic roads.",
       body: [
@@ -115,7 +115,7 @@ export const towns: Town[] = [
       ],
     },
     faqs: [
-      { question: "Can you change brake pads on the street?", answer: "Usually, if the car is on level ground and there's safe space beside the wheels. Send a photo of where it's parked and we'll confirm." },
+      { question: "Can you change brake pads on the street?", answer: "A driveway or private car park is best. If yours is on the street, ask us first." },
       { question: "Do you cover Chingford and Leyton?", answer: "Yes, along with Highams Park, Leytonstone and Wood Street." },
     ],
     neighbours: ["stratford", "enfield", "ilford", "barking"],
@@ -132,7 +132,7 @@ export const towns: Town[] = [
       ],
     },
     faqs: [
-      { question: "Do I pay extra because I'm in Essex?", answer: "The prices on this page are for our whole area, and Brentwood is inside it. We confirm your exact price from the reg before you book." },
+      { question: "Do I pay extra because I'm in Essex?", answer: "No. Brentwood is inside our area and the visit is included. We confirm your exact price from the reg before you book." },
       { question: "Do you go out to the villages?", answer: "Yes: Hutton, Ingatestone, Doddinghurst, Pilgrims Hatch and others within 20 miles of Ilford." },
     ],
     neighbours: ["romford", "basildon", "harlow", "dagenham"],
@@ -150,7 +150,7 @@ export const towns: Town[] = [
     },
     faqs: [
       { question: "Is Basildon definitely inside your area?", answer: "Yes. It's about 18 miles from Ilford and we cover 20. If you're further east, towards Southend, ask us first." },
-      { question: "Can you look at two cars in one visit?", answer: "Yes. Send both registrations and what each car needs, and we'll price them together." },
+      { question: "Can you look at two cars in one visit?", answer: "Yes. Send both registrations and what each car needs, and we'll confirm the price for each." },
     ],
     neighbours: ["brentwood", "romford", "dartford", "dagenham"],
   },
@@ -166,7 +166,7 @@ export const towns: Town[] = [
       ],
     },
     faqs: [
-      { question: "Do you cover Old Harlow and Church Langley?", answer: "Yes, all of CM17 to CM20, as well as Epping. For Sawbridgeworth, send your postcode and we'll check the distance." },
+      { question: "Do you cover Old Harlow and Church Langley?", answer: "Yes, all of CM17 to CM20, as well as Epping and Sawbridgeworth." },
       { question: "Can you service several company vehicles in Harlow?", answer: "Yes. Tell us how many, with the registrations, and we'll plan the visit around when they're free." },
     ],
     neighbours: ["enfield", "brentwood", "walthamstow", "romford"],
@@ -212,17 +212,28 @@ export const towns: Town[] = [
     local: {
       title: "Plan it, then forget it.",
       body: [
-        "We cross London to reach Croydon, so it suits planned work best: a service, brake pads or a pre-purchase check. Give us a day or two and a choice of times.",
+        "We cross London to reach Croydon, so it suits planned work best: a service, brake pads or a pre-purchase check. Send a few times that suit you.",
         "Shirley and South Croydon have plenty of driveways. Nearer the centre, parking is mostly controlled bays or residents' car parks, so tell us which it is.",
       ],
     },
     faqs: [
       { question: "Do you do same-day work in Croydon?", answer: "It depends on the day and the job. Message us with your postcode and we'll tell you whether we can." },
-      { question: "Is the price higher for South London?", answer: "The prices on this page are for our whole area, and Croydon is inside it. We confirm yours from the reg before you book." },
+      { question: "Is the price higher for South London?", answer: "No. Croydon is inside our area and the visit is included. We confirm yours from the reg before you book." },
     ],
     neighbours: ["dartford", "stratford", "barking", "ilford"],
   },
 ];
+
+// Live now. The rest are written but switched off: each goes live when there's a real job, photo
+// or review from that town to put on it. Thin town pages in bulk can hurt the whole site.
+const LIVE = ["ilford", "romford", "barking", "dagenham", "basildon", "croydon"];
+export const towns = allTowns.filter((t) => LIVE.includes(t.slug));
+
+// Up to four other live town pages, the closest ones first
+export const nearbyTowns = (town: Town) =>
+  [...towns].filter((t) => t.slug !== town.slug)
+    .sort((a, b) => Number(town.neighbours.includes(b.slug)) - Number(town.neighbours.includes(a.slug)))
+    .slice(0, 4);
 
 export const getTown = (slug: string) => towns.find((t) => t.slug === slug);
 

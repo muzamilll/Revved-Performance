@@ -5,7 +5,7 @@ import { services } from "../data/services";
 import { offers } from "../data/offers";
 import { faqs } from "../data/faqs";
 import { careCategories } from "../data/care";
-import { absoluteUrl, areaServedLd, getSiteUrl, servicePath } from "../lib/seo";
+import { absoluteUrl, areaServedLd, getSiteUrl, priceLd, servicePath } from "../lib/seo";
 import { getWhatsAppNumber } from "../lib/whatsapp";
 import { getOffersForDisplay } from "../lib/offers";
 
@@ -88,8 +88,7 @@ export default function Home() {
           .map(s => ({
             "@type": "Offer",
             "itemOffered": { "@type": "Service", "name": s.name, "url": absoluteUrl(servicePath(s)) },
-            "price": s.price!.amount,
-            "priceCurrency": "GBP"
+            ...priceLd(s.price!.amount, !!s.price!.from)
           }))
       ]
     }

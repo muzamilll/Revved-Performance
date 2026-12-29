@@ -50,7 +50,7 @@ export default function MobileMechanicPage() {
       <HowItWorks />
 
       <Band id="areas" className="border-t border-line">
-        <BandHeader eyebrow="Areas" title="Find your town." aside="Towns in plum have their own page. We cover the others just the same." />
+        <BandHeader eyebrow="Areas" title="Find your town." aside="Tap a highlighted town for local details. We cover the others just the same." />
         <RegionList regions={[{ name: "Ilford", towns: ["Ilford"] }, ...regions]} links={townPages} />
       </Band>
 

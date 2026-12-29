@@ -7,13 +7,16 @@ import { remapJobs } from "../../data/performance";
 // The main jobs and prices, read from the one price list, each linking to its full page
 const job = (id: string) => careCategories.flatMap((c) => c.jobs.map((j) => ({ ...j, href: `/${c.slug}` }))).find((j) => j.id === id)!;
 
-export function CarePrices({ title }: { title: string }) {
+export function CarePrices({ title, short }: { title: string; short?: boolean }) {
   const stage1 = remapJobs.find((j) => j.id === "stage-1-remap")!;
-  const rows = [
+  const all = [
     ...["minor-service", "major-service", "brake-pads", "battery-replacement", "emergency-jump-start", "vehicle-diagnostics", "pre-purchase-inspection"].map(job),
     { ...job("dpf-service"), name: "DPF cleaning", href: "/dpf-cleaning" },
     { ...stage1, href: "/performance/stage-1-remap" },
   ].map((r) => (r.id === "pre-purchase-inspection" ? { ...r, href: "/diagnostics/pre-purchase-inspection" } : r));
+
+  // Town pages show four everyday jobs and link to the full list
+  const rows = short ? all.filter((r) => ["minor-service", "brake-pads", "battery-replacement", "vehicle-diagnostics"].includes(r.id)) : all;
 
   return (
     <Band id="prices">
@@ -30,6 +33,11 @@ export function CarePrices({ title }: { title: string }) {
           </li>
         ))}
       </ul>
+      {short && (
+        <Link href="/mobile-mechanic#prices" className="mt-6 inline-flex min-h-[44px] items-center font-semibold text-plum underline underline-offset-4">
+          All jobs and prices
+        </Link>
+      )}
     </Band>
   );
 }

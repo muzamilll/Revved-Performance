@@ -14,7 +14,7 @@ import { EnquiryButton } from "../../components/enquiry/EnquiryButton";
 import { JsonLd } from "../../components/ui/JsonLd";
 
 // Its own page because "mobile dpf cleaning" is searched far more than anything else we do and few
-// strong sites compete for it (Semrush UK, Dec 2026). About cleaning only: the filter stays in the car.
+// strong sites compete for it (Semrush UK, Dec 2026). About cleaning only, never removal.
 const job = getCareCategory("servicing")!.jobs.find((j) => j.id === "dpf-service")!;
 const description = `Mobile DPF cleaning at your home or work across East London & Essex, ${job.price}. Diagnostics, clean, forced regeneration and road test included.`;
 
@@ -36,8 +36,8 @@ const faqs = [
   { question: "Will cleaning definitely fix it?", answer: "Not always. If a sensor, injector or another fault is filling the filter, that has to be fixed or the light will return. A filter that's damaged or full of ash may need replacing. That's why we start with diagnostics." },
   { question: "What is a forced regeneration?", answer: "It's when a diagnostic tool tells the car to heat the filter and burn off the soot, instead of waiting for a long drive to do it. The exhaust gets very hot, so the car needs to be outdoors, away from anything that could burn." },
   { question: "Can I keep driving with the DPF light on?", answer: "For a short while, if it's the only light and the car drives normally. A steady run at higher speed may clear it. If more lights come on or the power drops, stop putting miles on it and get it checked." },
-  { question: "Do you take the filter out for good?", answer: "No. This is a clean, and the filter stays on the car. A road car that left the factory with a DPF will fail its MOT if the filter has been taken out." },
-  { question: "Do you clean DPFs on vans?", answer: "Yes. Send us the reg and tell us which lights are on, and we'll confirm the price before we book." },
+  { question: "Is this a DPF removal?", answer: "No, this service cleans your filter. A road car that left the factory with a DPF will fail its MOT if the filter has been taken out." },
+  { question: "Do you clean DPFs on vans?", answer: "Send us the reg and tell us which lights are on. We'll tell you whether we can do yours and the price." },
 ];
 
 export default function DpfCleaningPage() {
@@ -56,9 +56,9 @@ export default function DpfCleaningPage() {
         parents={[{ label: "Servicing", href: "/servicing" }]}
         chip={site.serviceAreaSummary}
         title="Mobile DPF cleaning."
-        intro={<p>DPF light on, or a diesel that&apos;s lost its power? We find out why the filter is blocked, then clean it where the car is parked.</p>}
+        intro={<p>Mobile DPF cleaning costs {job.price} at your home or work, within 20 miles of Ilford. That includes diagnostics, a forced regeneration and a road test.</p>}
         aside={<HeroPriceBox label="DPF cleaning" price={job.price} note="Diagnostics, clean, forced regeneration and road test."><EnquiryButton choice={job.id} className="min-h-[52px]" /></HeroPriceBox>}
-        promises={["Cause checked first", "Filter stays on the car", site.hoursDisplay]}
+        promises={["Cause checked first", "Price confirmed first", site.hoursDisplay]}
       />
 
       <Band>

@@ -15,6 +15,11 @@ import { absoluteUrl, areaServedLd, getSiteUrl } from "../../lib/seo";
 import { getWhatsAppNumber } from "../../lib/whatsapp";
 import { CareCategory } from "../../types";
 
+const GUIDE: Partial<Record<CareCategory["slug"], { href: string; label: string }>> = {
+  batteries: { href: "/guides/agm-battery", label: "What is an AGM battery, and does your car need one?" },
+  servicing: { href: "/guides/interim-vs-full-service", label: "Interim or full service: which does your car need?" },
+};
+
 // One car care category page. These are the ad landing pages: the price and the
 // Get a quote button are in the first screen on a phone.
 export function CategoryPage({ category }: { category: CareCategory }) {
@@ -57,6 +62,7 @@ export function CategoryPage({ category }: { category: CareCategory }) {
     }))
   };
 
+  const guide = GUIDE[category.slug];
   const batteries = category.slug === "batteries";
 
   return (
@@ -95,6 +101,15 @@ export function CategoryPage({ category }: { category: CareCategory }) {
       <SignsBand category={category} />
       <ExplainerBand category={category} />
       {category.scene ? <SceneBand category={category} /> : <HowItWorks />}
+
+      {guide && (
+        <Band className="border-t border-line">
+          <p className="text-[17px]">
+            Not sure yet? Read{" "}
+            <Link href={guide.href} className="font-semibold text-plum underline underline-offset-4">{guide.label}</Link>
+          </p>
+        </Band>
+      )}
 
       <FaqSection title={`${category.name}: your questions.`} items={category.faqs} />
 

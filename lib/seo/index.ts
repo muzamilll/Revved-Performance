@@ -41,3 +41,10 @@ export function servicePath(service: Service): string {
 export function providerLd(name: string, phone: string) {
   return { "@type": "AutomotiveBusiness", "@id": `${getSiteUrl()}/#business`, "name": name, "telephone": `+${phone}`, "url": getSiteUrl() };
 }
+
+// A price for structured data. "From" prices are a minimum, never stated as the exact price.
+export function priceLd(amount: number, from: boolean) {
+  return from
+    ? { "priceSpecification": { "@type": "PriceSpecification", "minPrice": amount, "priceCurrency": "GBP" } }
+    : { "price": amount, "priceCurrency": "GBP" };
+}

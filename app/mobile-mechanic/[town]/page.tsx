@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import { getTown, towns } from "../../../data/towns";
+import { getTown, nearbyTowns, towns } from "../../../data/towns";
 import { site } from "../../../data/site";
 import { absoluteUrl, providerLd } from "../../../lib/seo";
 import { getWhatsAppNumber } from "../../../lib/whatsapp";
@@ -82,13 +82,13 @@ export default async function TownPage({ params }: Props) {
         </div>
       </Band>
 
-      <CarePrices title={`Prices in ${town.name}.`} />
+      <CarePrices title={`Prices in ${town.name}.`} short />
       <FaqSection title={`${town.name}: your questions.`} items={town.faqs} />
 
       <Band className="border-t border-line">
         <BandHeader eyebrow="Nearby" title="Around you." />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-          {town.neighbours.map((slug) => getTown(slug)!).map((n) => (
+          {nearbyTowns(town).map((n) => (
             <li key={n.slug}>
               <Link href={`/mobile-mechanic/${n.slug}`} className={cn(cardClass.cream, cardInteractive, "group flex min-h-[72px] items-center justify-between gap-4 px-5 py-4 text-[17px] font-semibold hover:border-ink/40")}>
                 {n.name}
