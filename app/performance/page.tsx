@@ -47,7 +47,7 @@ export default function PerformancePage() {
         tone="dark"
         crumb="Performance"
         backdrop={{ src: "/images/hero-r8.webp", alt: "A grey Audi R8 with a Revved number plate on a road at sunset", focus: "50% 72%" }}
-        chip="Mobile ECU remapping"
+        chip="Top Gear Tuning agent"
         title="More from your car."
         intro={<p>ECU and gearbox remapping at your home or work, with a file written for your engine and a lifetime software warranty.</p>}
         aside={

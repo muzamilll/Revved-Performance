@@ -17,7 +17,7 @@ export type Town = {
   neighbours: string[];     // slugs of other town pages
 };
 
-const allTowns: Town[] = [
+export const towns: Town[] = [
   {
     slug: "ilford", name: "Ilford", miles: 0, postcodes: "IG1 to IG6", ulez: true,
     nearby: ["Gants Hill", "Seven Kings", "Goodmayes", "Newbury Park", "Barkingside", "Redbridge"],
@@ -224,12 +224,7 @@ const allTowns: Town[] = [
   },
 ];
 
-// Live now. The rest are written but switched off: each goes live when there's a real job, photo
-// or review from that town to put on it. Thin town pages in bulk can hurt the whole site.
-const LIVE = ["ilford", "romford", "barking", "dagenham", "basildon", "croydon"];
-export const towns = allTowns.filter((t) => LIVE.includes(t.slug));
-
-// Up to four other live town pages, the closest ones first
+// Up to four other town pages, the closest ones first
 export const nearbyTowns = (town: Town) =>
   [...towns].filter((t) => t.slug !== town.slug)
     .sort((a, b) => Number(town.neighbours.includes(b.slug)) - Number(town.neighbours.includes(a.slug)))

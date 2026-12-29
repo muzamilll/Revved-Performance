@@ -236,11 +236,6 @@ export function AreasCovered() {
         <div>
           <RegionList regions={regions} links={townPages} />
           <p className="mt-6 border-t border-line pt-5 text-[15px] leading-relaxed text-ink-soft">
-            See everything we do as a{" "}
-            <Link href="/mobile-mechanic" className="font-semibold text-plum underline underline-offset-4">mobile mechanic in East London and Essex</Link>, or go straight to{" "}
-            <Link href="/dpf-cleaning" className="font-semibold text-plum underline underline-offset-4">mobile DPF cleaning</Link>.
-          </p>
-          <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
             Not on the list, or a bit further out? Ask when you get in touch and we&apos;ll tell you straight away.
           </p>
         </div>

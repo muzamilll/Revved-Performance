@@ -237,7 +237,7 @@ export const careCategories: CareCategory[] = [
       title: "Service due? Done where it's parked.",
       clip: "servicing",
     },
-    seoTitle: "Mobile Car Servicing, East London & Essex",
+    seoTitle: "Mobile Car Servicing & DPF Cleaning, East London & Essex",
     seoDescription: "Interim service £129 and full service £169, all-in for most cars, plus DPF cleaning, at your home or work across East London & Essex.",
   },
   {
