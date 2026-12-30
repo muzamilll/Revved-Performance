@@ -2,8 +2,8 @@
 // the other pages show that we come to you, this one shows the job. In seconds:
 //   0 the dash at night, the dealer's quote beside the dials · 0.6 the DPF light comes on
 //   3 the back of the car: he reads it on the laptop · 4.6 puts the cleaner in at the exhaust · 6.9 revs it, smoke,
-//     the goose bolts · 9.1 the soot reading drops, he nods at it · 9.6 the goose comes back, they both nod
-//   11.5 he shuts the laptop · 12.4 the dash in daylight, quote gone, light off · 13.4 "Still off."
+//     the goose bolts; the soot reading falls by itself as the smoke clears · 9.6 the goose comes back,
+//     he and the goose both nod · 12.4 the dash in daylight, quote gone, light off · 13.4 "Still off."
 const I = "#1A1418",
   Y = "#FFD500",
   P = "#693C56",
@@ -280,38 +280,30 @@ export function createDpfStory(root) {
       lean = 0.2;
       h1 = [50 + sin(u * 20), 226];
       h2 = [64, 262];
-    } else if (u < 6.0) {
-      // back to the laptop
-      const k = io(sg(u, 5.6, 6.0));
-      x = mx(70, 86, k);
-      cr = io(sg(u, 5.8, 6.0));
-      w = k > 0 && k < 1 ? 1 : 0;
-      f = 1;
-      h1 = [x + 8, 268 + cr * 50];
-      h2 = [x - 4, 270 + cr * 50];
     } else {
-      // the reading drops; a tap, a nod at the screen, a look at the goose, then the lid
-      const tap = bump(u, 6.75, 6.95),
-        nod = bump(u, 6.95, 7.25) + bump(u, 7.7, 8.0) * 0.8,
-        turn = io(sg(u, 7.35, 7.55)) * (1 - io(sg(u, 8.15, 8.35))),
-        shut = io(sg(u, 8.5, 8.95));
-      const t1 = u < 6.75 ? typing * 0.6 : 0;
-      h1 = [150 + t1, 328 - tap * 9];
-      h2 = [136 - t1, 329];
-      if (u > 8.35) {
-        h1 = [mx(150, 152, shut), mx(328, 274 + shut * 52, io(sg(u, 8.35, 8.5)))];
-        h2 = [134, 330];
-      }
+      // he steps back from the door and watches the reading fall on its own; nods with the goose
+      const k = io(sg(u, 5.6, 6.0)),
+        nod = bump(u, 7.7, 8.0) + bump(u, 8.0, 8.3) * 0.7;
+      x = mx(70, 90, k);
+      cr = 0;
+      lean = mx(0.2, 0.04, k);
+      f = k > 0.5 ? 1 : -1;
+      h1 = [mx(50, 98, k), mx(226, 300, k)];
+      h2 = [mx(64, 84, k), mx(262, 302, k)];
       hf = 1;
-      hr = 10 + nod * 14 - turn * 22;
+      hr = 8 + nod * 12;
     }
-    if (u >= 1.6 && u < 6.0) {
+    if (u >= 1.6 && u < 5.6) {
       hf = f;
       hr = 0;
     }
+    // at the door he keeps an eye on the screen while the reading drops
+    if (u > 4.7 && u < 5.6) {
+      hf = 1;
+      hr = 6;
+    }
     const hd = tech({ x, f, lean, cr, step, w, h1, h2, hf, hr });
-    const shutLid = io(sg(u, 8.5, 8.95));
-    tr($("lid"), `translate(0 -9) scale(1 ${1 - 0.86 * shutLid}) translate(0 9)`);
+
 
     // the bottle and its hose
     const btl = u > 1.6 && u < 3.55;
@@ -332,11 +324,10 @@ export function createDpfStory(root) {
       });
     }
     // the soot reading: high, and low once it's done; the cable's bead
-    const soot = io(sg(u, 0.3, 1.0)) * 0.9 * (1 - io(sg(u, 6.1, 6.7)) * 0.85);
+    const soot = io(sg(u, 0.3, 1.0)) * 0.9 * (1 - io(sg(u, 4.6, 5.8)) * 0.85); // falls by itself as the smoke clears
     at($("bar"), "width", (38 * soot).toFixed(1));
     $("bar").style.opacity = u > 0.3 && u < 1.6 && sin(u * 14) < -0.6 ? 0.4 : 1;
-    op($("cab"), u < 8.9 ? 1 : 0);
-    op($("bead"), u < 8.9 ? 1 : 0);
+
     const cab = $("cab"),
       cp = cab.getPointAtLength(cab.getTotalLength() * ((u * 1.4) % 1));
     at($("bead"), "cx", cp.x.toFixed(1));
