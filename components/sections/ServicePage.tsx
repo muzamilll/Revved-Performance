@@ -8,7 +8,7 @@ import { ClusterAllClear } from "./ClusterAllClear";
 import { GoodToKnow, OnTheDay, PlainEnglish, RightForYou, TheReveal } from "./RemapStory";
 import type { RemapStory } from "../../data/remapStories";
 import { site } from "../../data/site";
-import { absoluteUrl, areaServedLd, getSiteUrl } from "../../lib/seo";
+import { absoluteUrl, areaServedLd, getSiteUrl, priceLd } from "../../lib/seo";
 import { getWhatsAppNumber } from "../../lib/whatsapp";
 import { cn } from "../../lib/utils";
 
@@ -54,7 +54,7 @@ export function ServicePage({
     "url": absoluteUrl(path),
     "provider": { "@type": "AutomotiveBusiness", "@id": `${getSiteUrl()}/#business`, "name": site.name, "telephone": `+${getWhatsAppNumber()}`, "url": getSiteUrl() },
     "areaServed": areaServedLd(),
-    ...(amount ? { "offers": { "@type": "Offer", "price": amount, "priceCurrency": "GBP" } } : {}),
+    ...(amount ? { "offers": { "@type": "Offer", ...priceLd(amount, job.price.startsWith("From")) } } : {}),
   };
   const breadcrumbLd = {
     "@context": "https://schema.org",

@@ -1,5 +1,6 @@
 import * as React from "react";
 import Link from "next/link";
+import { townPages } from "../../data/towns";
 import { ArrowRight, BadgeCheck, BatteryWarning, CarFront, Gauge, MapPin, MessageCircle, TriangleAlert } from "lucide-react";
 import { Band, BandHeader, cardClass, cardInteractive } from "./Band";
 import { WhatsAppLink } from "../ui/actions";
@@ -233,7 +234,7 @@ export function AreasCovered() {
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-14">
         <CoverageMap />
         <div>
-          <RegionList regions={regions} />
+          <RegionList regions={regions} links={townPages} />
           <p className="mt-6 border-t border-line pt-5 text-[15px] leading-relaxed text-ink-soft">
             Not on the list, or a bit further out? Ask when you get in touch and we&apos;ll tell you straight away.
           </p>

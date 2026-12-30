@@ -8,8 +8,8 @@ import { FinalCall } from "../../components/sections/shared";
 import { cn } from "../../lib/utils";
 
 export const metadata: Metadata = {
-  title: "Guides",
-  description: "Plain-English guides to car problems and tuning questions: DPF warning lights, cars that won't start, and whether remapping is safe.",
+  title: "Car Care & Remapping Guides",
+  description: "Plain-English guides to car problems and tuning questions: DPF lights, cars that won't start, AGM batteries, servicing, and what a remap costs.",
   alternates: { canonical: "/guides" },
 };
 

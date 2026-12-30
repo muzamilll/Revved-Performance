@@ -29,3 +29,22 @@ export function areaServedLd() {
     "description": "Within 20 miles of Ilford, East London and Essex",
   };
 }
+
+// Each service's own live page (never a redirecting address)
+export function servicePath(service: Service): string {
+  if (service.category === "ecu-remapping") return `/performance/${service.slug}`;
+  if (service.slug === "pre-purchase-inspection") return "/diagnostics/pre-purchase-inspection";
+  return `/diagnostics#${service.slug}`;
+}
+
+// The business, as the provider on service pages (same @id as the home page's full entry)
+export function providerLd(name: string, phone: string) {
+  return { "@type": "AutomotiveBusiness", "@id": `${getSiteUrl()}/#business`, "name": name, "telephone": `+${phone}`, "url": getSiteUrl() };
+}
+
+// A price for structured data. "From" prices are a minimum, never stated as the exact price.
+export function priceLd(amount: number, from: boolean) {
+  return from
+    ? { "priceSpecification": { "@type": "PriceSpecification", "minPrice": amount, "priceCurrency": "GBP" } }
+    : { "price": amount, "priceCurrency": "GBP" };
+}

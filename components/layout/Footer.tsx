@@ -33,15 +33,19 @@ const headingClass = "mb-1 text-[12px] font-bold uppercase tracking-[0.18em] tex
 const columns: { heading: string; links: { label: string; href: string }[] }[] = [
   {
     heading: "Car care",
-    links: careCategories.map((c) => ({ label: c.name, href: `/${c.slug}` })),
+    links: [
+      { label: "Mobile mechanic", href: "/mobile-mechanic" },
+      ...careCategories.map((c) => ({ label: c.name, href: `/${c.slug}` })),
+      { label: "DPF cleaning", href: "/dpf-cleaning" },
+    ],
   },
   {
     heading: "Performance",
     links: [
       { label: "All remaps", href: "/performance" },
-      { label: "Stage 1 remap", href: "/performance#stage-1-remap" },
-      { label: "Stage 2 remap", href: "/performance#stage-2-remap" },
-      { label: "Gearbox remap", href: "/performance#dsg-gearbox-remap" },
+      { label: "Stage 1 remap", href: "/performance/stage-1-remap" },
+      { label: "Stage 2 remap", href: "/performance/stage-2-remap" },
+      { label: "Gearbox remap", href: "/performance/dsg-gearbox-remap" },
       { label: "Software warranty terms", href: "/terms" },
     ],
   },
@@ -52,7 +56,7 @@ const columns: { heading: string; links: { label: string; href: string }[] }[] =
       { label: "Guides", href: "/guides" },
       { label: "Offers", href: "/offers" },
       { label: "Revved for business", href: "/business" },
-      { label: "Areas we cover", href: "/#areas" },
+      { label: "Areas we cover", href: "/mobile-mechanic#areas" },
       { label: "Questions", href: "/#questions" },
     ],
   },
