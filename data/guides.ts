@@ -87,7 +87,7 @@ export const guides: Guide[] = [
     service: {
       choiceId: "dpf-service",
       name: "Mobile DPF cleaning",
-      price: "£120",
+      price: "£149",
       href: "/dpf-cleaning",
       pitch: "Diagnostics, clean and forced regeneration, sensor checks and a road test, at your door.",
     },

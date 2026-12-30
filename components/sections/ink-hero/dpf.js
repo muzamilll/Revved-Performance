@@ -383,7 +383,8 @@ export function createDpfStory(root) {
     tr($("ok"), `translate(286 204) scale(${Math.max(0.01, bk(sg(u, 7.7, 8.0)))})`);
   };
 
-  let clock = 0,
+  // starts just after the fade in, so the card is never blank before it plays
+  let clock = 0.4,
     last = 0,
     raf = 0;
   const loop = (now) => {
@@ -392,7 +393,7 @@ export function createDpfStory(root) {
     show(clock);
     raf = requestAnimationFrame(loop);
   };
-  show(0);
+  show(clock);
   return {
     play() {
       if (raf) return;

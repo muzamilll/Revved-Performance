@@ -53,7 +53,7 @@ export const towns: Town[] = [
     neighbours: ["dagenham", "brentwood", "ilford", "barking"],
   },
   {
-    slug: "barking", name: "Barking", miles: 1, postcodes: "IG11", ulez: true,
+    slug: "barking", name: "Barking", miles: 2, postcodes: "IG11", ulez: true,
     nearby: ["Barking Riverside", "Upney", "Creekmouth", "Thames View", "Becontree"],
     intro: "Batteries, brakes, servicing and diagnostics at your door in Barking, including the flats and new-build car parks.",
     local: {

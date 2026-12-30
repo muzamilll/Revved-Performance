@@ -184,8 +184,8 @@ export const careCategories: CareCategory[] = [
       {
         id: "dpf-service",
         name: "DPF service",
-        price: "£120",
-        basis: "£120.",
+        price: "£149",
+        basis: "£149.",
         description: "For a diesel with a DPF warning light or a blocked particulate filter. We clean it and run a forced regeneration where it's parked.",
         includes: [
           "DPF diagnostics",

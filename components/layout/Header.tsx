@@ -12,7 +12,7 @@ import { site } from "../../data/site";
 import { lockScroll } from "../../lib/scroll-lock";
 import { cn } from "../../lib/utils";
 
-const careLinks = careCategories.map((c) => ({ label: c.name, href: `/${c.slug}` }));
+const careLinks = [...careCategories.map((c) => ({ label: c.name, href: `/${c.slug}` })), { label: "DPF cleaning", href: "/dpf-cleaning" }];
 const otherLinks = [
   { label: "Performance", href: "/performance" },
   { label: "Offers", href: "/offers" },
