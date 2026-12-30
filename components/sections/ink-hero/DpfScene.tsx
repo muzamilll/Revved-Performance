@@ -2,20 +2,17 @@
 
 import * as React from "react";
 import { Pause, Play } from "lucide-react";
-import { SCENE } from "./markup";
 import { createDpfStory, DPF_LENGTH } from "./dpf";
 
-// The DPF page's loop: inside the car at night, out on the same drive as the other loops, then inside
-// again as the week goes by. Same behaviour as InkClip: stops off screen, pause button, one still frame
-// for reduced motion.
+// The DPF page's loop: the same ink world as the other loops, in close-ups, because this page is about
+// the job itself. Same behaviour as InkClip: stops off screen, pause button, one still frame for
+// reduced motion.
 const LABEL =
-  "At night a DPF warning light comes on in a car parked on the drive, beside a dealer's quote of £1,800 for a new DPF. Outside, a technician plugs a laptop into the yellow car and revs it; grey smoke puffs out and the goose behind the car jumps and runs round the front. The smoke clears, the goose comes back and nods. Inside, in the morning, a hand folds the quote into the glovebox, the days go by on the car's screen, and the light stays off. Still off.";
-const STILL = 20.4;
+  "At night a car's DPF warning light comes on, beside a dealer's quote of £1,800 for a new DPF. On the drive, a technician reads the soot level on a laptop, puts cleaner in at the exhaust and revs the car. Grey smoke puffs out and the goose watching from behind the car jumps and runs off. The smoke clears, the soot reading drops, and the goose comes back and nods. In the morning the light is still off.";
+const STILL = 12.6;
 
 export function DpfClip() {
-  const out = React.useRef<SVGSVGElement>(null);
-  const inside = React.useRef<SVGSVGElement>(null);
-  const sky = React.useRef<HTMLDivElement>(null);
+  const svg = React.useRef<SVGSVGElement>(null);
   const story = React.useRef<ReturnType<typeof createDpfStory> | null>(null);
   const onScreen = React.useRef(true);
   const paused = React.useRef(false);
@@ -29,8 +26,8 @@ export function DpfClip() {
   };
 
   React.useEffect(() => {
-    if (!out.current || !inside.current || !sky.current) return;
-    const s = createDpfStory(out.current, sky.current, inside.current);
+    if (!svg.current) return;
+    const s = createDpfStory(svg.current);
     story.current = s;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       s.show(STILL);
@@ -43,7 +40,7 @@ export function DpfClip() {
       if (onScreen.current && !paused.current) s.play();
       else s.pause();
     });
-    io.observe(out.current);
+    io.observe(svg.current);
     return () => {
       io.disconnect();
       s.pause();
@@ -52,10 +49,8 @@ export function DpfClip() {
 
   return (
     <div className="relative isolate overflow-hidden rounded-[22px] bg-[#F6F4F0] text-ink shadow-[0_40px_80px_-40px_rgba(0,0,0,0.55)]">
-      <div ref={sky} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[#CFCBD0] opacity-0" />
-      <div className="ink-clip" role="img" aria-label={LABEL} data-length={DPF_LENGTH}>
-        <svg ref={out} viewBox="0 28 390 390" preserveAspectRatio="xMidYMax slice" aria-hidden="true" dangerouslySetInnerHTML={{ __html: SCENE }} />
-        <svg ref={inside} viewBox="0 0 390 390" aria-hidden="true" className="absolute inset-0 h-full w-full" />
+      <div className="ink-clip">
+        <svg ref={svg} viewBox="0 0 390 390" role="img" aria-label={LABEL} data-length={DPF_LENGTH} />
       </div>
       <button
         type="button"

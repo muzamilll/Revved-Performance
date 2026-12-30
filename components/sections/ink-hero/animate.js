@@ -7,7 +7,7 @@
 /**
  * @param {SVGSVGElement} root
  * @param {HTMLElement} sky
- * @param {"batteries" | "servicing" | "brakes" | "diagnostics" | "dpf"} [clip] one job on its own, for that service's page
+ * @param {"batteries" | "servicing" | "brakes" | "diagnostics"} [clip] one job on its own, for that service's page
  */
 export function createInkScene(root, sky, clip) {
   const $ = (i) => root.querySelector("#ik-" + i),
@@ -328,7 +328,7 @@ export function createInkScene(root, sky, clip) {
     op($("bay"), hd > 0.05 ? 1 : 0);
     op($("disc"), wo > 0.02 ? 1 : 0);
     tr($("w1"), `translate(${wx} ${wy}) rotate(${wo * 150})`);
-    tr($("cb"), `rotate(${wo * 1.6} 172 50) translate(0 ${(b3 && ck >= 1 ? sin(r * 60) * 0.35 : 0) + (c?.rev || 0) * sin(r * 70) * 0.9})`);
+    tr($("cb"), `rotate(${wo * 1.6} 172 50) translate(0 ${b3 && ck >= 1 ? sin(r * 60) * 0.35 : 0})`);
     const on = c ? c.lights : (t > 13.1 && t < 13.35) || (t > 13.55 && t < 13.8);
     $("hl").setAttribute("fill", on ? "#FFD500" : "#fff");
     op($("beam"), on ? 1 : 0);
@@ -430,13 +430,13 @@ export function createInkScene(root, sky, clip) {
     else if (goose)
       Gf(
         goose.x,
-        382 - (goose.y || 0),
+        382,
         1,
         goose.face,
         mx(15, 21, goose.up),
         mx(-54, -65, goose.up) + nod * 10,
-        mx(8, 4, goose.up) + sin(r * 3) * 3 + nod * 32 + (goose.ha || 0),
-        r * (goose.run ? 24 : 11),
+        mx(8, 4, goose.up) + sin(r * 3) * 3 + nod * 32,
+        r * 11,
         goose.walking,
       );
     else
@@ -453,46 +453,6 @@ export function createInkScene(root, sky, clip) {
       o = bk(sg(s, at0, at0 + 0.3)) * (1 - inn(sg(s, at0 + 1.4, at0 + 1.7)));
     op($("ok"), o > 0.01 ? 1 : 0);
     tr($("ok"), `translate(${tick} 262) scale(${Math.max(0.01, o)})`);
-  }
-
-  /* the DPF clip: an exhaust that smokes while he revs it, clearing as the clean works */
-  let smoke = () => {};
-  if (clip === "dpf") {
-    root.querySelector("#ik-car").insertAdjacentHTML(
-      "afterend",
-      '<rect x="292" y="343" width="12" height="5" rx="1.5" fill="#5b5357"/><g id="ik-puffs" stroke="none">' +
-        "<circle/>".repeat(10) +
-        '</g><g id="ik-vroom" fill="none" stroke-width="1.4"><path d="M308 338l7-2M309 345h9M308 352l7 2"/></g>' +
-        '<g id="ik-fright" fill="none" stroke-width="1.6"><path d="M-6 -10l-4-8M2 -12V-21M10 -9l5-7"/></g>' +
-        '<path id="ik-feather" d="M0 0C4 -5 10 -6 14 -4C10 0 4 2 0 0ZM0 0L-3 2" fill="#fff" stroke-width="1"/>',
-    );
-    const pf = [...$("puffs").children];
-    smoke = (s, rev, away) => {
-      pf.forEach((e, i) => {
-        const L = 1.4,
-          age = (((s - 1.4 + (i * L) / pf.length) % L) + L) % L,
-          left = s - age,
-          k = age / L,
-          dirt = 1 - io(sg(left, 3.4, 5.1)),
-          on = left > 1.4 && left < 5.5;
-        // a light breeze takes it back over the boot, where you can see it
-        e.setAttribute("cx", (302 - 30 * k + sin(i * 2.3) * 6 * k).toFixed(1));
-        e.setAttribute("cy", (345 - 58 * ou(k) - (i % 3) * 4 * k).toFixed(1));
-        e.setAttribute("r", (3 + 15 * ou(k) * mx(0.35, 1, dirt)).toFixed(1));
-        e.setAttribute("fill", dirt > 0.5 ? "#5b5357" : "#E9E5DF");
-        e.style.opacity = on ? ((1 - k) * mx(0.1, 0.85, dirt)).toFixed(3) : 0;
-      });
-      const v = $("vroom");
-      op(v, rev > 0.5 && sin(run * 30) > -0.2 ? 1 : 0);
-      tr(v, `translate(${sin(run * 50) * 1.2} 0)`);
-      // a jolt over the goose's head, and one feather left drifting down
-      const fr = sin(PI * sg(s, 1.5, 2));
-      op($("fright"), fr);
-      tr($("fright"), `translate(${mx(300, 270, away) + 14} ${382 - 66 - sin(PI * sg(s, 1.55, 1.85)) * 15}) scale(${0.8 + fr * 0.3})`);
-      const fk = sg(s, 1.7, 3.6);
-      op($("feather"), fk > 0 && fk < 1 ? 1 - fk * fk : 0);
-      tr($("feather"), `translate(${294 + sin(fk * 9) * 8} ${318 + fk * 56}) rotate(${sin(fk * 7) * 30})`);
-    };
   }
 
   /* where a clip is in the full story's time: [clip second, story second] pairs */
@@ -541,17 +501,6 @@ export function createInkScene(root, sky, clip) {
         [3.1, 13.399],
       ],
     },
-    dpf: {
-      length: 8.4,
-      a: 3.2,
-      nod: 6.9,
-      tick: 196,
-      keys: [
-        [0, 11.701],
-        [0.6, 12.15],
-        [8.4, 12.3],
-      ],
-    },
     batteries: {
       length: 8.8,
       a: 7,
@@ -587,23 +536,6 @@ export function createInkScene(root, sky, clip) {
       c.shut = io(sg(s, 5.45, 5.75)) * (1 - io(sg(s, 8.6, 8.95)));
       c.lights = (s > 5.8 && s < 6) || (s > 6.15 && s < 6.4);
       c.tickAt = 5.85;
-    }
-    if (clip === "dpf") {
-      // the goose watches from behind the car; the revving makes it jump and run round the front.
-      // Once the smoke has cleared it comes back for a look, nods, and the tick appears
-      const away = io(sg(s, 1.85, 3)),
-        back = io(sg(s, 5.6, 6.6));
-      c.goose = {
-        x: mx(mx(300, 84, away), 150, back),
-        face: s > 3.05 ? 1 : -1,
-        up: io(sg(s, 0.6, 1.1)) * (1 - io(sg(s, 1.5, 1.6))) + io(sg(s, 3.2, 3.6)) * 0.6 * (1 - back),
-        y: sin(PI * sg(s, 1.55, 1.85)) * 15,
-        ha: -34 * sin(PI * sg(s, 1.5, 2.2)),
-        run: s > 1.85 && s < 3 ? 1 : 0,
-        walking: (s > 1.85 && s < 3) || (s > 5.6 && s < 6.6) ? 1 : 0,
-      };
-      c.rev = io(sg(s, 1.4, 1.6)) * (1 - io(sg(s, 5.3, 5.7)));
-      smoke(s, c.rev, away);
     }
     if (clip === "batteries") {
       const back = s > 6.2,
