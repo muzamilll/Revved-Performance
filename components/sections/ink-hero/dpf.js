@@ -2,8 +2,8 @@
 // the other pages show that we come to you, this one shows the job. In seconds:
 //   0 the dash at night, the dealer's quote beside the dials · 0.6 the DPF light comes on
 //   3 the back of the car: he reads it on the laptop · 4.6 puts the cleaner in at the exhaust · 6.9 revs it, smoke,
-//     the goose bolts · 8.6 the smoke clears and the soot reading drops · 9.6 the goose comes back and nods
-//   11.2 the dash in daylight, quote gone, light off · 11.6 "Still off."
+//     the goose bolts · 9.1 the soot reading drops, he nods at it · 9.6 the goose comes back, they both nod
+//   11.5 he shuts the laptop · 12.4 the dash in daylight, quote gone, light off · 13.4 "Still off."
 const I = "#1A1418",
   Y = "#FFD500",
   P = "#693C56",
@@ -27,9 +27,9 @@ const sans = "font-family:var(--font-instrument),var(--font-inter),sans-serif;fo
 const ink2 = (w, f, extra = "") =>
   `<path fill="none" stroke="${I}" stroke-width="${w + 2.6}" ${extra}/><path fill="none" stroke="${f}" stroke-width="${w}" ${extra}/>`;
 
-export const DPF_LENGTH = 14;
+export const DPF_LENGTH = 16.4;
 const CUT1 = 3,
-  CUT2 = 11.2,
+  CUT2 = 12.4,
   GROUND = 336,
   S = 1.45; // the technician's size against the other loops
 
@@ -79,20 +79,24 @@ const DRIVE = `<g id="dz-drive" style="display:none">
   <path d="M-20 236V206C-14 196 0 194 8 202C14 192 30 192 36 202C44 194 58 194 64 204C72 196 86 196 92 204C100 196 114 196 120 204C128 196 142 196 148 204C156 196 170 196 176 204C184 196 198 196 204 204C212 196 226 196 232 204C240 196 254 196 260 204C268 196 282 196 288 204C296 196 310 196 316 204C324 196 338 196 344 204C352 196 366 196 372 204C380 196 394 196 410 206V236Z"/>
   <path d="M-20 236H410" fill="none"/>
   <path d="M-20 356H410V460H-20Z" fill="${G}" stroke="none"/><path d="M-20 356H410" fill="none"/>
-  <path id="dz-cab" d="M104 320C100 292 84 280 70 254" fill="none" stroke-width="1.7"/><circle id="dz-bead" r="2.8" fill="${Y}" stroke-width="1.2"/>
+  <path id="dz-cab" d="M110 334C100 330 98 310 104 292" fill="none" stroke-width="1.7"/><circle id="dz-bead" r="2.8" fill="${Y}" stroke-width="1.2"/>
   <g id="dz-shake">${CAR}
     <rect x="236" y="288" width="24" height="8" rx="2.5" fill="${M}"/><ellipse cx="260" cy="292" rx="2.2" ry="4" fill="${I}" stroke="none"/>
   </g>
   <g id="dz-puffs" stroke="none">${"<circle/>".repeat(12)}</g>
   <g id="dz-vroom" fill="none" stroke-width="1.6"><path d="M270 280l9-4M272 292h12M270 304l9 4"/></g>
-  <g transform="translate(88 336) scale(1.2)">
-    <path d="M-30 0H26L30 -4H-26Z" fill="#fff"/>
-    <g transform="translate(-27 -4) skewX(-12)"><rect x="0" y="-38" width="52" height="38" rx="3" fill="#fff"/>
-      <text x="7" y="-25" fill="${M}" stroke="none" font-size="7.5" style="${sans};letter-spacing:.08em">SOOT</text>
-      <rect x="7" y="-19" width="38" height="8" rx="2" fill="${G}" stroke-width="1"/>
-      <rect id="dz-bar" x="7" y="-19" width="0" height="8" rx="2" fill="${P}" stroke="none"/>
-      <path d="M7 -6H33" fill="none" stroke="${G}" stroke-width="2"/>
+  <g transform="translate(150 338) scale(1.3)">
+    <g id="dz-lid">
+      <path d="M-24 -9L-27 -50H27L24 -9Z" fill="${I}"/>
+      <path d="M-21 -13L-23.5 -46H23.5L21 -13Z" fill="#fff" stroke="none"/>
+      <text x="-17" y="-34" fill="${M}" stroke="none" font-size="6.5" style="${sans};letter-spacing:.08em">SOOT</text>
+      <rect x="-17" y="-29" width="34" height="7" rx="2" fill="${G}" stroke-width=".9"/>
+      <rect id="dz-bar" x="-17" y="-29" width="0" height="7" rx="2" fill="${P}" stroke="none"/>
+      <path d="M-16 -17H6" fill="none" stroke="${G}" stroke-width="1.8"/>
     </g>
+    <path d="M-32 0H32L26 -9H-26Z" fill="#fff"/>
+    <path d="M-21 -6.6H21M-22.5 -4.4H22.5M-24 -2.2H17" fill="none" stroke="${G}" stroke-width="1.4"/>
+    <path d="M18 -2.6H25L25.6 -1H17.6Z" fill="${G}" stroke-width=".8"/>
   </g>
   <g transform="translate(0 ${GROUND}) scale(${S})">
     <g id="dz-ta">${ink2(6, I)}</g><g id="dz-tl">${ink2(8, M)}${ink2(8, M)}<path id="dz-sh" fill="none" stroke-width="5.5"/></g>
@@ -147,7 +151,7 @@ export function createDpfStory(root) {
     return `M${ax} ${ay}Q${(ax + bx) / 2 - (dy / dd) * h * 1.7} ${(ay + by) / 2 + (dx / dd) * h * 1.7} ${bx} ${by}`;
   };
   const local = (p) => [p[0] / S, (p[1] - GROUND) / S];
-  function tech({ x, f, lean, cr, step, w, h1, h2 }) {
+  function tech({ x, f, lean, cr, step, w, h1, h2, hf = f, hr = 0 }) {
     x /= S;
     const hy = -42 + cr * 24,
       hx = x - f * cr * 7,
@@ -168,7 +172,7 @@ export function createDpfStory(root) {
       "d",
       `M${hx - nx * 8.5} ${hy - ny * 8.5 + 2}L${sx - nx * 9.5} ${sy - ny * 9.5 + 5}Q${sx + (sx - hx) * 0.13} ${sy - 5} ${sx + nx * 9.5} ${sy + ny * 9.5 + 5}L${hx + nx * 8.5} ${hy + ny * 8.5 + 2}Z`,
     );
-    tr($("th"), `translate(${sx + (sx - hx) * 0.3 + f * 2} ${sy - 13}) scale(${f} 1)`);
+    tr($("th"), `translate(${sx + (sx - hx) * 0.3 + f * 2} ${sy - 13}) scale(${hf} 1) rotate(${hr})`);
     const p1 = local(h1),
       p2 = local(h2);
     aB(ik(sx - f * 3, sy + 3, p2[0], p2[1], 16.5, f > 0 ? 1 : -1));
@@ -216,35 +220,38 @@ export function createDpfStory(root) {
       op($("note"), morning ? 0 : 1);
       tr($("n1"), `rotate(${morning ? 14 : 0} 118 208)`);
       tr($("n2"), `rotate(${morning ? 8 : 0} 202 208)`);
-      const still = ou(sg(t, 11.6, 12.2));
+      const still = ou(sg(t, 13.4, 14.1));
       op($("still"), morning ? still : 0);
       tr($("still"), `translate(0 ${(1 - still) * 8})`);
       // a slow push in: on the light at night, on the dials in the morning
-      const z = morning ? 1 + 0.06 * io(sg(t, 11.2, 14)) : 1 + 0.08 * io(sg(t, 0.4, 3));
+      const z = morning ? 1 + 0.06 * io(sg(t, CUT2, DPF_LENGTH)) : 1 + 0.08 * io(sg(t, 0.4, 3));
       tr($("cam"), `translate(160 215) scale(${z}) translate(-160 -215)`);
       return;
     }
     tr($("cam"), "translate(195 195) scale(1.3) translate(-200 -264)");
 
     /* ---- the job ---- */
-    const u = t - CUT1; // 0 .. 8.2
-    let x = 136,
-      f = -1,
+    const u = t - CUT1; // 0 .. 9.4
+    let x = 86,
+      f = 1,
       cr = 1,
-      lean = 0.35,
+      lean = 0.42,
       w = 0,
-      h1 = [98, 324],
-      h2 = [90, 326];
+      hf = 1,
+      hr = 10,
+      h1 = [150, 328],
+      h2 = [136, 329];
     const step = u * 9,
       typing = sin(u * 15) * 1.5;
     if (u < 1.6) {
       // reading it on the laptop
-      h1 = [100 + typing, 324];
-      h2 = [90 - typing, 325];
+      // reading it: fingers on the keys, head down at the screen
+      h1 = [150 + typing, 328 - Math.max(0, sin(u * 15)) * 2];
+      h2 = [136 - typing, 329 - Math.max(0, -sin(u * 15)) * 2];
     } else if (u < 2.0) {
       // over to the back wheel with the bottle
       const k = io(sg(u, 1.6, 2.0));
-      x = mx(136, 296, k);
+      x = mx(86, 296, k);
       cr = 1 - bump(u, 1.6, 2.0) * 0.8;
       w = k > 0 && k < 1 ? 1 : 0;
       f = 1;
@@ -260,7 +267,7 @@ export function createDpfStory(root) {
     } else if (u < 3.9) {
       // to the driver's door
       const k = io(sg(u, 3.5, 3.9));
-      x = mx(296, 80, k);
+      x = mx(296, 70, k);
       cr = 1 - io(sg(u, 3.5, 3.7));
       w = k > 0 && k < 1 ? 1 : 0;
       lean = 0.05;
@@ -268,25 +275,43 @@ export function createDpfStory(root) {
       h2 = [x + 4, 266];
     } else if (u < 5.6) {
       // revving it, one hand in through the open door
-      x = 80;
+      x = 70;
       cr = 0;
       lean = 0.2;
-      h1 = [60 + sin(u * 20), 226];
-      h2 = [74, 262];
+      h1 = [50 + sin(u * 20), 226];
+      h2 = [64, 262];
     } else if (u < 6.0) {
       // back to the laptop
       const k = io(sg(u, 5.6, 6.0));
-      x = mx(80, 136, k);
+      x = mx(70, 86, k);
       cr = io(sg(u, 5.8, 6.0));
       w = k > 0 && k < 1 ? 1 : 0;
       f = 1;
       h1 = [x + 8, 268 + cr * 50];
       h2 = [x - 4, 270 + cr * 50];
     } else {
-      h1 = [100 + typing * 0.4, 324];
-      h2 = [90, 326];
+      // the reading drops; a tap, a nod at the screen, a look at the goose, then the lid
+      const tap = bump(u, 6.75, 6.95),
+        nod = bump(u, 6.95, 7.25) + bump(u, 7.7, 8.0) * 0.8,
+        turn = io(sg(u, 7.35, 7.55)) * (1 - io(sg(u, 8.15, 8.35))),
+        shut = io(sg(u, 8.5, 8.95));
+      const t1 = u < 6.75 ? typing * 0.6 : 0;
+      h1 = [150 + t1, 328 - tap * 9];
+      h2 = [136 - t1, 329];
+      if (u > 8.35) {
+        h1 = [mx(150, 152, shut), mx(328, 274 + shut * 52, io(sg(u, 8.35, 8.5)))];
+        h2 = [134, 330];
+      }
+      hf = 1;
+      hr = 10 + nod * 14 - turn * 22;
     }
-    const hd = tech({ x, f, lean, cr, step, w, h1, h2 });
+    if (u >= 1.6 && u < 6.0) {
+      hf = f;
+      hr = 0;
+    }
+    const hd = tech({ x, f, lean, cr, step, w, h1, h2, hf, hr });
+    const shutLid = io(sg(u, 8.5, 8.95));
+    tr($("lid"), `translate(0 -9) scale(1 ${1 - 0.86 * shutLid}) translate(0 9)`);
 
     // the bottle and its hose
     const btl = u > 1.6 && u < 3.55;
@@ -307,9 +332,11 @@ export function createDpfStory(root) {
       });
     }
     // the soot reading: high, and low once it's done; the cable's bead
-    const soot = io(sg(u, 0.3, 1.0)) * 0.9 * (1 - io(sg(u, 6.0, 6.7)) * 0.85);
+    const soot = io(sg(u, 0.3, 1.0)) * 0.9 * (1 - io(sg(u, 6.1, 6.7)) * 0.85);
     at($("bar"), "width", (38 * soot).toFixed(1));
     $("bar").style.opacity = u > 0.3 && u < 1.6 && sin(u * 14) < -0.6 ? 0.4 : 1;
+    op($("cab"), u < 8.9 ? 1 : 0);
+    op($("bead"), u < 8.9 ? 1 : 0);
     const cab = $("cab"),
       cp = cab.getPointAtLength(cab.getTotalLength() * ((u * 1.4) % 1));
     at($("bead"), "cx", cp.x.toFixed(1));

@@ -9,7 +9,7 @@ import { createDpfStory, DPF_LENGTH } from "./dpf";
 // reduced motion.
 const LABEL =
   "At night a car's DPF warning light comes on, beside a dealer's quote of £1,800 for a new DPF. On the drive, a technician reads the soot level on a laptop, puts cleaner in at the exhaust and revs the car. Grey smoke puffs out and the goose watching from behind the car jumps and runs off. The smoke clears, the soot reading drops, and the goose comes back and nods. In the morning the light is still off.";
-const STILL = 12.6;
+const STILL = 15;
 
 export function DpfClip() {
   const svg = React.useRef<SVGSVGElement>(null);
