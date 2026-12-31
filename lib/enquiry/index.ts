@@ -33,6 +33,28 @@ export function getEnquiryChoices(): EnquiryChoice[] {
       track: { service: job.id },
     }))
   );
+  // The DPF page's two smaller options, bookable here only (the Servicing page lists the main DPF job)
+  const dpfAt = care.findIndex((c) => c.id === "dpf-service");
+  if (dpfAt >= 0)
+    care.splice(dpfAt + 1, 0,
+      {
+        id: "dpf-regen",
+        label: "DPF regen only",
+        messageLabel: "DPF forced regeneration only",
+        group: care[dpfAt].group,
+        price: "£99",
+        basis: "£99: a forced regeneration without the chemical clean, for lightly blocked filters. The health check tells us if it's enough.",
+        track: { service: "dpf-regen" },
+      },
+      {
+        id: "dpf-health-check",
+        label: "DPF health check",
+        group: care[dpfAt].group,
+        price: "£65",
+        basis: "£65: fault scan, soot level, pressure sensor and live data. Taken off the clean or regen if you go ahead.",
+        track: { service: "dpf-health-check" },
+      },
+    );
 
   const performance: EnquiryChoice[] = remapJobs.map((job) => ({
     id: job.id,
