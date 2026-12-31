@@ -185,7 +185,7 @@ export const careCategories: CareCategory[] = [
         id: "dpf-service",
         name: "DPF service",
         price: "£149",
-        basis: "£149.",
+        basis: "£149 for most cars: health check, chemical clean, forced regeneration, sensor checks, road test and before and after readings. 28-day aftercare.",
         description: "For a diesel with a DPF warning light or a blocked particulate filter. We clean it and run a forced regeneration where it's parked.",
         includes: [
           "DPF diagnostics",
